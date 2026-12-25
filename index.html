@@ -467,6 +467,27 @@
       border-color: #231f20;
       box-shadow: 0 0 0 3px rgba(192, 0, 0, 0.35);
     }
+    .place-label-marker {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #231f20;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-family: var(--font);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #231f20;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .place-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
     .map-pin {
       cursor: pointer;
       transition: transform 0.15s;
@@ -1250,10 +1271,12 @@
             <text x="312" y="315" font-size="10" fill="#1d4ed8">แม่น้ำโขง</text>
 
             <!-- Migration Arrows -->
-            <path d="M135,72 Q210,115 265,185" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4" />
-            <path d="M265,195 L290,255" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4" />
-            <path d="M335,245 Q300,285 280,315" fill="none" stroke="#1d4ed8" stroke-width="2.5" />
-            <path d="M305,465 Q295,400 285,355" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4,4" />
+            <path d="M135,72 Q220,130 330,145 Q350,185 335,245 Q300,290 280,320" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4" />
+            <path d="M265,190 Q275,220 280,255 Q282,290 280,320" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4" />
+            <path d="M355,245 Q315,245 285,255 Q295,295 280,320" fill="none" stroke="#1d4ed8" stroke-width="2.5" />
+            <path d="M285,255 Q225,250 185,265" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="3,3" />
+            <circle cx="280" cy="330" r="24" fill="rgba(4,120,87,0.12)" stroke="#047857" stroke-width="1.5" stroke-dasharray="3,2" />
+            <path d="M365,498 Q315,470 305,415 Q290,375 282,345" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4,4" />
 
             <!-- Pins -->
             <g class="map-pin selected" data-key="altai" onclick="selectMapInfo('map1','altai',this)">
@@ -1264,22 +1287,36 @@
             <g class="map-pin" data-key="sichuan" onclick="selectMapInfo('map1','sichuan',this)">
               <circle cx="265" cy="190" r="14" fill="#d97706" />
               <text x="265" y="195" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">2</text>
-              <text x="205" y="180" font-size="12" font-weight="bold" fill="#231f20">มณฑลเสฉวน</text>
+              <text x="195" y="180" font-size="12" font-weight="bold" fill="#231f20">มณฑลเสฉวน</text>
             </g>
             <g class="map-pin" data-key="southchina" onclick="selectMapInfo('map1','southchina',this)">
               <circle cx="335" cy="245" r="14" fill="#1d4ed8" />
               <text x="335" y="250" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">3</text>
-              <text x="355" y="248" font-size="12" font-weight="bold" fill="#231f20">จีนตอนใต้ (ยูนนาน-กวางสี-กวางตุ้ง)</text>
+              <text x="355" y="242" font-size="11.5" font-weight="bold" fill="#231f20">จีนตอนใต้ (กวางตุ้ง–กวางสี)</text>
             </g>
+            <!-- Extra specific place labels from sheet -->
+            <circle cx="285" cy="248" r="4" fill="#1d4ed8" />
+            <text x="242" y="240" font-size="10.5" font-weight="bold" fill="#1e3a8a">ยูนนาน (น่านเจ้า)</text>
+            <circle cx="352" cy="278" r="4" fill="#1d4ed8" />
+            <text x="360" y="282" font-size="10.5" font-weight="bold" fill="#1e3a8a">อ่าวตังเกี๋ย</text>
+            <circle cx="305" cy="275" r="4" fill="#1d4ed8" />
+            <text x="298" y="290" font-size="10" fill="#1e3a8a">สิบสองจุไท</text>
+            <circle cx="185" cy="265" r="4" fill="#1d4ed8" />
+            <text x="145" y="255" font-size="10.5" font-weight="bold" fill="#1e3a8a">แคว้นอัสสัม</text>
+            <circle cx="275" cy="296" r="4" fill="#1d4ed8" />
+            <text x="225" y="298" font-size="10" fill="#1e3a8a">ลุ่มน้ำกก</text>
+
             <g class="map-pin" data-key="thailand" onclick="selectMapInfo('map1','thailand',this)">
               <circle cx="280" cy="330" r="14" fill="#047857" />
               <text x="280" y="335" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">4</text>
-              <text x="215" y="334" font-size="12" font-weight="bold" fill="#231f20">ไทยปัจจุบัน</text>
+              <text x="165" y="334" font-size="11" font-weight="bold" fill="#065f46">ต.พงตึก / แควน้อย-แควใหญ่</text>
+              <text x="195" y="347" font-size="10.5" fill="#065f46">(จ.กาญจนบุรี)</text>
             </g>
             <g class="map-pin" data-key="islands" onclick="selectMapInfo('map1','islands',this)">
               <circle cx="315" cy="465" r="14" fill="#7c3aed" />
               <text x="315" y="470" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">5</text>
-              <text x="336" y="468" font-size="12" font-weight="bold" fill="#231f20">มลายู / หมู่เกาะชวา</text>
+              <text x="336" y="465" font-size="11.5" font-weight="bold" fill="#231f20">มลายู / สุมาตรา</text>
+              <text x="372" y="492" font-size="11" font-weight="bold" fill="#5b21b6">เกาะชวา</text>
             </g>
           </svg>
         </div>
@@ -1720,27 +1757,100 @@ function selectMapInfo(mapId, key, pinEl) {
       }
     });
   }
+  if (leafletRoutes[mapId]) {
+    leafletRoutes[mapId].forEach(item => {
+      const isMatch = item.theory === key;
+      item.layer.setStyle({
+        weight: isMatch ? 4.5 : 2,
+        opacity: isMatch ? 0.95 : 0.3
+      });
+      if (isMatch) item.layer.bringToFront();
+    });
+  }
 }
 
 const leafletInstances = {};
 const leafletMarkers = {};
+const leafletRoutes = {};
 
 const LEAFLET_CONFIG = {
   map1: {
-    center: [24.5, 102.0],
+    center: [23.5, 102.0],
     zoom: 3,
     pins: {
-      altai:      { latlng: [48.5, 89.0],   label: "1", color: "#dc2626", name: "1. เทือกเขาอัลไต" },
-      sichuan:    { latlng: [30.67, 104.06],label: "2", color: "#d97706", name: "2. มณฑลเสฉวน" },
+      altai:      { latlng: [48.5, 89.0],   label: "1", color: "#dc2626", name: "1. เทือกเขาอัลไต (เอเชียกลาง)" },
+      sichuan:    { latlng: [30.67, 104.06],label: "2", color: "#d97706", name: "2. มณฑลเสฉวน (จีนตอนกลาง)" },
       southchina: { latlng: [24.5, 107.0],  label: "3", color: "#1d4ed8", name: "3. จีนตอนใต้ (ยูนนาน-กวางสี-กวางตุ้ง)" },
-      thailand:   { latlng: [14.02, 99.53], label: "4", color: "#047857", name: "4. ไทยปัจจุบัน (กาญจนบุรี)" },
-      islands:    { latlng: [2.5, 102.0],   label: "5", color: "#7c3aed", name: "5. คาบสมุทรมลายู / หมู่เกาะ" }
+      thailand:   { latlng: [14.02, 99.53], label: "4", color: "#047857", name: "4. ไทยปัจจุบัน (กาญจนบุรี: พงตึก/แควน้อย-แควใหญ่)" },
+      islands:    { latlng: [2.5, 102.0],   label: "5", color: "#7c3aed", name: "5. คาบสมุทรมลายู / หมู่เกาะชวา-สุมาตรา" }
     },
+    circles: [
+      {
+        theory: "thailand",
+        center: [14.5, 100.2],
+        radius: 240000,
+        color: "#047857",
+        label: "แนวคิดที่ 4: ตั้งถิ่นฐานต่อเนื่องในดินแดนไทยปัจจุบัน (ไม่พบเส้นทางอพยพจากภายนอก)"
+      }
+    ],
     routes: [
-      { coords: [[48.5, 89.0], [35.0, 108.0], [23.0, 108.0], [15.0, 100.5]], color: "#dc2626", dash: "6,6" },
-      { coords: [[30.67, 104.06], [25.04, 102.71], [18.0, 100.5]], color: "#d97706", dash: "6,6" },
-      { coords: [[24.5, 107.0], [21.5, 103.5], [18.5, 100.0]], color: "#1d4ed8", dash: null },
-      { coords: [[2.5, 102.0], [9.0, 100.0], [14.02, 99.53]], color: "#7c3aed", dash: "5,5" }
+      {
+        theory: "altai",
+        coords: [[48.5, 89.0], [38.0, 102.0], [36.0, 110.0], [30.6, 114.0], [23.13, 113.26], [22.82, 108.37], [19.8, 102.1], [15.0, 100.5]],
+        color: "#dc2626",
+        dash: "7,6",
+        label: "แนวคิดที่ 1 (ดอด์ด / ขุนวิจิตรมาตรา): อัลไต → ลุ่มน้ำเหลือง & แยงซี → กวางตุ้ง & กวางสี → สุวรรณภูมิ"
+      },
+      {
+        theory: "sichuan",
+        coords: [[30.67, 104.06], [25.60, 100.20], [21.9, 100.8], [19.90, 99.85], [14.80, 100.50]],
+        color: "#d97706",
+        dash: "6,5",
+        label: "แนวคิดที่ 2 (ลา คูเปอรี / อนุมานราชธน / พระบริหารฯ): เสฉวน → ยูนนาน (น่านเจ้า) → ภาคเหนือ & ภาคกลางของไทย"
+      },
+      {
+        theory: "southchina",
+        coords: [[23.13, 113.26], [22.82, 108.37], [25.04, 102.71], [21.40, 103.00], [19.00, 102.50], [16.50, 101.20], [14.50, 100.50]],
+        color: "#1d4ed8",
+        dash: null,
+        label: "แนวคิดที่ 3 (อีเบอร์ฮาด / ซือหม่าเซียน / ขจร): กวางตุ้ง-กวางสี (แคว้นเทียน) → ยูนนาน → สิบสองจุไท → ลาว → ไทย"
+      },
+      {
+        theory: "southchina",
+        coords: [[25.04, 102.71], [22.50, 104.00], [20.10, 99.85]],
+        color: "#1d4ed8",
+        dash: "3,4",
+        label: "แนวคิดที่ 3 (เซเดส์ / จิตร ภูมิศักดิ์): ยูนนาน → ตอนเหนือเวียดนาม → ลุ่มน้ำกก ภาคเหนือของไทย"
+      },
+      {
+        theory: "southchina",
+        coords: [[25.04, 102.71], [24.8, 97.5], [26.20, 92.90]],
+        color: "#1d4ed8",
+        dash: "3,4",
+        label: "แนวคิดที่ 3 (เซเดส์ / จิตร ภูมิศักดิ์): ยูนนาน → ข้ามไปทางตะวันตกสู่แคว้นอัสสัม ประเทศอินเดีย"
+      },
+      {
+        theory: "islands",
+        coords: [[-6.20, 106.80], [-2.50, 104.00], [1.50, 103.50], [3.50, 101.80], [8.43, 99.96], [14.02, 99.53]],
+        color: "#7c3aed",
+        dash: "5,5",
+        label: "แนวคิดที่ 5 (เบเนดิกท์ / สมศักดิ์ / ถาวร / ประเวศ): หมู่เกาะชวา-สุมาตรา → คาบสมุทรมลายู → ขึ้นเหนือสู่ไทย"
+      }
+    ],
+    waypoints: [
+      { theory: "altai",      latlng: [36.0, 110.0],   color: "#dc2626", name: "ลุ่มแม่น้ำเหลือง",       note: "ขุนวิจิตรมาตรา: อพยพจากอัลไตมาตั้งถิ่นฐานบริเวณลุ่มแม่น้ำเหลืองและแยงซี" },
+      { theory: "altai",      latlng: [30.6, 114.0],   color: "#dc2626", name: "ลุ่มแม่น้ำแยงซี",        note: "ขุนวิจิตรมาตรา / อนุมานราชธน: ถิ่นฐานบริเวณลุ่มแม่น้ำแยงซี" },
+      { theory: "southchina", latlng: [23.13, 113.26], color: "#1d4ed8", name: "มณฑลกวางตุ้ง",          note: "ดอด์ด / อีเบอร์ฮาด / ดร.ประเสริฐ: ถิ่นเดิมเผ่าไต ภาษากวางตุ้งคล้ายไทย" },
+      { theory: "southchina", latlng: [22.82, 108.37], color: "#1d4ed8", name: "มณฑลกวางสี (แคว้นเทียน)", note: "ซือหม่าเซียน / ดร.ประเสริฐ: แคว้นเทียนใต้แม่น้ำแยงซี ภาษาถิ่นคล้ายไทย" },
+      { theory: "southchina", latlng: [25.04, 102.71], color: "#1d4ed8", name: "ยูนนาน (เทียน/น่านเจ้า)", note: "อีเบอร์ฮาด / เซเดส์ / พระบริหารฯ: สร้างอาณาจักรเทียนและน่านเจ้า" },
+      { theory: "southchina", latlng: [20.80, 107.00], color: "#1d4ed8", name: "อ่าวตังเกี๋ย",           note: "อีเบอร์ฮาด / โยนกนคร: เผ่าไตอพยพเข้าสู่ดินแดนในอ่าวตังเกี๋ย" },
+      { theory: "southchina", latlng: [21.40, 103.00], color: "#1d4ed8", name: "สิบสองจุไท",            note: "ศ.ขจร สุขพานิช: อพยพจากยูนนานลงใต้ผ่านเขตสิบสองจุไทสู่ลาวและไทย" },
+      { theory: "southchina", latlng: [20.05, 99.85],  color: "#1d4ed8", name: "ลุ่มน้ำกก",              note: "จิตร ภูมิศักดิ์: ศูนย์กลางบริเวณลุ่มน้ำกก ภาคเหนือของไทย" },
+      { theory: "southchina", latlng: [26.20, 92.90],  color: "#1d4ed8", name: "แคว้นอัสสัม (อินเดีย)",  note: "เซเดส์ / จิตร ภูมิศักดิ์: บางส่วนข้ามไปทางตะวันตกเข้าแคว้นอัสสัม" },
+      { theory: "thailand",   latlng: [13.90, 99.78],  color: "#047857", name: "ต.พงตึก จ.กาญจนบุรี",    note: "คอริช เวลล์: ขุดพบกะโหลกศีรษะที่ ต.พงตึก จ.กาญจนบุรี" },
+      { theory: "thailand",   latlng: [14.20, 99.15],  color: "#047857", name: "แควน้อย–แควใหญ่",       note: "นพ.สุด แสงวิเชียร: โครงกระดูกยุคหินใหม่เหมือนคนไทยปัจจุบัน" },
+      { theory: "islands",    latlng: [-1.50, 103.00], color: "#7c3aed", name: "เกาะสุมาตรา",            note: "แนวคิดทางใต้: เชื่อมโยงหมู่เกาะอินโดนีเซีย–คาบสมุทรมลายู" },
+      { theory: "islands",    latlng: [-6.80, 107.60], color: "#7c3aed", name: "เกาะชวา",               note: "นพ.สมศักดิ์ / ดร.ถาวร: หมู่เลือดคนไทยคล้ายคนชวาทางใต้" }
     ]
   },
   map2: {
@@ -1792,8 +1902,44 @@ function initLeafletMap(mapId) {
     attribution: 'Tiles &copy; Esri'
   }).addTo(map);
 
-  (cfg.routes || []).forEach(r => {
-    L.polyline(r.coords, { color: r.color, weight: 2.5, dashArray: r.dash, opacity: 0.8 }).addTo(map);
+  leafletRoutes[mapId] = [];
+  (cfg.circles || []).forEach(c => {
+    const circle = L.circle(c.center, {
+      radius: c.radius,
+      color: c.color,
+      fillColor: c.color,
+      fillOpacity: 0.12,
+      weight: 2,
+      dashArray: '4,4'
+    }).addTo(map);
+    if (c.label) circle.bindTooltip(c.label, { sticky: true });
+    circle.on('click', () => selectMapInfo(mapId, c.theory));
+    leafletRoutes[mapId].push({ theory: c.theory, layer: circle });
+  });
+
+  (cfg.routes || []).forEach((r) => {
+    const isInitial = r.theory === 'altai';
+    const line = L.polyline(r.coords, {
+      color: r.color,
+      weight: isInitial ? 4.5 : 2.5,
+      dashArray: r.dash,
+      opacity: isInitial ? 0.95 : 0.45
+    }).addTo(map);
+    if (r.label) line.bindTooltip(r.label, { sticky: true });
+    line.on('click', () => selectMapInfo(mapId, r.theory));
+    leafletRoutes[mapId].push({ theory: r.theory, layer: line });
+  });
+
+  (cfg.waypoints || []).forEach(w => {
+    const wpIcon = L.divIcon({
+      className: '',
+      html: `<div class="place-label-marker"><span class="place-dot" style="background:${w.color};"></span>${w.name}</div>`,
+      iconSize: null,
+      iconAnchor: [40, 12]
+    });
+    const wpMarker = L.marker(w.latlng, { icon: wpIcon }).addTo(map);
+    wpMarker.bindTooltip(w.note, { direction: 'top', offset: [0, -10] });
+    wpMarker.on('click', () => selectMapInfo(mapId, w.theory));
   });
 
   leafletMarkers[mapId] = {};
