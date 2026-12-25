@@ -1,0 +1,1962 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>สื่อการสอนประวัติศาสตร์ ม.6 เทอม 2 (ส 33102)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f9fafb;
+      --border: #e4e7ec;
+      --ink: #231f20;
+      --muted: #525866;
+      --brand: #c00000;
+      --brand-dark: #990000;
+      --brand-soft: #fef2f2;
+      --brand-ink: #ffffff;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(35, 31, 32, 0.08), 0 1px 2px rgba(35, 31, 32, 0.05);
+      --font: "Sarabun", "TH Sarabun New", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 3px solid var(--brand);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px 0;
+    }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      background: var(--brand);
+      color: var(--brand-ink);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+    }
+    .brand-title h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Main Tabs */
+    .main-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 0;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+      border-radius: 8px 8px 0 0;
+    }
+    .tab-btn:hover {
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .tab-btn.active {
+      color: var(--brand);
+      border-bottom-color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: -2px;
+    }
+
+    /* Container & Layout */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Sub-navigation Pills */
+    .subnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .subnav-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      align-self: center;
+      margin-right: 4px;
+    }
+    .pill-link {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill-link:hover, .pill-link.active {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+
+    /* Cards & Sections */
+    .section-block {
+      margin-bottom: 28px;
+      scroll-margin-top: 130px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .num-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .ref-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* Badges & Callouts */
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      vertical-align: middle;
+    }
+    .badge-red { background: var(--brand-soft); color: var(--brand); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+
+    .callout {
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--blue);
+      background: var(--blue-soft);
+      margin: 12px 0;
+      font-size: 15px;
+    }
+    .callout.warn {
+      border-left-color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .callout.tip {
+      border-left-color: var(--green);
+      background: var(--green-soft);
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .mini-card ul, .card ul {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .mini-card li, .card li {
+      margin-bottom: 4px;
+    }
+
+    /* Accordion */
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .accordion-btn {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px 18px;
+      background: var(--surface-alt);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ink);
+      transition: background 0.15s;
+    }
+    .accordion-btn:hover { background: #f1f3f5; }
+    .accordion-btn[aria-expanded="true"] {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-bottom: 1px solid var(--border);
+    }
+    .accordion-body {
+      padding: 16px 18px;
+      display: none;
+    }
+    .accordion-body.open { display: block; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      background: var(--surface);
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:hover td { background: #fafafa; }
+
+    /* Filter / Search Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .input {
+      font: inherit;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      min-width: 220px;
+    }
+    .input:focus {
+      outline: 2px solid var(--brand);
+      border-color: var(--brand);
+    }
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .btn-primary:hover { background: var(--brand-dark); }
+
+    /* Interactive Map Layout */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .map-layout { grid-template-columns: 1fr; }
+    }
+    .map-box {
+      background: #eef6fb;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      position: relative;
+    }
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+    .real-map-canvas {
+      width: 100%;
+      height: 480px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #e8f1f5;
+      z-index: 1;
+    }
+    .map-mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .custom-map-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #fff;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 12px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+      transition: transform 0.15s;
+    }
+    .custom-map-marker.active-marker {
+      transform: scale(1.22);
+      border-color: #231f20;
+      box-shadow: 0 0 0 3px rgba(192, 0, 0, 0.35);
+    }
+    .map-pin {
+      cursor: pointer;
+      transition: transform 0.15s;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .map-pin:hover { transform: scale(1.18); }
+    .map-pin.selected circle {
+      stroke: #231f20;
+      stroke-width: 3;
+    }
+    .map-info {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .map-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .map-chip {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .map-chip.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    /* Quiz / Matching */
+    .quiz-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 200px;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 680px) {
+      .quiz-row { grid-template-columns: 1fr; }
+    }
+    .quiz-row.correct { background: var(--green-soft); }
+    .quiz-row.wrong { background: var(--brand-soft); }
+    .quiz-num {
+      font-weight: 700;
+      color: var(--brand);
+    }
+    select.input { min-width: 0; width: 100%; }
+
+    .answer-box {
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: var(--green-soft);
+      border-left: 3px solid var(--green);
+      border-radius: 6px;
+      font-size: 14.5px;
+      display: none;
+    }
+    .answer-box.open { display: block; }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand-title">
+        <span class="brand-badge">ส 33102</span>
+        <div>
+          <h1>สื่อการสอนทบทวนสอบ: ประวัติศาสตร์และเหตุการณ์ปัจจุบัน ม.6 เทอม 2</h1>
+          <div class="brand-sub">อ้างอิงเนื้อหาครบทุกหัวข้อจากชีทสรุป (หน้า 1–17) พร้อมแผนที่อธิบายตำแหน่งที่ตั้ง</div>
+        </div>
+      </div>
+    </div>
+    <nav class="main-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="ch1" role="tab">บทที่ 1: ชนชาติไทย &amp; อาณาจักรโบราณ</button>
+      <button class="tab-btn" data-tab="ch2" role="tab">บทที่ 2: สถาปนากรุง &amp; สถาบันกษัตริย์</button>
+      <button class="tab-btn" data-tab="maps" role="tab">แผนที่ภูมิศาสตร์ประวัติศาสตร์ (3 แผนที่)</button>
+      <button class="tab-btn" data-tab="practice" role="tab">ทบทวน &amp; แบบฝึกหัด (หน้า 15–17)</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ==================== CHAPTER 1 ==================== -->
+  <section id="tab-ch1" class="tab-panel active">
+    <div class="subnav">
+      <span class="subnav-label">ข้ามไปหัวข้อ:</span>
+      <a class="pill-link" href="#ch1-origins">1. แนวคิดชนชาติไทย (5 แนวคิด + ตาราง)</a>
+      <a class="pill-link" href="#ch1-factors">2. ปัจจัยตั้งอาณาจักรโบราณ</a>
+      <a class="pill-link" href="#ch1-suvarnabhumi">3. การขยายตัวในสุวรรณภูมิ</a>
+      <a class="pill-link" href="#ch1-kingdoms">4–12. อาณาจักรโบราณ 9 แห่ง</a>
+      <button class="pill-link" onclick="switchTab('maps', 'map2')">ดูแผนที่อาณาจักรโบราณ</button>
+    </div>
+
+    <!-- 1.1 Origins -->
+    <div id="ch1-origins" class="section-block card">
+      <div class="section-header">
+        <h2><span class="num-circle">1</span> แนวคิดเกี่ยวกับความเป็นมาหรือการตั้งถิ่นฐานของชนชาติไทย (5 แนวคิด)</h2>
+        <span class="ref-tag">อ้างอิงชีทหน้า 1–3</span>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title"><span class="badge badge-green">เสริมความเข้าใจ</span> ภาพรวมก่อนจำเข้าห้องสอบ</div>
+        นักวิชาการถกเถียงกันว่า "คนไทยมาจากไหน?" แบ่งออกเป็น <strong>5 กลุ่มแนวคิด</strong> ไล่ตามทิศทางภูมิศาสตร์:
+        <strong>(1) ไกลสุดทางเหนือ: เทือกเขาอัลไต</strong> → <strong>(2) จีนตอนกลาง: เสฉวน</strong> → <strong>(3) จีนตอนใต้: กวางตุ้ง/กวางสี/ยูนนาน</strong> → <strong>(4) อยู่ที่นี่อยู่แล้ว: ไทยปัจจุบัน</strong> → <strong>(5) มาจากทางใต้: หมู่เกาะ/คาบสมุทรอินโดจีน</strong>
+      </div>
+
+      <!-- Accordion 5 Theories -->
+      <div class="accordion-item">
+        <button class="accordion-btn" aria-expanded="true">
+          <span>แนวคิดที่ 1: เชื่อว่าอยู่แถบเทือกเขาอัลไต บริเวณเอเชียกลาง <span class="badge badge-red">ประเมิน: เป็นไปได้ยาก</span></span>
+          <span>▼</span>
+        </button>
+        <div class="accordion-body open">
+          <div class="grid-2">
+            <div class="mini-card">
+              <h4>วิลเลียม คลิฟตั้น ดอด์ด (William Clifton Dodd)</h4>
+              <ul>
+                <li>มิชชันนารีอเมริกันที่เข้ามาในไทยสมัย <strong>รัชกาลที่ 5</strong></li>
+                <li>คนไทยเรียกตนเองว่า <strong>"อ้ายลาว"</strong> (จีนเรียกว่า <strong>"ต้ามง"</strong>)</li>
+                <li>ถูกจีนรุกรานจนถอยร่นมาตั้งถิ่นฐานใน <strong>มณฑลกวางตุ้งและกวางสี</strong></li>
+                <li>ต่อมาอพยพลงใต้เรื่อยๆ จนถึง <strong>เขตคาบสมุทรอินโดจีน</strong></li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>ขุนวิจิตรมาตรา (สง่า กาญจนาคพันธ์)</h4>
+              <ul>
+                <li>แสดงความเห็นไว้ในหนังสือ <strong>"หลักไท"</strong></li>
+                <li>แหล่งกำเนิดอยู่บริเวณ <strong>เทือกเขาอัลไต</strong> มีถิ่นกำเนิดเดียวกับพวก <strong>มองโกล</strong></li>
+                <li>ภายหลังอพยพมาตั้งถิ่นฐานบริเวณ <strong>ลุ่มแม่น้ำเหลืองและแม่น้ำแยงซี</strong></li>
+                <li>เมื่อถูกจีนรุกรานจึงค่อยๆ อพยพลงมาสู่ <strong>สุวรรณภูมิ</strong></li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout warn">
+            <div class="callout-title">เหตุผลที่นักวิชาการส่วนใหญ่ปฏิเสธทฤษฎีนี้ (5 ข้อตามชีท)</div>
+            <ol style="margin:4px 0 0; padding-left:20px;">
+              <li>แถบภูเขาอัลไตแห้งแล้ง อากาศหนาวเย็นมาก ไม่เหมาะกับการอยู่อาศัย</li>
+              <li>การอพยพจากอัลไตมายังไทยมีระยะทางไกลมาก</li>
+              <li>ต้องเดินทางข้ามทวีปและผ่านทะเลทรายที่ทุรกันดาร</li>
+              <li>ไม่มีหลักฐานด้านโบราณคดีที่เก่าแก่มาสนับสนุน</li>
+              <li>รากศัพท์ภาษาไทยกับภาษามองโกลมีความแตกต่างกันมาก</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" aria-expanded="false">
+          <span>แนวคิดที่ 2: เชื่อว่าอยู่แถบตอนกลางของประเทศจีน บริเวณมณฑลเสฉวน <span class="badge badge-red">ประเมิน: ขาดหลักฐานรองรับ</span></span>
+          <span>▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="grid-3">
+            <div class="mini-card">
+              <h4>เทเรียน เดอ ลา คูเปอรี (Terrien de la Couperie)</h4>
+              <ul>
+                <li>ศาสตราจารย์ชาวฝรั่งเศส</li>
+                <li>เสนอว่าคนไทยอยู่ในบริเวณ <strong>มณฑลเสฉวน</strong> ของจีน</li>
+                <li>ชนชาติ "ไท" ถูกระบุในรายงานสำรวจภูมิประเทศจีนสมัย <strong>พระเจ้ายู้</strong> จีนเรียกว่า <strong>"มุง" หรือ "ต้ามุง"</strong></li>
+                <li>จดหมายเหตุจีนนี้อยู่ในเขตมณฑลเสฉวนปัจจุบัน</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>พระยาอนุมานราชธน</h4>
+              <ul>
+                <li>สรุปไว้ในหนังสือ <strong>"ชนชาติไทย" (พ.ศ. 2483)</strong></li>
+                <li>พวกไท หรืออ้ายลาว หรือต้ามุง อยู่บริเวณ <strong>แม่น้ำแยงซีและมณฑลเสฉวน</strong></li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>พระบริหารเทพธานี</h4>
+              <ul>
+                <li>เขียน <strong>"พงศาวดารไทย" (พ.ศ. 2480)</strong></li>
+                <li>ถิ่นเดิมอยู่กลางประเทศจีน</li>
+                <li>ต่อมาถูกจีนรุกราน จึงสร้าง <strong>อาณาจักรน่านเจ้า</strong> ในมณฑลยูนนาน</li>
+                <li>ต่อมาอพยพลงสู่ดินแดนประเทศไทย</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout warn">
+            <div class="callout-title">การประเมินตามชีท</div>
+            สมมติฐานดังกล่าวไม่น่าจะเป็นไปได้ เพราะ <strong>ปราศจากหลักฐานทางมนุษยวิทยาและภาษาศาสตร์รองรับ</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" aria-expanded="false">
+          <span>แนวคิดที่ 3: เชื่อว่าอยู่บริเวณตอนใต้ของประเทศจีน <span class="badge badge-blue">ประเมิน: น่าเชื่อถือระดับหนึ่ง มีหลักฐานหลากหลาย</span></span>
+          <span>▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="grid-2">
+            <div class="mini-card">
+              <h4>โวลแฟรม อีเบอร์ฮาด (Wolfram Eberhard)</h4>
+              <ul>
+                <li>เผ่าไตอยู่บริเวณ <strong>มณฑลกวางตุ้ง</strong></li>
+                <li>อพยพเข้าสู่ <strong>ยูนนานและดินแดนในอ่าวตังเกี๋ย</strong></li>
+                <li>สร้าง <strong>อาณาจักรเทียน หรือแถน (Tein)</strong> ที่ยูนนาน (ตรงกับสมัยราชวงศ์ฮั่น)</li>
+                <li>สมัยราชวงศ์ถัง เผ่าไตสถาปนา <strong>อาณาจักรน่านเจ้า</strong> ขึ้นที่ยูนนาน</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>ศ. ยอร์ช เซเดส์ (George Coedes)</h4>
+              <ul>
+                <li><strong>มณฑลยูนนาน</strong> เป็นที่อยู่ของชนชาติไต เมื่อถูกจีนรุกรานจึงอพยพลงใต้</li>
+                <li>กระจายอยู่ตอนเหนือของเวียดนาม แล้วเข้าสู่ภาคเหนือของประเทศไทย</li>
+                <li>มีบางส่วนข้ามไปทางตะวันตก เข้าไปใน <strong>แคว้นอัสสัม ประเทศอินเดีย</strong></li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>ซือหม่าเซียน (Su-ma Ch'ien)</h4>
+              <ul>
+                <li>นักประวัติศาสตร์จีนสมัยราชวงศ์ฮั่น</li>
+                <li>ระบุว่า <strong>แคว้นเทียน</strong> ของชนชาติไตเป็นแคว้นใหญ่ <strong>ใต้แม่น้ำแยงซีในมณฑลกวางสี</strong></li>
+                <li>เป็นแคว้นที่มีความเจริญ แต่ต่อมาตกอยู่ภายใต้อำนาจของจีน</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>ศ.ดร. ประเสริฐ ณ นคร</h4>
+              <ul>
+                <li>ใช้ทฤษฎีทาง <strong>ภาษาศาสตร์</strong> อธิบายว่า ใน <strong>มณฑลกวางสี (และตารางหน้า 3 ระบุภาษากวางตุ้ง)</strong> มีภาษาถิ่นที่คล้ายกับภาษาไทยอยู่มาก</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>ศ. ขจร สุขพานิช</h4>
+              <ul>
+                <li>ประมาณ <strong>1,000 ปีก่อนคริสตกาล</strong> ชนเผ่าไตอพยพมาทางตะวันตก</li>
+                <li>ลงล่างเรื่อยมาเข้าเขตยูนนาน แล้วลงใต้ผ่านเขต <strong>สิบสองจุไท (สิบสองจุดไท)</strong> ลงสู่ประเทศลาว (และไทย)</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>จิตร ภูมิศักดิ์</h4>
+              <ul>
+                <li>อาศัยวิธีการทาง <strong>นิรุกติศาสตร์</strong> วิเคราะห์ต้นกำเนิดคำว่า <strong>ไท ลาว</strong> (และสยาม)</li>
+                <li>สรุปว่าถิ่นกำเนิดอยู่บริเวณ <strong>ตอนใต้ของจีน ทางเหนือของไทย รวมทั้งลาว เขมร พม่า และรัฐอัสสัมของอินเดีย</strong></li>
+                <li>มีศูนย์กลางอยู่บริเวณ <strong>ลุ่มน้ำกก</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" aria-expanded="false">
+          <span>แนวคิดที่ 4: เชื่อว่าตั้งถิ่นฐานในพื้นที่ที่เป็นประเทศไทยปัจจุบัน <span class="badge badge-green">ประเมิน: มีความน่าสนใจ</span></span>
+          <span>▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="grid-2">
+            <div class="mini-card">
+              <h4>คอริช เวลล์ (Quaritch Wales)</h4>
+              <ul>
+                <li><strong>นักวิชาการตะวันตกคนแรก</strong> ที่เสนอว่าถิ่นเดิมอยู่ในประเทศไทยปัจจุบัน</li>
+                <li>อาศัยหลักฐานจาก <strong>กะโหลกศีรษะ</strong> ที่ขุดได้จาก <strong>ตำบลพงตึก จังหวัดกาญจนบุรี</strong></li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>ศ. ชิน อยู่ดี</h4>
+              <ul>
+                <li>มีหลักฐานด้านโบราณคดีในประเทศไทยมาโดยลำดับ</li>
+                <li>พบร่องรอยการอยู่อาศัยและ <strong>การสืบทอดทางวัฒนธรรม</strong> ในดินแดนประเทศไทย</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>นพ. สุด แสงวิเชียร</h4>
+              <ul>
+                <li>ศึกษา <strong>โครงกระดูกของมนุษย์ยุคหินใหม่</strong> ขุดพบที่สองฝั่ง <strong>แม่น้ำแควน้อยและแควใหญ่ จ.กาญจนบุรี</strong></li>
+                <li>พบว่าโครงกระดูกยุคหินใหม่เหมือนกับ <strong>โครงกระดูกคนไทยปัจจุบัน</strong></li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>รศ. ศรีศักร วัลลิโภดม &amp; สุจิตต์ วงษ์เทศ</h4>
+              <ul>
+                <li><strong>ศรีศักร วัลลิโภดม:</strong> ศึกษาประวัติศาสตร์และโบราณคดี เสนอว่าชนชาติไทยอยู่ในดินแดนไทยหรือคาบสมุทรอินโดจีนมา <strong>เป็นเวลาพันปีแล้ว</strong></li>
+                <li><strong>สุจิตต์ วงษ์เทศ:</strong> เขียนหนังสือ <strong>"คนไทยอยู่ที่นี่"</strong> ศึกษาพัฒนาการทางสังคมและวัฒนธรรมของไทยที่ต่อเนื่องจากอดีตถึงปัจจุบัน</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-btn" aria-expanded="false">
+          <span>แนวคิดที่ 5: เชื่อว่าอยู่บริเวณคาบสมุทรอินโดจีนและบริเวณหมู่เกาะ <span class="badge badge-red">ประเมิน: ไร้สาระ / ถูกคัดค้าน</span></span>
+          <span>▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="grid-2">
+            <div class="mini-card">
+              <h4>รูธ เบเนดิกท์ (Ruth Benedict)</h4>
+              <ul>
+                <li>เสนอว่าคนไทยมีเชื้อสายมลายู และอพยพมาจากทางใต้แล้วขึ้นไปทางเหนือ</li>
+                <li><strong>ข้อสังเกต:</strong> ไม่มีหลักฐานทางภาษาศาสตร์หรือประวัติศาสตร์สนับสนุน</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>นพ. สมศักดิ์ พันธุ์สมบุญ</h4>
+              <ul>
+                <li>ดูจาก <strong>หมู่เลือด</strong> ของคนไทยคล้ายคลึงกับพวก <strong>ชวาทางใต้</strong> มากกว่าจีนทางตอนเหนือ</li>
+                <li>ตั้งสมมติฐานว่าอพยพมาจากทางใต้ หรืออาจมาจากทางตะวันตก เช่น อินเดีย</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>ดร. ถาวร วัชราภัย</h4>
+              <ul>
+                <li>วิจัยเปรียบเทียบกลุ่มเลือด: <strong>คนไทดำและผู้ไท</strong> เลือดใกล้เคียงคนจีน / <strong>คนเขมร</strong> ใกล้เคียงคนมาเลย์</li>
+                <li><strong>คนไทยและชาวชวา</strong> มีหมู่เลือดคล้ายคลึงกันมากกว่าชาวจีนทางตอนเหนือ</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>ศ.นพ. ประเวศ วะสี</h4>
+              <ul>
+                <li>ระบุว่าถิ่นเดิมอยู่บริเวณ <strong>คาบสมุทรมลายู</strong></li>
+                <li>ให้เหตุผลเรื่อง <strong>ฮีโมโกลบิน (HbE)</strong> พบในคนไทย ลาว เขมร พม่า มอญ (โดยเฉพาะชาวอีสานสูงสุด) ขณะที่ชาวจีนมีน้อยมาก</li>
+                <li><strong>ปัจจุบันถูกคัดค้านแล้ว:</strong> พิสูจน์ได้ว่าถิ่นใดมีไข้จับสั่นหรือ <strong>มาลาเรียชุกชุม</strong> ถิ่นนั้นคนจะมีฮีโมโกลบินสูง</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Table from Page 3 -->
+      <h3 style="margin:18px 0 8px;">ตารางสรุปเปรียบเทียบ 5 แนวคิด (อ้างอิงหน้า 3)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>กลุ่มแนวคิด</th>
+              <th>นักวิชาการสำคัญและสาระย่อ</th>
+              <th>ประเมินตามชีท</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. มาจากอัลไต</strong></td>
+              <td><strong>หมอดอด์ด:</strong> อ้ายลาว อพยพลงใต้เรื่อยๆ<br><strong>ขุนวิจิตรมาตรา:</strong> พวกเดียวกับมองโกล หนีลงมาอยู่แม่น้ำเหลือง</td>
+              <td>เป็นไปได้ยาก แห้งแล้งมาก ไกลเกินไป ไม่มีหลักฐานโบราณคดี ไทย-มองโกลไม่มีรากภาษาร่วมกัน</td>
+            </tr>
+            <tr>
+              <td><strong>2. มาจากจีนกลาง</strong></td>
+              <td><strong>ลา คูเปอรี:</strong> สรุปจากจดหมายเหตุที่กล่าวถึงต้ามุง<br><strong>อนุมานราชธน:</strong> พวกไท/ต้ามุงอยู่บริเวณแยงซี มณฑลเสฉวน<br><strong>บริหารเทพธานี:</strong> อยู่กลางจีนมาก่อน ต่อมาตั้งน่านเจ้า</td>
+              <td>ไม่มีหลักฐานทางมนุษยวิทยาและภาษาศาสตร์รองรับ</td>
+            </tr>
+            <tr>
+              <td><strong>3. มาจากจีนใต้</strong></td>
+              <td><strong>อีเบอร์ฮาด:</strong> เผ่าไตอยู่กวางตุ้ง อพยพไปตังเกี๋ยและยูนนาน<br><strong>เซเดส์:</strong> อยู่ยูนนานแล้วอพยพไปเวียดนาม ไทย อินเดีย<br><strong>ซือหม่าเซียน:</strong> ระบุถึงแคว้นเทียนของชนชาติไต<br><strong>ประเสริฐ:</strong> ใช้ทฤษฎีภาษา ภาษากวางตุ้งคล้ายภาษาไทย<br><strong>ขจร:</strong> เผ่าไตอพยพจากยูนนานลงมาถึงไทยและลาว<br><strong>จิตร:</strong> ใช้หลักนิรุกติศาสตร์</td>
+              <td>มีหลักฐานหลากหลาย เป็นที่เชื่อถืออยู่บ้างในระดับหนึ่ง</td>
+            </tr>
+            <tr>
+              <td><strong>4. ไม่ได้มาจากไหน (ไทยปัจจุบัน)</strong></td>
+              <td><strong>เวลล์:</strong> ดูกะโหลกศีรษะ<br><strong>ชิน อยู่ดี:</strong> ไทยมีหลักฐานโบราณคดีสืบทอดกันมา<br><strong>สุด:</strong> กระดูกมนุษย์ในอดีตที่พบเหมือนปัจจุบัน<br><strong>ศรีศักร:</strong> อยู่กันมานานเป็นพันปีแล้ว<br><strong>สุจิตต์:</strong> สังคมและวัฒนธรรมไทยมีความต่อเนื่อง</td>
+              <td>มีความน่าสนใจ</td>
+            </tr>
+            <tr>
+              <td><strong>5. มาจากทางใต้ (อินโดจีน/หมู่เกาะ)</strong></td>
+              <td><strong>เบเนดิกท์:</strong> อพยพจากใต้ขึ้นมา ไม่มีหลักฐาน<br><strong>สมศักดิ์:</strong> ดูหมู่เลือด คล้ายคนชวาทางใต้<br><strong>ถาวร:</strong> ดูหมู่เลือด คล้ายคนชวาทางใต้<br><strong>ประเวศ:</strong> ฮีโมโกลบินไทยมีมากกว่าจีน</td>
+              <td>ไร้สาระ (และแนวคิดฮีโมโกลบินถูกคัดค้านด้วยเรื่องมาลาเรีย)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 1.2 Factors -->
+    <div id="ch1-factors" class="section-block card">
+      <div class="section-header">
+        <h2><span class="num-circle">2</span> ปัจจัยสำคัญที่นำไปสู่การตั้งอาณาจักรโบราณในดินแดนประเทศไทย</h2>
+        <span class="ref-tag">อ้างอิงชีทหน้า 4</span>
+      </div>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>1. สภาพทำเลที่ตั้งเหมาะสม</h4>
+          <ul>
+            <li><strong>ภูมิประเทศ:</strong> ที่ราบกว้างใหญ่ทางตอนกลางและตะวันออก มีแม่น้ำหลายสายอุดมสมบูรณ์ มีพื้นที่สูงทางเหนือและชายฝั่งทะเลทางใต้ (เลือกอยู่อาศัยได้หลากหลาย)</li>
+            <li><strong>ภูมิอากาศ:</strong> ไม่ร้อนจัดหรือหนาวจัดเกินไป มีน้ำฝนเพียงพอแก่การเพาะปลูก โดยเฉพาะ <strong>ข้าว</strong></li>
+            <li><strong>ทรัพยากรธรรมชาติ:</strong> ดินและน้ำอุดมสมบูรณ์ มีแร่โลหะสำคัญ เช่น <strong>เหล็ก ทองแดง ดีบุก ทองคำ แร่อัญมณี</strong> ทำให้ชุมชนพัฒนาตนเองได้รวดเร็ว</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>2. เศรษฐกิจเอื้ออำนวย</h4>
+          <ul>
+            <li>ทรัพยากรดี อุดมสมบูรณ์ → มี <strong>ประชากรมาก</strong></li>
+            <li>ประชากรมาก → เกิด <strong>ชุมชน</strong></li>
+            <li>เกิดชุมชน → เกิด <strong>กิจกรรมทางเศรษฐกิจ</strong> การแลกเปลี่ยนสินค้า และการใช้เงินตราซื้อขายกัน</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>3. เป็นแหล่งศูนย์รวมรับวัฒนธรรม</h4>
+          <ul>
+            <li>ทำเลเหมาะสม เดินทางคมนาคมสะดวก จึงรับวัฒนธรรมจากดินแดนที่มาติดต่อค้าขาย</li>
+            <li>รับจาก: <strong>จีน</strong> (เหนือ), <strong>กัมพูชา</strong> (ตะวันออก), <strong>อินเดีย/พม่า</strong> (ตะวันตก), <strong>ชวา/มลายู</strong> (ใต้), และ <strong>อาหรับ</strong> ที่อยู่ห่างไกล</li>
+            <li>นำมา <strong>ดัดแปลง</strong> เป็นศาสนา กฎหมาย ภาษา ศิลปกรรม และรูปแบบการปกครอง</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.3 Suvarnabhumi -->
+    <div id="ch1-suvarnabhumi" class="section-block card">
+      <div class="section-header">
+        <h2><span class="num-circle">3</span> การขยายตัวของชุมชนในดินแดนสุวรรณภูมิ</h2>
+        <span class="ref-tag">อ้างอิงชีทหน้า 4–5</span>
+      </div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>การติดต่อและวัฒนธรรมที่รับมา</h4>
+          <ul>
+            <li>ติดต่อกับต่างชาติตั้งแต่ประมาณ <strong>ปลายยุคโลหะ</strong></li>
+            <li><strong>จุดประสงค์สำคัญ 2 อย่าง:</strong> (1) ซื้อขายแลกเปลี่ยนสินค้า (2) เผยแผ่ศาสนา</li>
+            <li><strong>อินเดียขนานนามว่า "สุวรรณภูมิ"</strong> = ดินแดนแห่งทองคำ (ดินแดนที่จะนำความร่ำรวยมาให้)</li>
+            <li><strong>สินค้าที่อินเดียนำมา:</strong> เครื่องประดับทำจากหินมีค่าและแก้ว, รูปเคารพในศาสนาต่างๆ</li>
+            <li><strong>สิ่งที่รับจากต่างชาติ:</strong> ระเบียบการปกครองแบบอินเดีย, ศาสนา-ความเชื่อ-การใช้ภาษา, อักษรอินเดีย (พัฒนาต่อเป็นอักษรของตน), งานศิลปกรรม</li>
+          </ul>
+          <div class="callout" style="margin-bottom:0;">
+            <strong>คีย์เวิร์ดสำคัญ: "Localization"</strong> คือ เอกลักษณ์การรับวัฒนธรรม โดยรับความเจริญของผู้อื่นมาแล้ว ค่อยๆ ปรับเป็นของตนเองในท้ายที่สุด
+          </div>
+        </div>
+        <div class="mini-card">
+          <h4>พัฒนาการของชุมชนเป็นบ้านเมืองและรัฐ</h4>
+          <ul>
+            <li><strong>พุทธศตวรรษที่ 7–8 (ชัดเจนขึ้นทุกภาค):</strong>
+              <ul>
+                <li><strong>ภาคใต้</strong> (ตั้งแต่ชุมพร สุราษฎร์ธานีลงไป): เช่น ตามพรลิงค์</li>
+                <li><strong>ภาคกลาง:</strong> เมืองอู่ทอง, เมืองศรีมโหสถ, เมืองละโว้, เมืองสุพรรณบุรี</li>
+                <li><strong>ภาคเหนือ:</strong> เมืองเชลียง, เวียงเชียงแสน, เวียงพะเยา, เวียงเชียงทอง</li>
+                <li><strong>ภาคอีสาน:</strong> เมืองหนองหานหลวง, เมืองพิมาย</li>
+              </ul>
+            </li>
+            <li><strong>พุทธศตวรรษที่ 12–15 (ปรากฏหลักฐานการมี "รัฐ"):</strong>
+              <ul>
+                <li>ภาคกลาง: <strong>ทวารวดี, ละโว้</strong></li>
+                <li>ภาคเหนือ: <strong>หริภุญชัย</strong></li>
+                <li>ภาคใต้: <strong>ตามพรลิงค์</strong></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.4 - 1.12 Ancient Kingdoms -->
+    <div id="ch1-kingdoms" class="section-block card">
+      <div class="section-header">
+        <h2><span class="num-circle">4–12</span> อาณาจักรโบราณในดินแดนไทยและใกล้เคียง (ครบทั้ง 9 อาณาจักร)</h2>
+        <span class="ref-tag">อ้างอิงชีทหน้า 5–8</span>
+      </div>
+
+      <div class="toolbar">
+        <span style="font-weight:700; font-size:14px;">กรองตามภูมิภาค:</span>
+        <button class="btn btn-primary" onclick="filterKingdoms('all', this)">ทั้งหมด (9)</button>
+        <button class="btn" onclick="filterKingdoms('south-east', this)">ใต้ / ปากน้ำโขง</button>
+        <button class="btn" onclick="filterKingdoms('central', this)">ภาคกลาง</button>
+        <button class="btn" onclick="filterKingdoms('northeast', this)">ภาคอีสาน</button>
+        <button class="btn" onclick="filterKingdoms('north', this)">ภาคเหนือ</button>
+      </div>
+
+      <div id="kingdoms-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 2 ==================== -->
+  <section id="tab-ch2" class="tab-panel">
+    <div class="subnav">
+      <span class="subnav-label">ข้ามไปหัวข้อ:</span>
+      <a class="pill-link" href="#ch2-sukhothai">1–6. อาณาจักรสุโขทัย</a>
+      <a class="pill-link" href="#ch2-ayutthaya">7–11. อาณาจักรอยุธยา (34 กษัตริย์)</a>
+      <a class="pill-link" href="#ch2-thonburi">12–15. อาณาจักรธนบุรี</a>
+      <a class="pill-link" href="#ch2-rattanakosin">16–20. กรุงรัตนโกสินทร์ &amp; กทม.</a>
+      <a class="pill-link" href="#ch2-monarchy">21–34. สถาบันพระมหากษัตริย์</a>
+      <button class="pill-link" onclick="switchTab('maps', 'map3')">ดูแผนที่ 4 ราชธานี</button>
+    </div>
+
+    <!-- Sukhothai -->
+    <div id="ch2-sukhothai" class="section-block card">
+      <div class="section-header">
+        <h2><span class="num-circle">1</span> อาณาจักรสุโขทัย (ราชวงศ์พระร่วง ปกครองตลอด 200 ปี)</h2>
+        <span class="ref-tag">อ้างอิงชีทหน้า 8–9</span>
+      </div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>การสถาปนาและปัจจัยสำคัญ</h4>
+          <ul>
+            <li>เดิมเมืองสุโขทัยและศรีสัชนาลัยมีเจ้าเมืองชื่อ <strong>พ่อขุนศรีนาวนำถม</strong> ปกครอง</li>
+            <li>ต่อมา <strong>ขอมสบาดโขลญลำพง</strong> เข้ามามีอำนาจปกครองเมืองทั้งสอง</li>
+            <li><strong>พ่อขุนบางกลางหาว</strong> (เจ้าเมืองบางยาง) + <strong>พ่อขุนผาเมือง</strong> (เจ้าเมืองราด) ผนึกกำลังขับไล่ขอม ชิงเมืองสุโขทัยคืน</li>
+            <li>สถาปนากรุงสุโขทัยเป็นราชธานี อภิเษกพ่อขุนบางกลางหาวเป็น <strong>พ่อขุนศรีอินทราทิตย์</strong></li>
+            <li><strong>ปัจจัย 4 ข้อ:</strong> (1) ความสามารถผู้นำชาวไทย (2) รักความเป็นอิสระ (3) บ้านเมืองอุดมสมบูรณ์เหมาะแก่เกษตร (4) <strong>ปัจจัยภายนอก:</strong> ขอมเสื่อมอำนาจหลังสมัยพระเจ้าชัยวรมันที่ 7 (พ.ศ. 1724–1761) กษัตริย์ขอมขาดความเข้มแข็ง</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>ที่ตั้ง อาณาเขต (ศิลาจารึกหลักที่ 1) และความเสื่อม</h4>
+          <ul>
+            <li><strong>ที่ตั้ง:</strong> ริมฝั่ง <strong>แม่น้ำยม</strong> ค้าขายได้ทั้งทางบกไปทางเหนือ และทางน้ำลงสู่ที่ราบแม่น้ำเจ้าพระยาทางใต้</li>
+            <li><strong>ทิศเหนือและตะวันออกเฉียงเหนือ:</strong> ถึงลุ่มแม่น้ำโขง</li>
+            <li><strong>ทิศตะวันตก:</strong> ถึงเมืองฉอด (อ.แม่สอด จ.ตาก) และหัวเมืองมอญติดกับพม่า</li>
+            <li><strong>ทิศใต้:</strong> ถึงเมืองนครศรีธรรมราชไปจดทะเล</li>
+            <li><strong>ความเสื่อมอำนาจ:</strong> กษัตริย์ห่างเหินราษฎร, ถูกตัดเส้นทางเศรษฐกิจ, แตกแยกภายใน (พญาลิไททรงย้ายเมืองหลวงไป <strong>พิษณุโลก</strong>; พ.ศ. 1921 ตกเป็นประเทศราชอยุธยา 10 ปี เป็นอิสระ พ.ศ. 1931; เกิดแย่งชิงราชสมบัติตั้งแต่พญาไสยลือไท จนถึงพญาบาลเมืองกับพญาราม) → เมื่อ <strong>พระมหาธรรมราชาที่ 4 (บรมปาล)</strong> สิ้นพระชนม์ <strong>สมเด็จพระบรมราชาธิราชที่ 2</strong> ผนวกสุโขทัยเข้ากับอยุธยา ส่งพระราเมศวรไปครองพิษณุโลก <strong>พ.ศ. 1981</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <h4 style="margin:16px 0 6px;">รายพระนามพระมหากษัตริย์สุโขทัย (9 พระองค์ ราชวงศ์พระร่วง)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ลำดับ</th><th>พระนาม</th><th>ปีครองราชย์ (พ.ศ.)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>พ่อขุนศรีอินทราทิตย์</td><td>1780 – ...</td></tr>
+            <tr><td>2</td><td>พ่อขุนบานเมือง</td><td>... – 1822</td></tr>
+            <tr><td>3</td><td>พระขุนรามราช (พ่อขุนรามคำแหง)</td><td>1822 – 1842</td></tr>
+            <tr><td>4</td><td>พระยาเลอไท</td><td>1842 – 1882</td></tr>
+            <tr><td>5</td><td>พระยางั่วนำถม</td><td>1882 – 1890</td></tr>
+            <tr><td>6</td><td>พระมหาธรรมราชาที่ 1 (ลิไท)</td><td>1890 – 1917</td></tr>
+            <tr><td>7</td><td>พระมหาธรรมราชาที่ 2</td><td>1917 – 1942</td></tr>
+            <tr><td>8</td><td>พระมหาธรรมราชาที่ 3 (ไสลือไท)</td><td>1942 – 1962</td></tr>
+            <tr><td>9</td><td>พระมหาธรรมราชาที่ 4 (บรมปาล)</td><td>1962 – 1981</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Ayutthaya -->
+    <div id="ch2-ayutthaya" class="section-block card">
+      <div class="section-header">
+        <h2><span class="num-circle">2</span> อาณาจักรอยุธยา (สถาปนา พ.ศ. 1893 – เสียกรุง พ.ศ. 2310)</h2>
+        <span class="ref-tag">อ้างอิงชีทหน้า 9–11</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>การสถาปนาและตำนานพระเจ้าอู่ทอง</h4>
+          <ul>
+            <li>ก่อน พ.ศ. 1893 มีชุมชนเดิมคือ <strong>แคว้นสุพรรณภูมิ</strong> และ <strong>อาณาจักรละโว้</strong></li>
+            <li><strong>ตำนานที่มาพระเจ้าอู่ทอง 3 แบบ:</strong>
+              <ol style="padding-left:18px; margin:4px 0;">
+                <li>มาจากเชียงแสน อพยพมากำแพงเพชร</li>
+                <li>มาจากเพชรบุรี (วันวลิต และคำให้การชาวกรุงเก่า)</li>
+                <li>สืบราชสมบัติละโว้ อโยธยา มาอภิเษกกับธิดาสุพรรณภูมิ (ชินกาลมาลีปกรณ์ และพระราชพงศาวดารฉบับพระราชหัตถเลขา)</li>
+              </ol>
+            </li>
+            <li>พาผู้คนอพยพหนีโรคระบาดมาตั้งเมืองใหม่ หลักฐานความเจริญก่อนตั้งกรุงคือ <strong>พระพุทธรูปวัดพนัญเชิง</strong></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>ปัจจัยสถาปนา อาณาเขต และสาเหตุการสิ้นสุดอำนาจ</h4>
+          <ul>
+            <li><strong>ปัจจัย 4 ข้อ:</strong> (1) อุดมสมบูรณ์ มี <strong>แม่น้ำสำคัญ 3 สาย</strong> เป็นเกาะ/ป้อมปราการ (2) ใกล้ปากแม่น้ำ ค้าขายสะดวกโดยเฉพาะกับ <strong>จีน</strong> (3) การทูตทำไมตรีกับขอมและสุโขทัย (4) เครือญาติสุพรรณภูมิและละโว้สนับสนุน</li>
+            <li><strong>อาณาเขต 4 ทิศ:</strong> ตะวันออก (กัมพูชา+ที่ราบสูงโคราช), เหนือ (สุโขทัย), ใต้ (แหลมมลายู), ตะวันตก (เมืองท่า <strong>ทวาย มะริด ตะนาวศรี</strong>)</li>
+            <li><strong>สาเหตุสิ้นสุดอำนาจ:</strong> เสียกรุง 2 ครั้ง (ครั้งที่ 1 พ.ศ. 2112 สมัยพระมหินทราธิราช; ครั้งที่ 2 พ.ศ. 2310 สมัยพระที่นั่งสุริยาศน์อมรินทร์/พระเจ้าเอกทัศ), สูญเสียขุนนางแม่ทัพเพราะขัดแย้งการเมือง, ว่างเว้นศึกสงคราม, กำลังคนอ่อนแอ (ไพร่หลวงเหนื่อยยากกว่าไพร่ส่วย/ไพร่สม จึงหนีไปสวามิภักดิ์ขุนนาง), แผนรบพม่าเปลี่ยน (ตีหัวเมืองเหนือ-ใต้ กวาดต้อนคน/เสบียง ปิดล้อมพระนครให้โดดเดี่ยว วางแผนรบระยะยาวทั้งฤดูแล้งและฤดูน้ำหลาก)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4 style="margin:18px 0 8px;">ตารางพระมหากษัตริย์อยุธยาครบทั้ง 34 พระองค์ (5 ราชวงศ์)</h4>
+      <div class="toolbar">
+        <input id="king-search" class="input" type="text" placeholder="ค้นหาพระนามหรือปี พ.ศ..." oninput="renderAyutthayaKings()" />
+        <select id="dynasty-filter" class="input" onchange="renderAyutthayaKings()">
+          <option value="all">ทุกกราชวงศ์ (34 พระองค์)</option>
+          <option value="อู่ทอง">ราชวงศ์อู่ทอง</option>
+          <option value="สุพรรณภูมิ">ราชวงศ์สุพรรณภูมิ</option>
+          <option value="สุโขทัย">ราชวงศ์สุโขทัย</option>
+          <option value="ปราสาททอง">ราชวงศ์ปราสาททอง</option>
+          <option value="บ้านพลูหลวง">ราชวงศ์บ้านพลูหลวง</option>
+        </select>
+      </div>
+      <div class="table-wrap" style="max-height:380px; overflow-y:auto;">
+        <table>
+          <thead><tr><th>ที่</th><th>พระนาม</th><th>ราชวงศ์</th><th>ความสัมพันธ์</th><th>ปีครองราชย์</th></tr></thead>
+          <tbody id="ayutthaya-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Thonburi -->
+    <div id="ch2-thonburi" class="section-block card">
+      <div class="section-header">
+        <h2><span class="num-circle">3</span> อาณาจักรธนบุรี (พ.ศ. 2310–2325)</h2>
+        <span class="ref-tag">อ้างอิงชีทหน้า 11–12</span>
+      </div>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>การสถาปนาและสภาพที่ตั้ง</h4>
+          <ul>
+            <li><strong>พระยาตาก (สิน)</strong> ตีฝ่าวงล้อมพม่าไปตั้งมั่นที่ <strong>เมืองจันทบุรี</strong></li>
+            <li>ขับไล่พม่าแล้ว ไม่ใช้อยุธยาเป็นราชธานีเพราะ <strong>ทรุดโทรมมาก ยากที่จะฟื้นฟูให้เหมือนเดิม</strong></li>
+            <li><strong>ความเหมาะสมของธนบุรี 5 ข้อ:</strong> (1) เมืองหน้าด่านคุมเรือทะเลเข้าออก (2) น้ำลึก ศัตรูต้องมีเรือรบ (3) ใกล้ทะเล มีป้อมสองฟากแม่น้ำคือ <strong>ป้อมวิไชยประสิทธิ์</strong> และ <strong>ป้อมวิไชเยนทร์</strong> (4) สะดวกแก่ทางหนีทีไล่ไปจันทบุรี/ชายทะเล (5) ห่างปากน้ำเจ้าพระยาเพียง 1 วัน สะดวกส่งกำลังบำรุง/รับอาวุธ/ค้าขาย และคุมการลำเลียงอาวุธขึ้นเหนือ</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>วิธีสร้างความเป็นปึกแผ่น</h4>
+          <ul>
+            <li>รวบรวมผู้คนตั้งบ้านเมืองอย่างรวดเร็ว</li>
+            <li><strong>เมืองที่ฟื้นตัวใหม่ 11 เมือง:</strong> กรุงเก่า (อยุธยา), ลพบุรี, อ่างทอง, ฉะเชิงเทรา, ชลบุรี, ระยอง, จันทบุรี, ตราด, นครชัยศรี, สมุทรสงคราม, เพชรบุรี</li>
+            <li><strong>ปราบ 4 ชุมนุมสำคัญ:</strong>
+              <ul>
+                <li>ชุมนุมเจ้าพิษณุโลก (เรือง)</li>
+                <li>ชุมนุมเจ้าพิมาย (กรมหมื่นเทพพิพิธ)</li>
+                <li>ชุมนุมเจ้านครศรีธรรมราช (หนู)</li>
+                <li>ชุมนุมเจ้าพระฝาง (สวางคบุรี อุตรดิตถ์)</li>
+              </ul>
+            </li>
+            <li>รวมแคว้นสำเร็จใน <strong>พ.ศ. 2313</strong> และได้ <strong>ล้านช้าง + กัมพูชา</strong> เป็นประเทศราช</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>ความวุ่นวายปลายรัชสมัย</h4>
+          <ul>
+            <li>พระเจ้าตากสินทรงมีพระสติฟั่นเฟือน เข้าพระทัยว่าบรรลุโสดาบัน ให้พระสงฆ์กราบ</li>
+            <li>คนร้ายกลุ่มหนึ่งที่กรุงเก่าปลุกปั่นราษฎร</li>
+            <li>ทรงส่ง <strong>พระยาสรรค์</strong> ขึ้นไปสอบสวน แต่พระยาสรรค์เข้ากับกบฏ ยกพวกปล้นพระราชวังธนบุรี (มี.ค. พ.ศ. 2324) บังคับออกผนวช คุมไว้ที่ <strong>วัดอรุณราชวราราม</strong></li>
+            <li><strong>สมเด็จเจ้าพระยามหากษัตริย์ศึก</strong> (ขณะไปปราบกบฏที่เขมร/กำลังตีเมืองเสียมราฐ) รีบยกทัพกลับทางปราจีนบุรี สอบสวนและประชุมข้าราชการ เห็นว่าไม่ทรงอยู่ในทศพิธราชธรรม จึงสำเร็จโทษ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rattanakosin -->
+    <div id="ch2-rattanakosin" class="section-block card">
+      <div class="section-header">
+        <h2><span class="num-circle">4</span> กรุงรัตนโกสินทร์ และความสำคัญของกรุงเทพมหานคร</h2>
+        <span class="ref-tag">อ้างอิงชีทหน้า 12–13</span>
+      </div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>เหตุผลที่ย้ายราชธานี (ธนบุรี vs กรุงเทพฯ)</h4>
+          <p style="margin:4px 0;"><strong>ธนบุรีไม่เหมาะเป็นเมืองหลวงถาวร 4 ข้อ:</strong></p>
+          <ul>
+            <li>พระราชวังเดิมคับแคบ มีวัดขนาบ 2 ข้าง (วัดอรุณฯ และวัดโมฬีโลกยาราม)</li>
+            <li>ตั้งอยู่บน <strong>ท้องคุ้งแม่น้ำเจ้าพระยา</strong> น้ำกัดเซาะตลิ่งพังทลายตลอดเวลา</li>
+            <li>ไม่เหมาะแก่ยุทธศาสตร์ มีแม่น้ำผ่ากลางเมืองเสมือน <strong>"เมืองอกแตก"</strong></li>
+            <li>ฝั่งกรุงเทพฯ (บางกอก) เป็นทุ่งโล่งกว้าง ขยายเมืองได้กว้างขวาง</li>
+          </ul>
+          <p style="margin:8px 0 4px;"><strong>ทำเลกรุงเทพฯ เหมาะสมกว่า 4 ข้อ:</strong></p>
+          <ul>
+            <li>ป้องกันข้าศึกสะดวก ไม่เป็นเมืองอกแตก</li>
+            <li>อยู่ฝั่งตะวันออกทาง <strong>หัวโค้งแม่น้ำเจ้าพระยา</strong> ได้แม่น้ำเป็นคูเมืองถึง 2 ด้าน</li>
+            <li>แม้เป็นที่ราบลุ่ม แต่ขยายบริเวณได้กว้างขวาง</li>
+            <li>ไม่มีปัญหาน้ำเซาะตลิ่งพัง</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>การสร้างราชธานีใหม่ &amp; ความสำคัญของ กทม.</h4>
+          <ul>
+            <li><strong>6 เม.ย. พ.ศ. 2325:</strong> อัญเชิญ ร.1 ขึ้นครองราชย์ ย้ายพระนครมาฝั่งตะวันออก</li>
+            <li>ย้ายชุมชนชาวจีนจากที่สร้างวังใหม่ไปอยู่ <strong>คลองวัดสามปลื้มถึงคลองวัดสำเพ็ง</strong></li>
+            <li><strong>พ.ศ. 2326:</strong> สร้างปราสาทราชมณเฑียร และ <strong>วัดพระศรีรัตนศาสดาราม</strong> ขุด <strong>คลองรอบกรุง และคลองมหานาค</strong></li>
+            <li>ใช้เวลาสร้าง <strong>3 ปี</strong> จึงทำบรมราชาภิเษกครั้งที่ 2 พระราชทานนามเต็ม (ต่อมา <strong>ร.4</strong> เปลี่ยน <em>บวรรัตนโกสินทร์</em> เป็น <em>อมรรัตนโกสินทร์</em>)</li>
+            <li><strong>ความสำคัญของ กทม.:</strong> ศูนย์กลางปกครอง, เศรษฐกิจการค้า, วัฒนธรรม, คมนาคมทางบก-อากาศ-ท่าเรือสำคัญ, ประชากรมากที่สุด (ก่อปัญหา: บ้านเรือนแออัด ค่าครองชีพสูง แย่งงาน จราจร อาชญากรรม สิ่งแวดล้อม)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monarchy -->
+    <div id="ch2-monarchy" class="section-block card">
+      <div class="section-header">
+        <h2><span class="num-circle">5</span> สถาบันพระมหากษัตริย์ในสังคมไทย (หัวข้อ 21–34)</h2>
+        <span class="ref-tag">อ้างอิงชีทหน้า 13–14</span>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">รากศัพท์และคติความเชื่อ (ข้อ 21)</div>
+        คำว่า <strong>"กษัตริย์"</strong> มาจากภาษาสันสกฤต แปลว่า <strong>ผู้ป้องกันภัย นักรบ</strong> | คติอินเดียโบราณถือว่าเป็นส่วนหนึ่งของเทพเจ้า คือ <strong>พระวิษณุ</strong> อวตารลงมาปัดป้องภยันตรายและปกป้องโลก
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>พัฒนาการฐานะพระมหากษัตริย์ 4 ยุค (ข้อ 22–29)</h4>
+          <ul>
+            <li><strong>สมัยสุโขทัย:</strong> ใกล้ชิดประชาชนแบบ <strong>พ่อปกครองลูก</strong> → ตอนปลายเปลี่ยนเป็น <strong>"มหาธรรมราชาธิราช"</strong> ความสัมพันธ์ห่างเหินขึ้น</li>
+            <li><strong>สมัยอยุธยา:</strong> ฐานะเป็น <strong>สมมุติเทพ / เทวราช / เจ้าชีวิต / เจ้าของที่ดินทั่วราชอาณาจักร</strong> ความสัมพันธ์แบบนายกับบ่าว ก่อเกิด <strong>ระบบเจ้าขุนมูลนาย</strong> แต่พระราชอำนาจถูกจำกัดด้วยหลักพุทธศาสนา: <strong>ทศพิธราชธรรม, จักรวรรดิวัตร, สังคหวัตถุ</strong> (สมัย <strong>พระบรมไตรโลกนาถ</strong> วางกฎเกณฑ์ซับซ้อน แต่งตั้ง <strong>พระมหาอุปราช</strong> ครั้งแรก)</li>
+            <li><strong>สมัยรัตนโกสินทร์:</strong> ติดต่อต่างชาติและปรับปรุงการปกครอง ประชาชนใกล้ชิดยิ่งขึ้น ทรงร่วมทุกข์ร่วมสุข เป็น <strong>ศูนย์รวมจิตใจของคนไทยทั้งชาติ</strong></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>บทบาทต่อการบริหารราชการ 3 ด้าน (ข้อ 30)</h4>
+          <ul>
+            <li><strong>ด้านพิธีการ:</strong> เปิด-ปิดสมัยประชุมรัฐสภา, เสด็จพระราชพิธีจรดพระนังคัลแรกนาขวัญ, พระราชทานปริญญาบัตร</li>
+            <li><strong>ด้านสังคมสงเคราะห์</strong></li>
+            <li><strong>ด้านการปกครอง:</strong> เกื้อกูลการปกครอง เช่น เสด็จฯ เยี่ยมเยียนพระราชทานสิ่งของแก่ผู้ประสบภัย และผู้ปฏิบัติหน้าที่ตามชายแดน/ท้องถิ่นที่มีผู้ก่อการร้าย</li>
+          </ul>
+          <h4 style="margin-top:12px;">ธรรมสำหรับพระมหากษัตริย์ (ข้อ 32)</h4>
+          <ul>
+            <li><strong>ทศพิธราชธรรม 10 ประการ</strong></li>
+            <li><strong>ธรรมะอื่นๆ อีก 4 ประการ:</strong> พิจารณาความชอบโดยยุติธรรม, ทำนุบำรุงผู้มีศีลสัตย์โดยยุติธรรม, เพิ่มพูนพระราชทรัพย์โดยยุติธรรม, รักษาพระนครให้สุขเกษมสำราญโดยยุติธรรม</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="mini-card">
+          <h4>การขนานนามพระมหากษัตริย์ (ข้อ 31)</h4>
+          <ul>
+            <li><strong>สุโขทัย:</strong> ใช้ <strong>"พ่อขุน"</strong> (พ่อขุนศรีอินทราทิตย์, พ่อขุนบาลเมือง) → ปลายสมัยรับพุทธลังกาวงศ์ ใช้ <strong>"พระมหาธรรมราชา"</strong></li>
+            <li><strong>อยุธยา:</strong> อิทธิพลขอม มีคำว่า <strong>"สมเด็จ"</strong> นำหน้า (เช่น สมเด็จพระรามาธิบดีที่ 1, สมเด็จพระนารายณ์ฯ)</li>
+            <li><strong>รัตนโกสินทร์:</strong>
+              <ul>
+                <li>ร.1–3: "สมเด็จพระบรมราชาธิราชรามาธิบดี" / ประชาชนเรียก ร.1 <strong>แผ่นดินต้น</strong>, ร.2 <strong>แผ่นดินกลาง</strong>, ร.3 <strong>แผ่นดินปลาย</strong></li>
+                <li>ร.3 สร้างพระพุทธรูปยืนปางห้ามสมุทรถวาย ร.1–2 จึงขนานพระนาม <em>พระพุทธยอดฟ้าจุฬาโลก</em> และ <em>พระพุทธเลิศหล้านภาลัย</em></li>
+                <li>ร.3 เดิมชื่อ <strong>ทับ</strong> (ร.4 ถวายนาม <em>พระนั่งเกล้าเจ้าอยู่หัว</em>) | ร.4 เดิมชื่อ <strong>มงกุฎ</strong></li>
+                <li>ร.4 กำหนด: <strong>"ปรเมนทร์"</strong> = รัชกาลเลขคู่ (เช่น ร.4, ร.6) | <strong>"ปรมินทร์"</strong> = รัชกาลเลขคี่</li>
+                <li>ผ่านบรมราชาภิเษกแล้วใช้ <strong>"พระบาท"</strong> (ไม่ผ่านใช้ไม่ได้) และมีสมญานาม เช่น ร.5 = <strong>สมเด็จพระปิยมหาราช</strong></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>ราชสกุล &amp; พระราชพิธีจำเป็น (ข้อ 33–34)</h4>
+          <ul>
+            <li><strong>เจ้าฟ้า (ข้อ 33):</strong> เดิมใช้เรียกผู้เป็นประมุขบ้านเมือง (เจ้าฟ้าเชียงตุง, เจ้าฟ้าเมืองนาย) → ต่อมาหมายถึง <strong>โอรสของพระมหากษัตริย์</strong></li>
+            <li><strong>ประเภทการขึ้นครองราชย์:</strong>
+              <ul>
+                <li><strong>ปราบดาภิเษก:</strong> ปราบปรามศัตรูแล้วสถาปนาตน (สันสกฤต <em>ปราปต</em> = ถึงแล้ว)</li>
+                <li><strong>ราชาภิเษก:</strong> ขึ้นเป็นกษัตริย์โดยสืบเชื้อสาย</li>
+                <li><strong>อภิเษก</strong> = การรดน้ำ (พิธีพราหมณ์ตั้งแต่สมัยอยุธยา) เพื่อเป็นกษัตริย์โดยสมบูรณ์</li>
+              </ul>
+            </li>
+            <li><strong>ผลถ้าไม่ผ่านพระราชพิธีนี้ (ถือว่าไม่สมบูรณ์ 3 ข้อ):</strong>
+              <ol style="padding-left:18px; margin:4px 0;">
+                <li>ไม่มีสิทธิใช้คำนำหน้าว่า <strong>"พระบาท"</strong></li>
+                <li>ไม่มีสิทธิใช้ฉัตร 9 ชั้น (ใช้ได้แค่ <strong>7 ชั้น</strong>)</li>
+                <li>ไม่มีสิทธิเข้าหมู่พระราชมณเฑียร 3 พระที่นั่ง: <strong>จักรพรรดิพิมาน, ไพศาลทักษิณ, อมรินทรวินิจฉัย</strong></li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAPS TAB ==================== -->
+  <section id="tab-maps" class="tab-panel">
+    <div class="subnav">
+      <span class="subnav-label">เลือกแผนที่:</span>
+      <button class="pill-link active" id="btn-map1" onclick="showMap('map1')">แผนที่ 1: ถิ่นกำเนิดชนชาติไทย (5 แนวคิด)</button>
+      <button class="pill-link" id="btn-map2" onclick="showMap('map2')">แผนที่ 2: อาณาจักรโบราณ 9 แห่งในไทยและใกล้เคียง</button>
+      <button class="pill-link" id="btn-map3" onclick="showMap('map3')">แผนที่ 3: 4 ราชธานี (สุโขทัย–อยุธยา–ธนบุรี–กทม.)</button>
+    </div>
+
+    <!-- MAP 1 -->
+    <div id="map1" class="card map-section">
+      <div class="section-header">
+        <h2>แผนที่ 1: เปรียบเทียบตำแหน่งและเส้นทาง 5 แนวคิดถิ่นกำเนิดชนชาติไทย</h2>
+        <span class="ref-tag">คลิกจุดบนแผนที่หรือปุ่มด้านขวาเพื่อดูรายละเอียด</span>
+      </div>
+      <div class="map-layout">
+        <div class="map-box">
+          <div class="map-mode-bar">
+            <span><strong>แผนที่จริง (OpenStreetMap):</strong> ซูม/เลื่อนดูภูมิประเทศจริงได้</span>
+            <button class="btn" style="padding:3px 10px; font-size:12px;" onclick="toggleMapMode('map1', this)">สลับเป็นแผนที่แผนผัง</button>
+          </div>
+          <div id="leaflet-map1" class="real-map-canvas"></div>
+          <svg id="svg-map1" class="map-svg" style="display:none;" viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="520" fill="#dff0f8" />
+            <!-- Simplified Asia Landmass -->
+            <path d="M50,30 L560,30 L560,310 L460,310 L430,270 L390,280 L380,350 L330,370 L315,435 L295,435 L285,375 L250,340 L210,360 L180,290 L90,260 L50,180 Z" fill="#f5efe6" stroke="#c8beb0" stroke-width="2" />
+            <!-- Sumatra & Java -->
+            <path d="M270,445 L335,485 L325,498 L255,455 Z" fill="#f5efe6" stroke="#c8beb0" stroke-width="1.5" />
+            <path d="M350,498 L440,502 L440,512 L348,508 Z" fill="#f5efe6" stroke="#c8beb0" stroke-width="1.5" />
+            <!-- Rivers -->
+            <path d="M180,145 Q280,120 390,150" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="4,2" />
+            <text x="310" y="128" font-size="11" fill="#1d4ed8">แม่น้ำเหลือง</text>
+            <path d="M175,195 Q285,180 415,195" fill="none" stroke="#3b82f6" stroke-width="2.5" />
+            <text x="320" y="182" font-size="11" fill="#1d4ed8">แม่น้ำแยงซี</text>
+            <path d="M250,210 Q295,280 335,355" fill="none" stroke="#3b82f6" stroke-width="2" />
+            <text x="312" y="315" font-size="10" fill="#1d4ed8">แม่น้ำโขง</text>
+
+            <!-- Migration Arrows -->
+            <path d="M135,72 Q210,115 265,185" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4" />
+            <path d="M265,195 L290,255" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4" />
+            <path d="M335,245 Q300,285 280,315" fill="none" stroke="#1d4ed8" stroke-width="2.5" />
+            <path d="M305,465 Q295,400 285,355" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4,4" />
+
+            <!-- Pins -->
+            <g class="map-pin selected" data-key="altai" onclick="selectMapInfo('map1','altai',this)">
+              <circle cx="135" cy="70" r="14" fill="#dc2626" />
+              <text x="135" y="75" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">1</text>
+              <text x="155" y="74" font-size="12" font-weight="bold" fill="#231f20">เทือกเขาอัลไต</text>
+            </g>
+            <g class="map-pin" data-key="sichuan" onclick="selectMapInfo('map1','sichuan',this)">
+              <circle cx="265" cy="190" r="14" fill="#d97706" />
+              <text x="265" y="195" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">2</text>
+              <text x="205" y="180" font-size="12" font-weight="bold" fill="#231f20">มณฑลเสฉวน</text>
+            </g>
+            <g class="map-pin" data-key="southchina" onclick="selectMapInfo('map1','southchina',this)">
+              <circle cx="335" cy="245" r="14" fill="#1d4ed8" />
+              <text x="335" y="250" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">3</text>
+              <text x="355" y="248" font-size="12" font-weight="bold" fill="#231f20">จีนตอนใต้ (ยูนนาน-กวางสี-กวางตุ้ง)</text>
+            </g>
+            <g class="map-pin" data-key="thailand" onclick="selectMapInfo('map1','thailand',this)">
+              <circle cx="280" cy="330" r="14" fill="#047857" />
+              <text x="280" y="335" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">4</text>
+              <text x="215" y="334" font-size="12" font-weight="bold" fill="#231f20">ไทยปัจจุบัน</text>
+            </g>
+            <g class="map-pin" data-key="islands" onclick="selectMapInfo('map1','islands',this)">
+              <circle cx="315" cy="465" r="14" fill="#7c3aed" />
+              <text x="315" y="470" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">5</text>
+              <text x="336" y="468" font-size="12" font-weight="bold" fill="#231f20">มลายู / หมู่เกาะชวา</text>
+            </g>
+          </svg>
+        </div>
+        <div class="map-info">
+          <div class="map-chip-list" id="map1-chips"></div>
+          <div id="map1-detail"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP 2 -->
+    <div id="map2" class="card map-section" style="display:none;">
+      <div class="section-header">
+        <h2>แผนที่ 2: ที่ตั้งอาณาจักรโบราณทั้ง 9 แห่งในดินแดนไทยและใกล้เคียง</h2>
+        <span class="ref-tag">คลิกหมายเลขอาณาจักรบนแผนที่เพื่อดูตำแหน่งและจุดเด่น</span>
+      </div>
+      <div class="map-layout">
+        <div class="map-box">
+          <div class="map-mode-bar">
+            <span><strong>แผนที่จริง (OpenStreetMap):</strong> ซูม/เลื่อนดูภูมิประเทศจริงได้</span>
+            <button class="btn" style="padding:3px 10px; font-size:12px;" onclick="toggleMapMode('map2', this)">สลับเป็นแผนที่แผนผัง</button>
+          </div>
+          <div id="leaflet-map2" class="real-map-canvas"></div>
+          <svg id="svg-map2" class="map-svg" style="display:none;" viewBox="0 0 560 580" xmlns="http://www.w3.org/2000/svg">
+            <rect width="560" height="580" fill="#dff0f8" />
+            <!-- Simplified Thailand + Neighbors -->
+            <path d="M180,40 L270,40 L310,120 L430,170 L460,260 L410,330 L450,410 L360,410 L300,320 L250,310 L230,380 L250,470 L290,530 L240,545 L200,450 L180,350 L165,240 L150,130 Z" fill="#f5efe6" stroke="#c8beb0" stroke-width="2" />
+            <!-- Sumatra hint -->
+            <path d="M160,515 L235,575 L195,578 L135,530 Z" fill="#f5efe6" stroke="#c8beb0" stroke-width="1.5" />
+            <!-- Mekong & Chao Phraya -->
+            <path d="M225,55 Q330,105 435,175 Q445,270 430,410" fill="none" stroke="#3b82f6" stroke-width="2.5" />
+            <text x="365" y="135" font-size="11" fill="#1d4ed8">แม่น้ำโขง</text>
+            <path d="M210,130 Q235,210 235,295" fill="none" stroke="#3b82f6" stroke-width="2.5" />
+            <text x="160" y="220" font-size="11" fill="#1d4ed8">เจ้าพระยา</text>
+            <text x="105" y="420" font-size="11" fill="#0369a1">ทะเลอันดามัน</text>
+            <text x="275" y="395" font-size="11" fill="#0369a1">อ่าวไทย</text>
+
+            <!-- Kingdom Pins -->
+            <g class="map-pin selected" onclick="selectMapInfo('map2','yonok',this)">
+              <circle cx="220" cy="65" r="13" fill="#c00000" /><text x="220" y="70" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">11</text>
+              <text x="237" y="69" font-size="11" font-weight="bold" fill="#231f20">โยนกนคร (เชียงแสน)</text>
+            </g>
+            <g class="map-pin" onclick="selectMapInfo('map2','lanna',this)">
+              <circle cx="192" cy="95" r="13" fill="#b45309" /><text x="192" y="100" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">12</text>
+              <text x="115" y="99" font-size="11" font-weight="bold" fill="#231f20">ล้านนา (เชียงใหม่)</text>
+            </g>
+            <g class="map-pin" onclick="selectMapInfo('map2','hariphunchai',this)">
+              <circle cx="198" cy="128" r="13" fill="#047857" /><text x="198" y="133" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">10</text>
+              <text x="102" y="132" font-size="11" font-weight="bold" fill="#231f20">หริภุญชัย (ลำพูน)</text>
+            </g>
+            <g class="map-pin" onclick="selectMapInfo('map2','kotrabun',this)">
+              <circle cx="405" cy="185" r="13" fill="#6d28d9" /><text x="405" y="190" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">9</text>
+              <text x="320" y="189" font-size="11" font-weight="bold" fill="#231f20">โคตรบูร (นครพนม)</text>
+            </g>
+            <g class="map-pin" onclick="selectMapInfo('map2','lavo',this)">
+              <circle cx="255" cy="245" r="13" fill="#1d4ed8" /><text x="255" y="250" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">7</text>
+              <text x="272" y="249" font-size="11" font-weight="bold" fill="#231f20">ละโว้ (ลพบุรี)</text>
+            </g>
+            <g class="map-pin" onclick="selectMapInfo('map2','dvaravati',this)">
+              <circle cx="220" cy="285" r="13" fill="#c00000" /><text x="220" y="290" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">6</text>
+              <text x="112" y="289" font-size="11" font-weight="bold" fill="#231f20">ทวารวดี (นครชัยศรี)</text>
+            </g>
+            <g class="map-pin" onclick="selectMapInfo('map2','funan',this)">
+              <circle cx="430" cy="395" r="13" fill="#b45309" /><text x="430" y="400" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">4</text>
+              <text x="342" y="425" font-size="11" font-weight="bold" fill="#231f20">ฟูนัน (ปากแม่น้ำโขง)</text>
+            </g>
+            <g class="map-pin" onclick="selectMapInfo('map2','srivijaya',this)">
+              <circle cx="215" cy="435" r="13" fill="#1d4ed8" /><text x="215" y="440" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">8</text>
+              <text x="232" y="439" font-size="11" font-weight="bold" fill="#231f20">ศรีวิชัย (ไชยา/สุมาตรา)</text>
+            </g>
+            <g class="map-pin" onclick="selectMapInfo('map2','tambralinga',this)">
+              <circle cx="242" cy="472" r="13" fill="#047857" /><text x="242" y="477" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">5</text>
+              <text x="258" y="476" font-size="11" font-weight="bold" fill="#231f20">ตามพรลิงค์ (นครศรีฯ)</text>
+            </g>
+          </svg>
+        </div>
+        <div class="map-info">
+          <div class="map-chip-list" id="map2-chips"></div>
+          <div id="map2-detail"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP 3 -->
+    <div id="map3" class="card map-section" style="display:none;">
+      <div class="section-header">
+        <h2>แผนที่ 3: ยุทธศาสตร์ที่ตั้ง 4 ราชธานี (สุโขทัย–อยุธยา–ธนบุรี–รัตนโกสินทร์)</h2>
+        <span class="ref-tag">เปรียบเทียบทำเลที่ตั้งและเหตุผลการย้ายราชธานี</span>
+      </div>
+      <div class="map-layout">
+        <div class="map-box">
+          <div class="map-mode-bar">
+            <span><strong>แผนที่จริง (OpenStreetMap):</strong> ซูม/เลื่อนดูภูมิประเทศจริงได้</span>
+            <button class="btn" style="padding:3px 10px; font-size:12px;" onclick="toggleMapMode('map3', this)">สลับเป็นแผนที่แผนผัง</button>
+          </div>
+          <div id="leaflet-map3" class="real-map-canvas"></div>
+          <svg id="svg-map3" class="map-svg" style="display:none;" viewBox="0 0 560 520" xmlns="http://www.w3.org/2000/svg">
+            <rect width="560" height="520" fill="#dff0f8" />
+            <path d="M120,30 L440,30 L440,360 L330,360 L290,480 L190,480 L170,330 L120,250 Z" fill="#f5efe6" stroke="#c8beb0" stroke-width="2" />
+            <!-- Yom & Chao Phraya -->
+            <path d="M245,60 L245,165 Q250,240 245,355" fill="none" stroke="#3b82f6" stroke-width="3" />
+            <text x="255" y="130" font-size="11" fill="#1d4ed8">แม่น้ำยม → เจ้าพระยา</text>
+            <text x="235" y="410" font-size="12" fill="#0369a1">อ่าวไทย</text>
+
+            <!-- Pins -->
+            <g class="map-pin selected" onclick="selectMapInfo('map3','sukhothai',this)">
+              <circle cx="245" cy="115" r="15" fill="#b45309" /><text x="245" y="120" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">1</text>
+              <text x="266" y="119" font-size="13" font-weight="bold" fill="#231f20">กรุงสุโขทัย (ริมแม่น้ำยม)</text>
+            </g>
+            <g class="map-pin" onclick="selectMapInfo('map3','ayutthaya',this)">
+              <circle cx="245" cy="245" r="15" fill="#c00000" /><text x="245" y="250" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">2</text>
+              <text x="266" y="249" font-size="13" font-weight="bold" fill="#231f20">กรุงศรีอยุธยา (เกาะแม่น้ำ 3 สาย)</text>
+            </g>
+            <g class="map-pin" onclick="selectMapInfo('map3','thonburi',this)">
+              <circle cx="232" cy="325" r="15" fill="#1d4ed8" /><text x="232" y="330" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">3</text>
+              <text x="108" y="329" font-size="13" font-weight="bold" fill="#231f20">กรุงธนบุรี (ฝั่งตะวันตก)</text>
+            </g>
+            <g class="map-pin" onclick="selectMapInfo('map3','bangkok',this)">
+              <circle cx="262" cy="332" r="15" fill="#047857" /><text x="262" y="337" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">4</text>
+              <text x="282" y="336" font-size="13" font-weight="bold" fill="#231f20">กรุงเทพฯ (ฝั่งตะวันออก)</text>
+            </g>
+            <g class="map-pin" onclick="selectMapInfo('map3','chanthaburi',this)">
+              <circle cx="365" cy="340" r="12" fill="#6d28d9" /><text x="365" y="344" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">★</text>
+              <text x="382" y="344" font-size="12" font-weight="bold" fill="#231f20">จันทบุรี (ที่ตั้งมั่นพระยาตาก)</text>
+            </g>
+          </svg>
+        </div>
+        <div class="map-info">
+          <div class="map-chip-list" id="map3-chips"></div>
+          <div id="map3-detail"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRACTICE TAB ==================== -->
+  <section id="tab-practice" class="tab-panel">
+    <div class="subnav">
+      <span class="subnav-label">แบบฝึกหัดท้ายชีท:</span>
+      <a class="pill-link" href="#sec-concepts">ทบทวนมโนทัศน์สำคัญ (16 ข้อ หน้า 15–16)</a>
+      <a class="pill-link" href="#sec-matching">จับคู่อาณาจักรโบราณ (35 ข้อ หน้า 16–17)</a>
+    </div>
+
+    <div id="sec-concepts" class="section-block card">
+      <div class="section-header">
+        <h2><span class="num-circle">A</span> ทบทวนมโนทัศน์สำคัญ 16 ข้อ (อ้างอิงหน้า 15–16)</h2>
+        <button class="btn" onclick="toggleAllConcepts()">เปิด/ปิดเฉลยทั้งหมด</button>
+      </div>
+      <div id="concepts-list"></div>
+    </div>
+
+    <div id="sec-matching" class="section-block card">
+      <div class="section-header">
+        <h2><span class="num-circle">B</span> แบบฝึกหัดจับคู่อาณาจักรโบราณ 35 ข้อ (หน้า 16–17)</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="checkMatching()">ตรวจคำตอบ</button>
+          <button class="btn" onclick="fillAllMatching()">ดูเฉลยทั้งหมด</button>
+          <button class="btn" onclick="resetMatching()">ล้างคำตอบ</button>
+        </div>
+      </div>
+      <p id="matching-score" style="font-weight:700; color:var(--brand); margin-top:0;"></p>
+      <div id="matching-list" style="border:1px solid var(--border); border-radius:10px; overflow:hidden;"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ================= TAB & MAP SWITCHING =================
+function switchTab(tabId, subMapId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+  if (tabId === 'maps') {
+    const activeMap = subMapId || (['map1', 'map2', 'map3'].find(id => document.getElementById(id).style.display !== 'none') || 'map1');
+    showMap(activeMap);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+function showMap(mapId) {
+  document.querySelectorAll('.map-section').forEach(m => m.style.display = (m.id === mapId ? 'block' : 'none'));
+  ['map1', 'map2', 'map3'].forEach(id => {
+    document.getElementById('btn-' + id).classList.toggle('active', id === mapId);
+  });
+  setTimeout(() => initLeafletMap(mapId), 50);
+}
+
+// Accordions
+document.querySelectorAll('.accordion-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    btn.nextElementSibling.classList.toggle('open', !expanded);
+  });
+});
+
+// ================= ANCIENT KINGDOMS DATA (Ch1: 4-12) =================
+const KINGDOMS = [
+  {
+    num: 4, name: "อาณาจักรฟูนัน", period: "พุทธศตวรรษที่ 7–11", region: "south-east",
+    location: "มีข้อสันนิษฐาน 2 บริเวณ: (1) ทางใต้ของเขมรปัจจุบัน บริเวณดินดอนสามเหลี่ยมปากแม่น้ำโขง (2) ลุ่มแม่น้ำเจ้าพระยา มีเมืองอู่ทองเป็นเมืองสำคัญ (พบเหรียญเงินฟูนัน เครื่องประดับ เครื่องใช้จำนวนมาก)",
+    points: [
+      "เรื่องราวมาจากบันทึกของทูตจีน <strong>คังไถ และ ชูยิง</strong>",
+      "เกิดขึ้นช่วง พ.ศ. 7–8 และสิ้นสุดราว พ.ศ. 10",
+      "เมืองหลวงชื่อ <strong>วยาธปุระ</strong> มีความสัมพันธ์ทางการทูตกับจีนและอินเดีย",
+      "วิถีชีวิต ขนบธรรมเนียม ประเพณี พิธีกรรมคล้ายอินเดีย",
+      "พิธีกรรมการตายมีทั้ง <strong>การฝังและเผา</strong>",
+      "ศาสนา: เดิมนับถือ <strong>พราหมณ์</strong> ต่อมาหันมานับถือ <strong>พุทธ</strong>",
+      "โบราณวัตถุ: พระพุทธรูปอินเดีย เทวรูปพระวิษณุ ลูกปัด เครื่องปั้นดินเผาแบบอินเดีย"
+    ]
+  },
+  {
+    num: 5, name: "อาณาจักรตามพรลิงค์", period: "พุทธศตวรรษที่ 7–13", region: "south-east",
+    location: "ดินแดนแถบ <strong>นครศรีธรรมราช</strong> (ก่อน พ.ศ. 18 ขอบเขตอำนาจสันนิษฐานว่าบริเวณเมืองไชยาลงมา)",
+    points: [
+      "นับถือศาสนาหลากหลาย: พุทธเถรวาทแบบทวารวดี, พุทธมหายาน, พราหมณ์-ฮินดู",
+      "เป็น <strong>ท่าเรือ จุดแวะพักสินค้า</strong> และศูนย์กลางคมนาคมจาก <strong>ทะเลอันดามันมาสู่อ่าวไทย</strong>",
+      "เจริญรุ่งเรืองทางเศรษฐกิจและการเมืองมาก จนขยายตัวเป็นอาณาจักร ภายหลังเปลี่ยนชื่อเป็น <strong>\"นครศรีธรรมราช\"</strong>"
+    ]
+  },
+  {
+    num: 6, name: "อาณาจักรทวารวดี", period: "พุทธศตวรรษที่ 12–16", region: "central",
+    location: "ลุ่มแม่น้ำเจ้าพระยาตอนล่าง ศูนย์กลางสันนิษฐานว่าอยู่แถบ <strong>เมืองนครชัยศรี (นครปฐม)</strong> หรือ <strong>เมืองละโว้ (ลพบุรี)</strong> ทางตะวันตกของลุ่มน้ำเจ้าพระยา",
+    points: [
+      "ซากเมืองศูนย์กลาง 11 แห่งตามชีท: ต.คูบัว (ราชบุรี), ต.พงตึก (กาญจนบุรี), เมืองพระรถ (ชลบุรี), เมืองอู่ตะเภา (ชัยนาท), เมืองนครชัยศรี (นครปฐม), เมืองศรีมโหสถ (ปราจีนบุรี), เมืองละโว้ (ลพบุรี), เมืองขีดขิน (สระบุรี), เมืองการุ้ง (อุทัยธานี), เมืองอู่ทอง (สุพรรณบุรี), เมืองศรีเทพ (เพชรบูรณ์) และในภาคอีสาน",
+      "การปกครอง: แต่ละเมืองมีหัวหน้า (อาจเป็นกษัตริย์) สังคมแบ่งชนชั้น",
+      "เศรษฐกิจ: เกษตรกรรมโดยเฉพาะ <strong>ข้าว</strong> ค้าขายข้าว ของป่า แร่ธาตุ แลกเครื่องประดับอินเดีย เครื่องถ้วยจีนและเปอร์เซีย",
+      "ผังเมือง: ตั้งใกล้แม่น้ำ/ลำคลอง ขุด <strong>คูเมืองรูปวงกลมหรือวงรี</strong> ถมดินเป็นกำแพงดิน 1–3 ชั้น",
+      "สถาปัตยกรรม: <strong>ก่ออิฐถือปูน ไม่นิยมก่อด้วยศิลาแลง</strong>, เจดีย์รูปเหลี่ยม องค์สถูประฆังคว่ำยอดเตี้ย เช่น <strong>พระปฐมเจดีย์องค์เดิม, เจดีย์วัดจุลประโทน (และพระประโทณเจดีย์)</strong>",
+      "สร้างพระพุทธรูป พระพุทธบาท และ <strong>ธรรมจักร</strong> มากมาย",
+      "เสื่อมลง พ.ศ. 16 จากการขยายอิทธิพลของ <strong>ขอมเมืองพระนคร</strong>"
+    ]
+  },
+  {
+    num: 7, name: "อาณาจักรละโว้ หรือลพบุรี", period: "พุทธศตวรรษที่ 11–18 (เจริญสูงสุด พ.ศ. 13)", region: "central",
+    location: "จังหวัดลพบุรีและภาคกลาง (บางเมืองซ้อนทับบนเมืองวัฒนธรรมทวารวดี)",
+    points: [
+      "ได้รับวัฒนธรรมทวารวดี และมีผู้กล่าวขานว่าละโว้เป็นศูนย์กลางของทวารวดี",
+      "ปกครองเหมือนเขมร คือแบบ <strong>เทวราชา / พุทธราชา</strong>",
+      "ศาสนา: ประชาชนส่วนใหญ่นับถือ <strong>พราหมณ์</strong> สมัยหลังนับถือพุทธเถรวาทแบบทวารวดี และมหายานแบบขอม",
+      "โบราณวัตถุ: แท่งหินศิวลึงค์ เทวรูปพระศิวะ พระนารายณ์, <strong>พระพุทธรูปนาคปรก (พระพักตร์คล้ายเทวรูป)</strong>, พระโพธิสัตว์ และ <strong>นางปรัชญาปารมิตา</strong>",
+      "สถาปัตยกรรมสำคัญ: <strong>พระปรางค์สามยอด, ปรางค์แขก</strong>"
+    ]
+  },
+  {
+    num: 8, name: "อาณาจักรศรีวิชัย", period: "พุทธศตวรรษที่ 12 (เจริญ พ.ศ. 13 – เสื่อม พ.ศ. 18)", region: "south-east",
+    location: "แผ่อำนาจตั้งแต่ปลายคาบสมุทรมลายูถึงเกาะชวาและสุมาตรา ศูนย์กลางถกเถียง 2 ทฤษฎี: <strong>เมืองไชยา จ.สุราษฎร์ธานี</strong> หรือ <strong>เมืองปาเล็มบัง เกาะสุมาตรา อินโดนีเซีย</strong>",
+    points: [
+      "<strong>ผู้ควบคุมเส้นทางเดินเรือ</strong> ระหว่าง อาหรับ เปอร์เซีย อินเดีย กับ จีน บริเวณ <strong>ช่องแคบมะละกา</strong>",
+      "โบราณวัตถุ: เทวรูป <strong>พระโพธิสัตว์อวโลกิเตศวร</strong> สลักด้วยศิลาและหล่อด้วยสัมฤทธิ์",
+      "สถาปัตยกรรมสำคัญ: <strong>พระบรมธาตุไชยา</strong>",
+      "ศาสนา: แรกๆ นับถือ <strong>พราหมณ์-ฮินดู</strong> → ต่อมานับถือ <strong>พุทธมหายาน</strong> → ช่วงหลังเปลี่ยนเป็น <strong>เถรวาทแบบลังกาวงศ์</strong>"
+    ]
+  },
+  {
+    num: 9, name: "อาณาจักรโคตรบูร", period: "พุทธศตวรรษที่ 12–16", region: "northeast",
+    location: "ลุ่มแม่น้ำภาคอีสาน สันนิษฐานว่าศูนย์กลางอยู่ที่ <strong>นครพนม</strong> (ตำนานอุรังคธาตุว่าอยู่ฝั่งซ้ายแม่น้ำโขง บริเวณเมืองท่าแขกเก่าของลาว) ครอบคลุมสองฝั่งโขงตั้งแต่หนองคาย อุดรธานี เวียงจันทน์ นครพนม ถึงอุบลราชธานี",
+    points: [
+      "เป็นชื่อตามตำนาน (ยังไม่มีหลักฐานทางโบราณคดีสนับสนุนชัดเจน)",
+      "ตำนานอุรังคธาตุกล่าวถึงการสร้าง <strong>เจดีย์พระธาตุพนม</strong> ที่นครพนม (เก่าแก่ที่สุดในอีสาน เชื่อว่าบรรจุ <strong>พระอุรังคธาตุ</strong> ส่วนหน้าพระอุระพระพุทธเจ้า)",
+      "เหตุที่เมืองในอีสานรวมตัวเป็นอาณาจักรใหญ่ไม่ได้ เพราะอยู่ท่ามกลางเขตอิทธิพลอาณาจักรใหญ่ (ขอม ล้านช้าง อยุธยา ธนบุรี รัตนโกสินทร์)"
+    ]
+  },
+  {
+    num: 10, name: "อาณาจักรหริภุญชัย", period: "พุทธศตวรรษที่ 14 – เสื่อม พ.ศ. 19", region: "north",
+    location: "ที่ราบลุ่มแม่น้ำปิงตอนบนและแม่น้ำวัง ศูนย์กลางคือ <strong>นครลำพูน (หริภุญชัย)</strong> เมืองรองคือ <strong>เมืองเขลางค์ (ลำปาง)</strong> และพบเวียงในเชียงใหม่ เช่น เวียงมโน เวียงเถาะ เวียงท่ากาน",
+    points: [
+      "ตำนานว่า พ.ศ. 1204 <strong>ฤๅษีวาสุเทพ</strong> สร้างเมือง แล้วอัญเชิญ <strong>พระนางจามเทวี</strong> แห่งกรุงละโว้มาปกครอง",
+      "เอกสารจีนเรียกว่า <strong>\"หนีหวังก๊ก\"</strong> (อาณาจักรผู้หญิงปกครอง)",
+      "ศูนย์กลางพระพุทธศาสนาภาคเหนือ วัดสำคัญ: <strong>เจดีย์วัดกู่กุด (วัดจามเทวี) จ.ลำพูน, วัดช้างยืน, วัดพระธาตุหริภุญชัย, วัดโลกโมฬีอาราม, พระพุทธรูปศิลา</strong>",
+      "ผังเมือง: <strong>รูปสี่เหลี่ยม กำแพงเมืองเป็นคันดิน 2 แถว มีคูเมืองคั่นกลาง</strong>",
+      "พ.ศ. 19 เสื่อมลงเพราะถูกผนวกเป็นส่วนหนึ่งของ <strong>ล้านนา</strong>"
+    ]
+  },
+  {
+    num: 11, name: "อาณาจักรโยนกนคร (โยนกเชียงแสน)", period: "ก่อน พ.ศ. 15 – สมัยพญามังราย", region: "north",
+    location: "ราชธานีอยู่ที่ <strong>เมืองเชียงแสน (จ.เชียงราย)</strong> อาณาเขตตั้งแต่แคว้นตังเกี๋ย (เหนือเวียดนาม) ถึงแม่น้ำสาละวิน (รัฐฉาน พม่า) และจากยูนนานตอนใต้ถึงที่ราบลุ่มเจ้าพระยาตอนบน",
+    points: [
+      "สันนิษฐานว่าบรรพบุรุษมาจาก <strong>แคว้นยูนนานของจีน</strong>",
+      "สร้างเมืองเชียงลาว, เมืองเงินยาง (เงินยางเชียงแสน) ตามลำดับ",
+      "ผู้นำนามว่า <strong>สิงหนวัติ</strong> สร้างเมืองนาคพันธุ์สิงหนวัตินคร (อ.เชียงแสน จ.เชียงราย)",
+      "พ.ศ. 15 สูญเสียอำนาจให้แก่ขอม จนสมัย <strong>พญามังรายมหาราช</strong> ครองเมืองเงินยาง ย้ายราชธานีมาเชียงราย รวบรวมหริภุญชัย-เขลางค์ พัฒนาเป็น <strong>ล้านนา</strong>"
+    ]
+  },
+  {
+    num: 12, name: "อาณาจักรล้านนา", period: "พุทธศตวรรษที่ 19 – สมัย ร.5", region: "north",
+    location: "ภาคเหนือของไทย มี <strong>เชียงใหม่ (\"นพบุรีศรีนครพิงค์เชียงใหม่\")</strong> เป็นศูนย์กลางแห่งใหม่",
+    points: [
+      "<strong>พญามังรายมหาราช</strong> รวบรวมดินแดนทางเหนือเป็นอาณาจักรใน พ.ศ. 19",
+      "รุ่งเรืองศิลปวัฒนธรรม ศาสนา อักษรศาสตร์ มีตัวหนังสือตนเองคือ <strong>อักษรธรรม</strong>",
+      "นับถือพุทธเถรวาทแบบลังกา (เชื่อว่ารับอิทธิพลจากนครศรีธรรมราช) พระภิกษุแตกฉานพระไตรปิฎกและเชี่ยวชาญ <strong>ภาษามคธ</strong>",
+      "สร้างคัมภีร์สำคัญ: <strong>ชินกาลมาลีปกรณ์, ตำนานมูลศาสนา, ตำนานจามเทวีวงศ์</strong>",
+      "ฐานะไม่มั่นคง ตกเป็นของพม่าบ้าง ไทยบ้าง สมัยรัตนโกสินทร์เป็นประเทศราช จน <strong>รัชกาลที่ 5</strong> ยกเลิกหัวเมืองประเทศราช รวมเข้ากับราชอาณาจักรไทยเป็นจังหวัดต่างๆ"
+    ]
+  }
+];
+
+function filterKingdoms(region, btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll('.btn').forEach(b => b.classList.remove('btn-primary'));
+    btn.classList.add('btn-primary');
+  }
+  const list = document.getElementById('kingdoms-list');
+  const items = region === 'all' ? KINGDOMS : KINGDOMS.filter(k => k.region === region);
+  list.innerHTML = items.map(k => `
+    <div class="mini-card" style="margin-bottom:12px; background:#fff;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center; margin-bottom:6px;">
+        <h4 style="margin:0; color:var(--brand); font-size:17px;">${k.num}. ${k.name}</h4>
+        <span class="badge badge-amber">${k.period}</span>
+      </div>
+      <p style="margin:4px 0 8px; font-size:14.5px;"><strong>📍 ที่ตั้ง:</strong> ${k.location}</p>
+      <ul style="margin:0; padding-left:20px; font-size:15px;">
+        ${k.points.map(p => `<li>${p}</li>`).join('')}
+      </ul>
+    </div>
+  `).join('');
+}
+filterKingdoms('all');
+
+// ================= AYUTTHAYA 34 KINGS =================
+const KINGS = [
+  [1,"พระรามาธิบดีที่ 1 (พระเจ้าอู่ทอง)","อู่ทอง","-","พ.ศ. 1893-1912"],
+  [2,"พระราเมศวร","อู่ทอง","พระโอรสขององค์ที่ 1","ครั้งที่ 1: 1912-1913 / ครั้งที่ 2: 1931-1938"],
+  [3,"พระบรมราชาธิราชที่ 1 (ขุนหลวงพะงั่ว)","สุพรรณภูมิ","-","พ.ศ. 1913-1931"],
+  [4,"พระเจ้าทองลัน","สุพรรณภูมิ","พระโอรสขององค์ที่ 3","พ.ศ. 1931 (7 วัน)"],
+  [5,"พระรามราชาธิราช","อู่ทอง","พระโอรสขององค์ที่ 2","พ.ศ. 1938-1952"],
+  [6,"พระอินทราชาธิราชที่ 1 (พระนครอินทร์)","สุพรรณภูมิ","พระราชนัดดาขององค์ที่ 3","พ.ศ. 1952-1967"],
+  [7,"พระบรมราชาที่ 2 (เจ้าสามพระยา)","สุพรรณภูมิ","พระโอรสขององค์ที่ 6","พ.ศ. 1967-1991"],
+  [8,"พระบรมไตรโลกนาถ","สุพรรณภูมิ","พระโอรสขององค์ที่ 7","พ.ศ. 1991-2031"],
+  [9,"พระบรมราชาธิราชที่ 3 (อินทราชาที่ 2)","สุพรรณภูมิ","พระโอรสขององค์ที่ 8","พ.ศ. 2031-2034"],
+  [10,"พระรามาธิบดีที่ 2","สุพรรณภูมิ","พระอนุชาขององค์ที่ 9","พ.ศ. 2034-2072"],
+  [11,"พระบรมราชาหน่อพุทธางกูร","สุพรรณภูมิ","พระโอรสขององค์ที่ 10","พ.ศ. 2072-2076"],
+  [12,"พระรัฏฐาธิราชกุมาร (พระรัษฎาฯ)","สุพรรณภูมิ","พระโอรสขององค์ที่ 11","พ.ศ. 2076-2077"],
+  [13,"พระไชยราชาธิราช","สุพรรณภูมิ","พระโอรสขององค์ที่ 10","พ.ศ. 2077-2090"],
+  [14,"พระยอดฟ้า (พระแก้วฟ้า)","สุพรรณภูมิ","พระโอรสขององค์ที่ 13","พ.ศ. 2090-2091"],
+  [15,"ขุนวรวงศาธิราช","อู่ทอง","(ปราบดาภิเษก)","พ.ศ. 2091 (2 เดือน)"],
+  [16,"พระมหาจักรพรรดิ","สุพรรณภูมิ","พระอนุชาขององค์ที่ 13","พ.ศ. 2091-2111"],
+  [17,"พระมหินทราธิราช","สุพรรณภูมิ","พระโอรสขององค์ที่ 16","พ.ศ. 2111-2112"],
+  [18,"พระมหาธรรมราชา","สุโขทัย","-","พ.ศ. 2112-2133"],
+  [19,"พระนเรศวร","สุโขทัย","พระโอรสขององค์ที่ 18","พ.ศ. 2133-2148"],
+  [20,"พระเอกาทศรถ","สุโขทัย","พระอนุชาขององค์ที่ 19","พ.ศ. 2148-2154"],
+  [21,"พระศรีเสาวภาคย์","สุโขทัย","พระโอรสขององค์ที่ 20","พ.ศ. 2154"],
+  [22,"พระเจ้าทรงธรรม","สุโขทัย","พระโอรสขององค์ที่ 20","พ.ศ. 2154-2171"],
+  [23,"พระเชษฐาธิราช","สุโขทัย","พระโอรสขององค์ที่ 22","พ.ศ. 2171-2172"],
+  [24,"พระอาทิตยวงศ์","สุโขทัย","พระอนุชาขององค์ที่ 23","พ.ศ. 2172"],
+  [25,"พระเจ้าปราสาททอง","ปราสาททอง","-","พ.ศ. 2172-2199"],
+  [26,"เจ้าฟ้าไชย","ปราสาททอง","พระโอรสขององค์ที่ 25","พ.ศ. 2199 (2 วัน)"],
+  [27,"พระศรีสุธรรมราชา","ปราสาททอง","พระอนุชาขององค์ที่ 25","พ.ศ. 2199 (2 เดือน 18 วัน)"],
+  [28,"พระนารายณ์","ปราสาททอง","พระอนุชาขององค์ที่ 26","พ.ศ. 2199-2231"],
+  [29,"พระเพทราชา","บ้านพลูหลวง","-","พ.ศ. 2231-2246"],
+  [30,"พระเจ้าเสือ","บ้านพลูหลวง","พระโอรสขององค์ที่ 29","พ.ศ. 2246-2252"],
+  [31,"พระเจ้าท้ายสระ","บ้านพลูหลวง","พระโอรสขององค์ที่ 30","พ.ศ. 2252-2275"],
+  [32,"พระเจ้าบรมโกศ","บ้านพลูหลวง","พระอนุชาขององค์ที่ 31","พ.ศ. 2275-2301"],
+  [33,"พระเจ้าอุทุมพร (ขุนหลวงหาวัด)","บ้านพลูหลวง","พระโอรสขององค์ที่ 32","พ.ศ. 2301"],
+  [34,"พระเจ้าเอกทัศ","บ้านพลูหลวง","พระเชษฐาขององค์ที่ 33","พ.ศ. 2301-2310"]
+];
+
+function renderAyutthayaKings() {
+  const q = document.getElementById('king-search').value.trim().toLowerCase();
+  const dyn = document.getElementById('dynasty-filter').value;
+  const rows = KINGS.filter(k => {
+    const matchDyn = dyn === 'all' || k[2] === dyn;
+    const matchQ = !q || k[1].toLowerCase().includes(q) || k[4].toLowerCase().includes(q) || k[2].toLowerCase().includes(q);
+    return matchDyn && matchQ;
+  });
+  document.getElementById('ayutthaya-tbody').innerHTML = rows.length
+    ? rows.map(k => `<tr><td>${k[0]}</td><td><strong>${k[1]}</strong></td><td>${k[2]}</td><td>${k[3]}</td><td>${k[4]}</td></tr>`).join('')
+    : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">ไม่พบข้อมูลที่ค้นหา</td></tr>`;
+}
+renderAyutthayaKings();
+
+// ================= INTERACTIVE MAPS INFO =================
+const MAP_DATA = {
+  map1: {
+    altai: { title: "1. เทือกเขาอัลไต (เอเชียกลาง)", desc: "อยู่ทางเหนือสุดบริเวณพรมแดนรัสเซีย-มองโกเลีย-จีน-คาซัคสถาน ปัจจุบันแห้งแล้งและหนาวจัด นักวิชาการจึงปฏิเสธแนวคิดของหมอดอด์ดและขุนวิจิตรมาตรา เพราะไกลเกินไปและไม่มีหลักฐานโบราณคดี/ภาษาศาสตร์ร่วมกับมองโกล" },
+    sichuan: { title: "2. มณฑลเสฉวน (จีนตอนกลาง)", desc: "อยู่บริเวณต้นแม่น้ำแยงซีในประเทศจีน ลา คูเปอรี, พระยาอนุมานราชธน และพระบริหารเทพธานี เคยเสนอว่าเป็นถิ่นเดิม (ต้ามุง) ก่อนลงมาตั้งน่านเจ้าที่ยูนนาน แต่ปัจจุบันตกไปเพราะขาดหลักฐานมนุษยวิทยาและภาษาศาสตร์" },
+    southchina: { title: "3. จีนตอนใต้ (กวางตุ้ง–กวางสี–ยูนนาน)", desc: "เป็นที่ยอมรับมากที่สุดในกลุ่มทฤษฎีการอพยพ มีหลักฐานทั้งบันทึกจีน (ซือหม่าเซียน-แคว้นเทียน), ภาษาศาสตร์ (ดร.ประเสริฐ), นิรุกติศาสตร์ (จิตร ภูมิศักดิ์-ศูนย์กลางลุ่มน้ำกก) และประวัติศาสตร์ (อีเบอร์ฮาด, เซเดส์, ขจร)" },
+    thailand: { title: "4. ดินแดนประเทศไทยปัจจุบัน", desc: "แนวคิด 'คนไทยอยู่ที่นี่' ไม่ได้อพยพมาจากไหน เสนอโดย คอริช เวลล์ (กะโหลกศีรษะ ต.พงตึก กาญจนบุรี), นพ.สุด แสงวิเชียร (โครงกระดูกยุคหินใหม่แควน้อย-แควใหญ่), ชิน อยู่ดี, ศรีศักร วัลลิโภดม และสุจิตต์ วงษ์เทศ" },
+    islands: { title: "5. คาบสมุทรมลายู และหมู่เกาะชวา", desc: "รูธ เบเนดิกท์, นพ.สมศักดิ์, ดร.ถาวร, นพ.ประเวศ เคยเสนอว่าอพยพจากใต้ขึ้นเหนือโดยดูจากหมู่เลือดและฮีโมโกลบิน แต่ถูกคัดค้านแล้วเพราะความเข้มข้นฮีโมโกลบินสัมพันธ์กับโรคมาลาเรีย" }
+  },
+  map2: {
+    yonok: { title: "11. โยนกนคร (เชียงแสน จ.เชียงราย)", desc: "อยู่เหนือสุดริมแม่น้ำโขง ก่อตั้งโดยสิงหนวัติ (นาคพันธุ์สิงหนวัตินคร) บรรพบุรุษมาจากยูนนาน ภายหลังพญามังรายย้ายราชธานีไปเชียงรายและรวมเป็นล้านนา" },
+    lanna: { title: "12. ล้านนา (เชียงใหม่)", desc: "พญามังรายทรงสร้าง 'นพบุรีศรีนครพิงค์เชียงใหม่' เป็นศูนย์กลางใน พ.ศ. 19 มีอักษรธรรมและคัมภีร์พุทธศาสนาที่รุ่งเรือง" },
+    hariphunchai: { title: "10. หริภุญชัย (ลำพูน & เขลางค์/ลำปาง)", desc: "ตั้งอยู่บริเวณที่ราบลุ่มแม่น้ำปิงตอนบนและแม่น้ำวัง ฤๅษีวาสุเทพสร้างและเชิญพระนางจามเทวีมาปกครอง จีนเรียก 'หนีหวังก๊ก' เมืองรูปสี่เหลี่ยมคันดิน 2 แถว" },
+    kotrabun: { title: "9. โคตรบูร (นครพนม – สองฝั่งแม่น้ำโขง)", desc: "กระจายตัวในภาคอีสาน ตำนานอุรังคธาตุกล่าวถึงการสร้างเจดีย์พระธาตุพนมที่นครพนมและเมืองท่าแขกเก่าของลาว" },
+    lavo: { title: "7. ละโว้ / ลพบุรี", desc: "ตั้งอยู่ภาคกลาง (ลพบุรี) รับวัฒนธรรมทวารวดีและขอม ปกครองแบบเทวราชา/พุทธราชา มีพระปรางค์สามยอดและปรางค์แขก" },
+    dvaravati: { title: "6. ทวารวดี (ลุ่มน้ำเจ้าพระยาตอนล่าง)", desc: "ศูนย์กลางแถบนครชัยศรี (นครปฐม) หรือละโว้ กระจาย 11 เมืองทั่วภาคกลางและอีสาน เช่น คูบัว พงตึก ศรีเทพ อู่ทอง เมืองล้อมคูน้ำรูปวงกลม/วงรี ก่ออิฐถือปูน" },
+    funan: { title: "4. ฟูนัน (ปากแม่น้ำโขง / อู่ทอง)", desc: "เมืองหลวงชื่อวยาธปุระ สันนิษฐานว่าอยู่ใต้เขมรบริเวณสามเหลี่ยมปากแม่น้ำโขง หรือบริเวณลุ่มเจ้าพระยา (อู่ทอง) ค้าขายกับจีนและอินเดีย" },
+    srivijaya: { title: "8. ศรีวิชัย (ไชยา จ.สุราษฎร์ธานี / ปาเล็มบัง)", desc: "คุมเส้นทางเดินเรือช่องแคบมะละกา ศูนย์กลางยังถกเถียงระหว่างไชยา (สุราษฎร์ฯ) กับปาเล็มบัง (เกาะสุมาตรา) มีพระบรมธาตุไชยา" },
+    tambralinga: { title: "5. ตามพรลิงค์ (นครศรีธรรมราช)", desc: "อยู่ภาคใต้ฝั่งอ่าวไทย เป็นท่าเรือและเส้นทางข้ามคาบสมุทรจากอันดามันสู่อ่าวไทย ภายหลังเปลี่ยนชื่อเป็น 'นครศรีธรรมราช'" }
+  },
+  map3: {
+    sukhothai: { title: "1. กรุงสุโขทัย (ริมแม่น้ำยม จ.สุโขทัย)", desc: "ทำเลค้าขายทางบกขึ้นเหนือและทางน้ำลงสู่เจ้าพระยา อาณาเขตทิศเหนือถึงโขง ตะวันตกถึงเมืองฉอด (แม่สอด จ.ตาก) ใต้ถึงนครศรีธรรมราช ปลายสมัยย้ายเมืองหลวงไปพิษณุโลก" },
+    ayutthaya: { title: "2. กรุงศรีอยุธยา (เกาะเมืองแม่น้ำ 3 สาย)", desc: "ตั้งอยู่ลุ่มเจ้าพระยาตอนล่าง มีแม่น้ำ 3 สายล้อมเป็นเกาะป้อมปราการ ใกล้ปากแม่น้ำ ค้าขายกับจีนสะดวก อาณาเขตกว้างขวางทั้ง 4 ทิศ" },
+    thonburi: { title: "3. กรุงธนบุรี (ฝั่งตะวันตกแม่น้ำเจ้าพระยา)", desc: "ห่างปากน้ำ 1 วัน มีป้อมวิไชยประสิทธิ์-วิไชเยนทร์ สะดวกหนีไปจันทบุรี แต่มีจุดอ่อนคือเป็น 'เมืองอกแตก' และตั้งบนท้องคุ้งน้ำเซาะตลิ่ง วังคับแคบมีวัดขนาบ" },
+    bangkok: { title: "4. กรุงเทพมหานคร (ฝั่งตะวันออกแม่น้ำเจ้าพระยา)", desc: "ร.1 ย้ายมาฝั่งตะวันออก พ.ศ. 2325 อยู่ทางหัวโค้งแม่น้ำ ได้แม่น้ำเป็นคูเมือง 2 ด้าน ไม่เป็นเมืองอกแตก น้ำไม่เซาะ และเป็นทุ่งโล่งขยายเมืองได้กว้างขวาง" },
+    chanthaburi: { title: "★ เมืองจันทบุรี", desc: "เมืองชายทะเลทางตะวันออกที่พระยาตากตีฝ่าวงล้อมพม่าไปตั้งมั่น ก่อนกลับมากอบกู้เอกราชและสถาปนากรุงธนบุรี" }
+  }
+};
+
+function initMapChips(mapId) {
+  const chipsEl = document.getElementById(mapId + '-chips');
+  const keys = Object.keys(MAP_DATA[mapId]);
+  chipsEl.innerHTML = keys.map((k, idx) =>
+    `<button class="map-chip ${idx === 0 ? 'active' : ''}" onclick="selectMapInfo('${mapId}','${k}')">${MAP_DATA[mapId][k].title.split(' ')[0]} ${MAP_DATA[mapId][k].title.split(' ')[1] || ''}</button>`
+  ).join('');
+  selectMapInfo(mapId, keys[0]);
+}
+
+function selectMapInfo(mapId, key, pinEl) {
+  const info = MAP_DATA[mapId][key];
+  document.getElementById(mapId + '-detail').innerHTML = `
+    <h3 style="margin:0 0 8px; color:var(--brand); font-size:18px;">${info.title}</h3>
+    <p style="margin:0; font-size:15px;">${info.desc}</p>
+  `;
+  const chips = document.getElementById(mapId + '-chips').querySelectorAll('.map-chip');
+  const keys = Object.keys(MAP_DATA[mapId]);
+  chips.forEach((c, i) => c.classList.toggle('active', keys[i] === key));
+  if (pinEl) {
+    pinEl.closest('svg').querySelectorAll('.map-pin').forEach(p => p.classList.remove('selected'));
+    pinEl.classList.add('selected');
+  }
+  if (leafletInstances[mapId] && leafletMarkers[mapId]) {
+    Object.keys(leafletMarkers[mapId]).forEach(k => {
+      const m = leafletMarkers[mapId][k];
+      const el = m.getElement();
+      if (el) {
+        const inner = el.querySelector('.custom-map-marker');
+        if (inner) inner.classList.toggle('active-marker', k === key);
+      }
+      if (k === key) {
+        leafletInstances[mapId].panTo(m.getLatLng(), { animate: true });
+        m.openTooltip();
+      }
+    });
+  }
+}
+
+const leafletInstances = {};
+const leafletMarkers = {};
+
+const LEAFLET_CONFIG = {
+  map1: {
+    center: [24.5, 102.0],
+    zoom: 3,
+    pins: {
+      altai:      { latlng: [48.5, 89.0],   label: "1", color: "#dc2626", name: "1. เทือกเขาอัลไต" },
+      sichuan:    { latlng: [30.67, 104.06],label: "2", color: "#d97706", name: "2. มณฑลเสฉวน" },
+      southchina: { latlng: [24.5, 107.0],  label: "3", color: "#1d4ed8", name: "3. จีนตอนใต้ (ยูนนาน-กวางสี-กวางตุ้ง)" },
+      thailand:   { latlng: [14.02, 99.53], label: "4", color: "#047857", name: "4. ไทยปัจจุบัน (กาญจนบุรี)" },
+      islands:    { latlng: [2.5, 102.0],   label: "5", color: "#7c3aed", name: "5. คาบสมุทรมลายู / หมู่เกาะ" }
+    },
+    routes: [
+      { coords: [[48.5, 89.0], [35.0, 108.0], [23.0, 108.0], [15.0, 100.5]], color: "#dc2626", dash: "6,6" },
+      { coords: [[30.67, 104.06], [25.04, 102.71], [18.0, 100.5]], color: "#d97706", dash: "6,6" },
+      { coords: [[24.5, 107.0], [21.5, 103.5], [18.5, 100.0]], color: "#1d4ed8", dash: null },
+      { coords: [[2.5, 102.0], [9.0, 100.0], [14.02, 99.53]], color: "#7c3aed", dash: "5,5" }
+    ]
+  },
+  map2: {
+    center: [13.5, 101.2],
+    zoom: 5,
+    pins: {
+      yonok:        { latlng: [20.27, 100.08], label: "11", color: "#c00000", name: "11. โยนกนคร (เชียงแสน)" },
+      lanna:        { latlng: [18.79, 98.98],  label: "12", color: "#b45309", name: "12. ล้านนา (เชียงใหม่)" },
+      hariphunchai: { latlng: [18.57, 99.01],  label: "10", color: "#047857", name: "10. หริภุญชัย (ลำพูน)" },
+      kotrabun:     { latlng: [17.41, 104.78], label: "9",  color: "#6d28d9", name: "9. โคตรบูร (นครพนม)" },
+      lavo:         { latlng: [14.80, 100.65], label: "7",  color: "#1d4ed8", name: "7. ละโว้ (ลพบุรี)" },
+      dvaravati:    { latlng: [13.82, 100.06], label: "6",  color: "#c00000", name: "6. ทวารวดี (นครชัยศรี)" },
+      funan:        { latlng: [10.25, 105.15], label: "4",  color: "#b45309", name: "4. ฟูนัน (ปากแม่น้ำโขง)" },
+      srivijaya:    { latlng: [9.38, 99.18],   label: "8",  color: "#1d4ed8", name: "8. ศรีวิชัย (ไชยา/สุมาตรา)" },
+      tambralinga:  { latlng: [8.43, 99.96],   label: "5",  color: "#047857", name: "5. ตามพรลิงค์ (นครศรีฯ)" }
+    },
+    routes: []
+  },
+  map3: {
+    center: [14.8, 100.5],
+    zoom: 6,
+    pins: {
+      sukhothai:   { latlng: [17.02, 99.70],   label: "1", color: "#b45309", name: "1. กรุงสุโขทัย (ริมแม่น้ำยม)" },
+      ayutthaya:   { latlng: [14.35, 100.56],  label: "2", color: "#c00000", name: "2. กรุงศรีอยุธยา (เกาะแม่น้ำ 3 สาย)" },
+      thonburi:    { latlng: [13.743, 100.489],label: "3", color: "#1d4ed8", name: "3. กรุงธนบุรี (ฝั่งตะวันตก)" },
+      bangkok:     { latlng: [13.752, 100.495],label: "4", color: "#047857", name: "4. กรุงเทพฯ (ฝั่งตะวันออก)" },
+      chanthaburi: { latlng: [12.61, 102.10],  label: "★", color: "#6d28d9", name: "★ เมืองจันทบุรี" }
+    },
+    routes: []
+  }
+};
+
+function initLeafletMap(mapId) {
+  const container = document.getElementById('leaflet-' + mapId);
+  const svgEl = document.getElementById('svg-' + mapId);
+  if (typeof L === 'undefined') {
+    if (container) container.style.display = 'none';
+    if (svgEl) svgEl.style.display = 'block';
+    return;
+  }
+  if (leafletInstances[mapId]) {
+    leafletInstances[mapId].invalidateSize();
+    return;
+  }
+  const cfg = LEAFLET_CONFIG[mapId];
+  const map = L.map(container, { scrollWheelZoom: true }).setView(cfg.center, cfg.zoom);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 18,
+    attribution: 'Tiles &copy; Esri'
+  }).addTo(map);
+
+  (cfg.routes || []).forEach(r => {
+    L.polyline(r.coords, { color: r.color, weight: 2.5, dashArray: r.dash, opacity: 0.8 }).addTo(map);
+  });
+
+  leafletMarkers[mapId] = {};
+  const keys = Object.keys(cfg.pins);
+  keys.forEach((key, idx) => {
+    const p = cfg.pins[key];
+    const icon = L.divIcon({
+      className: '',
+      html: `<div class="custom-map-marker ${idx === 0 ? 'active-marker' : ''}" style="background:${p.color};">${p.label}</div>`,
+      iconSize: [28, 28],
+      iconAnchor: [14, 14]
+    });
+    const marker = L.marker(p.latlng, { icon }).addTo(map);
+    marker.bindTooltip(p.name, { direction: 'top', offset: [0, -12] });
+    marker.on('click', () => selectMapInfo(mapId, key));
+    leafletMarkers[mapId][key] = marker;
+  });
+
+  leafletInstances[mapId] = map;
+  setTimeout(() => map.invalidateSize(), 100);
+}
+
+function toggleMapMode(mapId, btn) {
+  const realEl = document.getElementById('leaflet-' + mapId);
+  const svgEl = document.getElementById('svg-' + mapId);
+  const showingReal = realEl.style.display !== 'none';
+  if (showingReal) {
+    realEl.style.display = 'none';
+    svgEl.style.display = 'block';
+    btn.textContent = 'สลับเป็นแผนที่จริง';
+  } else {
+    svgEl.style.display = 'none';
+    realEl.style.display = 'block';
+    btn.textContent = 'สลับเป็นแผนที่แผนผัง';
+    initLeafletMap(mapId);
+  }
+}
+
+initMapChips('map1');
+initMapChips('map2');
+initMapChips('map3');
+
+// ================= PRACTICE: 16 CONCEPT QUESTIONS (Page 15-16) =================
+const CONCEPTS = [
+  ["1. แนวคิดความเป็นมาของชนชาติไทยมี 5 แนวคิด ได้แก่", "1) แถบเทือกเขาอัลไต (เอเชียกลาง) 2) ตอนกลางของจีน (เสฉวน) 3) ตอนใต้ของจีน 4) พื้นที่ประเทศไทยปัจจุบัน 5) คาบสมุทรอินโดจีนและหมู่เกาะ"],
+  ["2. สาระสำคัญของแนวคิดที่เชื่อว่าคนไทยอยู่แถบตอนใต้ของจีน", "เชื่อว่าชนเผ่าไตอาศัยในกวางตุ้ง กวางสี และยูนนาน ต่อมาถูกจีนรุกรานจึงอพยพลงใต้สู่เวียดนาม ลาว ไทย และรัฐอัสสัม มีหลักฐานจีน (แคว้นเทียน), ภาษาถิ่นคล้ายไทย และนิรุกติศาสตร์สนับสนุนในระดับหนึ่ง"],
+  ["3. สาระสำคัญของแนวคิดที่เชื่อว่าคนไทยตั้งถิ่นฐานในพื้นที่ประเทศไทยปัจจุบัน", "เชื่อว่าคนไทยไม่ได้อพยพมาจากไหน แต่อยู่อาศัยในดินแดนไทยและอินโดจีนต่อเนื่องมานานนับพันปีแล้ว อ้างอิงกะโหลกศีรษะที่พงตึก โครงกระดูกยุคหินใหม่ที่กาญจนบุรี และพัฒนาการทางวัฒนธรรมที่ต่อเนื่อง"],
+  ["4. สาระสำคัญของแนวคิดที่เชื่อว่าคนไทยอยู่บริเวณคาบสมุทรอินโดจีนและบริเวณหมู่เกาะ", "เชื่อว่ามีเชื้อสายมลายู/ชวา อพยพจากทางใต้ขึ้นเหนือ โดยอ้างการเปรียบเทียบหมู่เลือดและฮีโมโกลบิน แต่ปัจจุบันขาดหลักฐานภาษาศาสตร์และเรื่องฮีโมโกลบินถูกคัดค้านแล้วว่าเกี่ยวกับมาลาเรีย"],
+  ["5. หลักฐานทางภาษาศาสตร์ใดที่ใช้ประกอบแนวคิดตอนใต้ของจีน", "ศ.ดร.ประเสริฐ ณ นคร อธิบายว่าในมณฑลกวางสี (และกวางตุ้ง) มีภาษาถิ่นที่คล้ายคลึงกับภาษาไทยอยู่มาก"],
+  ["6. จิตร ภูมิศักดิ์ ใช้วิธีทางนิรุกติศาสตร์นำไปสู่ข้อสรุปอย่างไร", "วิเคราะห์ต้นกำเนิดคำว่า ไท ลาว และสรุปว่าถิ่นกำเนิดอยู่บริเวณตอนใต้ของจีน ทางเหนือของไทย รวมทั้งลาว เขมร พม่า และรัฐอัสสัมของอินเดีย โดยมีศูนย์กลางอยู่บริเวณลุ่มน้ำกก"],
+  ["7. ดินแดนประเทศไทยมีทำเลที่ตั้งเหมาะสมกับการตั้งถิ่นฐานอย่างไรบ้าง", "1) ภูมิประเทศหลากหลาย มีที่ราบกว้างและแม่น้ำอุดมสมบูรณ์ 2) ภูมิอากาศไม่ร้อน/หนาวจัด น้ำฝนพอปลูกข้าว 3) ทรัพยากรดิน น้ำ และแร่โลหะ/อัญมณีสมบูรณ์"],
+  ["8. ตัวอย่างการรับวัฒนธรรมต่างชาติที่ส่งผลมาถึงปัจจุบัน", "เช่น การรับศาสนาพุทธ/พราหมณ์ อักษรอินเดีย กฎหมาย ศิลปกรรม และรูปแบบการปกครอง โดยนำมาดัดแปลงให้เข้ากับสังคมไทย (Localization)"],
+  ["9. ปัจจัยสำคัญในการสถาปนาอาณาจักรสุโขทัย", "1) ความสามารถของผู้นำชาวไทย (พ่อขุนบางกลางหาวและพ่อขุนผาเมือง) 2) รักความเป็นอิสระ 3) ความอุดมสมบูรณ์เหมาะแก่การเกษตร 4) ปัจจัยภายนอกคืออาณาจักรขอมเสื่อมอำนาจหลังสมัยพระเจ้าชัยวรมันที่ 7"],
+  ["10. ความเสื่อมอำนาจของอาณาจักรสุโขทัยมีสาเหตุสำคัญจากเรื่องใด", "กษัตริย์ห่างเหินราษฎร ถูกตัดเส้นทางเศรษฐกิจ และการแตกแยกภายใน (ย้ายเมืองหลวงไปพิษณุโลก ตกเป็นประเทศราชอยุธยา และเกิดศึกชิงราชสมบัติจนอยุธยาเข้ามาผนวกใน พ.ศ. 1981)"],
+  ["11. ปัจจัยสำคัญที่มีผลต่อการสถาปนาอาณาจักรอยุธยา", "1) ทำเลอุดมสมบูรณ์มีแม่น้ำ 3 สายล้อมเป็นเกาะป้อมปราการ 2) ใกล้ปากแม่น้ำค้าขายสะดวกโดยเฉพาะจีน 3) นโยบายการทูตกับขอมและสุโขทัย 4) มีสุพรรณภูมิและละโว้เป็นฐานอำนาจเครือญาติ"],
+  ["12. สาเหตุที่ทำให้อาณาจักรอยุธยาสิ้นสุดอำนาจทางการเมือง", "เสียเอกราช 2 ครั้ง (2112 และ 2310), สูญเสียขุนนางแม่ทัพเพราะขัดแย้งการเมือง, ว่างเว้นสงคราม, ระบบไพร่อ่อนแอ (ไพร่หลวงหนีไปหาขุนนาง), แผนรบพม่าเปลี่ยน (ตีหัวเมืองเหนือ-ใต้ ปิดล้อม รบทั้งแล้งและน้ำหลาก)"],
+  ["13. เหตุใดพระยาตากไม่ใช้กรุงศรีอยุธยาเป็นศูนย์กลางอีก", "เพราะกรุงศรีอยุธยาทรุดโทรมมาก ยากที่จะฟื้นฟูขึ้นใหม่ให้เหมือนเดิมได้"],
+  ["14. กรุงธนบุรีมีความเหมาะสมที่จะตั้งเป็นราชธานีเนื่องจากเหตุผลใด", "เป็นเมืองหน้าด่านคุมเรือเข้าออก, น้ำลึกต้องใช้เรือรบ, มีป้อมสองฟากแม่น้ำ (วิไชยประสิทธิ์-วิไชเยนทร์), สะดวกหนีไปจันทบุรี, ห่างปากน้ำเพียง 1 วัน สะดวกค้าขายและรับอาวุธ"],
+  ["15. วิธีสร้างความเป็นปึกแผ่นของอาณาจักรธนบุรี", "รวบรวมผู้คนฟื้นตัวเมือง 11 เมือง และปราบชุมนุมทั้ง 4 แห่ง (พิษณุโลก พิมาย นครศรีธรรมราช เจ้าพระฝาง) สำเร็จใน พ.ศ. 2313"],
+  ["16. สาเหตุการย้ายราชธานีจากกรุงธนบุรีมายังกรุงเทพมหานคร", "ธนบุรีคับแคบมีวัดขนาบ 2 ข้าง, อยู่บนท้องคุ้งน้ำกัดเซาะตลิ่งพัง, มีแม่น้ำผ่ากลางเป็น 'เมืองอกแตก', ส่วนฝั่งกรุงเทพฯ อยู่หัวโค้งแม่น้ำได้คูเมือง 2 ด้าน น้ำไม่เซาะ และขยายเมืองได้กว้างขวาง"]
+];
+
+document.getElementById('concepts-list').innerHTML = CONCEPTS.map((c, i) => `
+  <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+      <strong>${c[0]}</strong>
+      <button class="btn" style="padding:4px 10px; font-size:13px;" onclick="document.getElementById('ans-${i}').classList.toggle('open')">ดูแนวคำตอบ</button>
+    </div>
+    <div id="ans-${i}" class="answer-box">${c[1]}</div>
+  </div>
+`).join('');
+
+let allConceptsOpen = false;
+function toggleAllConcepts() {
+  allConceptsOpen = !allConceptsOpen;
+  CONCEPTS.forEach((_, i) => document.getElementById('ans-' + i).classList.toggle('open', allConceptsOpen));
+}
+
+// ================= PRACTICE: 35 MATCHING ITEMS (Page 16-17) =================
+const OPTIONS = ["ฟูนัน", "ตามพรลิงค์", "ศรีวิชัย", "ทวารวดี", "ละโว้", "โคตรบูร", "หริภุญชัย", "โยนกนคร", "ล้านนา"];
+const MATCHING = [
+  ["ตัวเมืองเป็นรูปสี่เหลี่ยม กำแพงทำเป็นคันดิน 2 แถว มีคูเมืองคั่นกลาง", "หริภุญชัย"],
+  ["ก่อตั้งโดยพญามังรายที่รวบรวมหัวเมืองทางเหนือหลายเมืองเข้ามาไว้ในอำนาจ", "ล้านนา"],
+  ["\"นพบุรีศรีนครพิงค์เชียงใหม่\" เป็นศูนย์กลางของอาณาจักร", "ล้านนา"],
+  ["นิยมก่อสร้างสถาปัตยกรรมด้วยการก่ออิฐถือปูน ไม่ใช้ศิลาแลง", "ทวารวดี"],
+  ["โบราณสถานที่คูบัว พงตึก ศรีเทพ อู่ทอง", "ทวารวดี"],
+  ["พบเมืองโบราณกระจายอยู่ตามลุ่มแม่น้ำสายต่างๆ ของภาคตะวันออกเฉียงเหนือ", "โคตรบูร"],
+  ["สันนิษฐานว่าบรรพบุรุษผู้ก่อตั้งอาณาจักรอพยพมาจากแคว้นยูนนานของจีน", "โยนกนคร"],
+  ["เจดีย์พระธาตุพนมที่เมืองนครพนม", "โคตรบูร"],
+  ["เขตอำนาจครอบคลุมพื้นที่ สองฝั่งแม่น้ำโขง", "โคตรบูร"],
+  ["ตำนานอุรังคธาตุกล่าวถึงโบราณสถานสำคัญทางพระพุทธศาสนานิกายเถรวาท", "โคตรบูร"],
+  ["ปรากฏชื่อผู้นำกลุ่มคนไทยนามว่า สิงหนวัติ", "โยนกนคร"],
+  ["วัดจามเทวี จังหวัดลำพูน เจดีย์วัดช้างยืน เจดีย์วัดโลกโมฬีอาราม พระพุทธรูปศิลา", "หริภุญชัย"],
+  ["โบราณสถานสำคัญได้แก่ พระปฐมเจดีย์ พระประโทณเจดีย์", "ทวารวดี"],
+  ["มีเมืองเชียงแสนเป็นราชธานี", "โยนกนคร"],
+  ["รุ่งเรืองด้านศิลปวัฒนธรรม ศาสนา และอักษรศาสตร์ มีตัวหนังสือของตนเอง", "ล้านนา"],
+  ["พระพุทธรูป พระพุทธบาท ธรรมจักร รวมทั้งการก่อสร้างสถูปเจดีย์และวัดต่างๆ", "ทวารวดี"],
+  ["พระภิกษุได้รับการยกย่องว่าแตกฉานในพระไตรปิฎก เชี่ยวชาญภาษามคธ", "ล้านนา"],
+  ["วิถีชีวิต ขนบธรรมเนียม ประเพณี ความเชื่อและพิธีกรรมต่างๆ คล้ายกับอินเดียมาก", "ฟูนัน"],
+  ["สร้างเมืองเขลางค์ให้เป็นเมืองสำคัญ ต่อมาคือนครลำปาง", "หริภุญชัย"],
+  ["สถาปัตยกรรม ประติมากรรม ได้แก่ ปรางค์แขกซึ่งเป็นโบราณสถานขนาดใหญ่", "ละโว้"],
+  ["เมืองหลวงชื่อ วยาธปุระ มีความสัมพันธ์ทางการทูตกับจีนและอินเดีย", "ฟูนัน"],
+  ["ศูนย์กลางของอาณาจักรสร้างบริเวณที่ราบลุ่มแม่น้ำปิงตอนบนและที่ราบลุ่มแม่น้ำวัง", "หริภุญชัย"],
+  ["หลักฐานอ้างอิงสำคัญทางประวัติศาสตร์ คือ ชินกาลมาลีปกรณ์ ตำนานจามเทวีวงศ์", "ล้านนา"],
+  ["แคว้นโบราณที่มีอำนาจแผ่ขยายออกไปอย่างกว้างขวาง นับตั้งแต่ปลายคาบสมุทรมลายูจนถึงเกาะชวาและสุมาตรา", "ศรีวิชัย"],
+  ["นับถือศาสนาพราหมณ์-ฮินดู ต่อมาเปลี่ยนไปนับถือพระพุทธศาสนานิกายมหายาน ต่อมาเปลี่ยนเป็นเถรวาทแบบลังกาวงศ์", "ศรีวิชัย"],
+  ["พิธีกรรมการตายมีทั้งฝังและเผา พบพระพุทธรูปของอินเดีย เทวรูปพระวิษณุ พบลูกปัด เครื่องปั้นดินเผาแบบอินเดีย", "ฟูนัน"],
+  ["ตั้งอยู่ใกล้แม่น้ำหรือลำคลอง รอบเมืองมีการขุดคูเมืองล้อมรอบเป็นรูปวงกลมหรือวงรี มีกำแพงดินล้อมรอบคูน้ำ", "ทวารวดี"],
+  ["พบเทวรูป พระโพธิสัตว์อวโลกิเตศวรหล่อด้วยสัมฤทธิ์ สถาปัตยกรรมที่สำคัญ คือ พระบรมธาตุไชยา", "ศรีวิชัย"],
+  ["เป็นผู้ควบคุมเส้นทางการเดินเรือระหว่าง อาหรับ เปอร์เซีย อินเดีย กับจีน บริเวณช่องแคบมะละกา", "ศรีวิชัย"],
+  ["ศูนย์กลางเผยแพร่อารยธรรมพระพุทธศาสนาในภาคเหนือ หลักฐานอ้างอิงสำคัญทางประวัติศาสตร์ ได้แก่ เจดีย์วัดกู่กุด", "หริภุญชัย"],
+  ["ส่วนใหญ่นับถือศาสนาพุทธเถรวาท รูปสัณฐานของเจดีย์จะทำเป็นรูปเหลี่ยม องค์สถูปทำเป็นรูประฆังคว่ำ มียอดเตี้ย", "ทวารวดี"],
+  ["เป็นศูนย์กลางการคมนาคมจากฝั่งตะวันตกด้านทะเลอันดามันมาสู่ฝั่งตะวันออกด้านอ่าวไทย เป็นท่าเรือ จุดแวะ พักสินค้า", "ตามพรลิงค์"],
+  ["สันนิษฐานว่าศูนย์กลางของอาณาจักรดังกล่าวมีได้สองบริเวณคือ ทางตอนใต้ของเขมร หรือ ลุ่มแม่น้ำเจ้าพระยา", "ฟูนัน"],
+  ["สร้างพระพุทธรูปปางนาคปรก พระพักตร์มีลักษณะคล้ายเทวรูป และยังมีการสร้างเทวรูปนางปรัชญาปารมิตา", "ละโว้"],
+  ["มีศูนย์กลางอยู่ที่ลำพูน ได้ชื่อว่าเป็นนคร หนีหวังก๊ก ปกครองด้วยผู้หญิง ซึ่งหมายถึง พระนางจามเทวี", "หริภุญชัย"]
+];
+
+function renderMatching() {
+  const optsHtml = `<option value="">-- เลือกอาณาจักร --</option>` + OPTIONS.map(o => `<option value="${o}">${o}</option>`).join('');
+  document.getElementById('matching-list').innerHTML = MATCHING.map((m, i) => `
+    <div class="quiz-row" id="qrow-${i}">
+      <div class="quiz-num">ข้อ ${i + 1}</div>
+      <div>${m[0]}</div>
+      <div><select class="input" id="qsel-${i}">${optsHtml}</select></div>
+    </div>
+  `).join('');
+}
+renderMatching();
+
+function checkMatching() {
+  let score = 0;
+  MATCHING.forEach((m, i) => {
+    const row = document.getElementById('qrow-' + i);
+    const val = document.getElementById('qsel-' + i).value;
+    row.classList.remove('correct', 'wrong');
+    if (val === m[1]) {
+      score++;
+      row.classList.add('correct');
+    } else if (val !== '') {
+      row.classList.add('wrong');
+    }
+  });
+  document.getElementById('matching-score').textContent = `คะแนนของคุณ: ${score} / ${MATCHING.length} ข้อ`;
+}
+
+function fillAllMatching() {
+  MATCHING.forEach((m, i) => {
+    document.getElementById('qsel-' + i).value = m[1];
+    const row = document.getElementById('qrow-' + i);
+    row.classList.remove('wrong');
+    row.classList.add('correct');
+  });
+  document.getElementById('matching-score').textContent = `แสดงเฉลยครบทั้ง ${MATCHING.length} ข้อแล้ว`;
+}
+
+function resetMatching() {
+  MATCHING.forEach((_, i) => {
+    document.getElementById('qsel-' + i).value = '';
+    document.getElementById('qrow-' + i).classList.remove('correct', 'wrong');
+  });
+  document.getElementById('matching-score').textContent = '';
+}
+</script>
+</body>
+</html>
