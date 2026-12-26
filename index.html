@@ -596,13 +596,14 @@
     /* Quiz / Matching */
     .quiz-row {
       display: grid;
-      grid-template-columns: 44px 1fr 200px;
-      gap: 10px;
+      grid-template-columns: 52px 1fr 220px auto;
+      gap: 10px 12px;
       align-items: center;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
     }
-    @media (max-width: 680px) {
+    @media (max-width: 820px) {
       .quiz-row { grid-template-columns: 1fr; }
     }
     .quiz-row.correct { background: var(--green-soft); }
@@ -611,18 +612,106 @@
       font-weight: 700;
       color: var(--brand);
     }
+    .quiz-feedback {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 4px;
+      min-height: 18px;
+    }
+    .quiz-feedback.ok { color: var(--green); }
+    .quiz-feedback.err { color: var(--brand); }
+    .btn-source {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .btn-source:hover {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    @keyframes sourcePulseGlow {
+      0%   { background-color: #fde047; box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.45); }
+      25%  { background-color: #fef08a; box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.35); }
+      70%  { background-color: #fef9c3; box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.15); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    .source-highlight {
+      border-radius: 6px;
+      padding: 2px 6px;
+      margin-left: -6px;
+      animation: sourcePulseGlow 3.6s ease-out forwards;
+    }
     select.input { min-width: 0; width: 100%; }
 
     .answer-box {
       margin-top: 8px;
-      padding: 10px 14px;
-      background: var(--green-soft);
-      border-left: 3px solid var(--green);
-      border-radius: 6px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
       font-size: 14.5px;
       display: none;
     }
     .answer-box.open { display: block; }
+    .ans-mode-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .ans-mode-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .ans-mode-btn.active-brief {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .ans-mode-btn.active-detail {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .ans-pane-brief {
+      padding: 10px 14px;
+      background: var(--green-soft);
+      border-left: 4px solid var(--green);
+      border-radius: 6px;
+      line-height: 1.6;
+    }
+    .ans-pane-detail {
+      padding: 12px 16px;
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      border-radius: 6px;
+      line-height: 1.6;
+      display: none;
+    }
+    .ans-pane-detail ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    .ans-pane-detail li {
+      margin-bottom: 5px;
+    }
   </style>
 <style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
@@ -1527,7 +1616,11 @@
     <div id="sec-concepts" class="section-block card">
       <div class="section-header">
         <h2><span class="num-circle">A</span> ทบทวนมโนทัศน์สำคัญ 16 ข้อ (อ้างอิงหน้า 15–16)</h2>
-        <button class="btn" onclick="toggleAllConcepts()">เปิด/ปิดเฉลยทั้งหมด</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" onclick="setAllConceptsMode('brief')">แบบคร่าวๆ ทั้งหมด</button>
+          <button class="btn" onclick="setAllConceptsMode('detail')">แบบละเอียด ทั้งหมด</button>
+          <button class="btn btn-primary" onclick="toggleAllConcepts()">เปิด/ปิดเฉลยทั้งหมด</button>
+        </div>
       </div>
       <div id="concepts-list"></div>
     </div>
@@ -1550,14 +1643,26 @@
 
 <script>
 // ================= TAB & MAP SWITCHING =================
+const tabScrollPositions = {};
+
 function switchTab(tabId, subMapId) {
+  document.querySelectorAll('.source-highlight').forEach(el => el.classList.remove('source-highlight'));
+
+  const activeBtn = document.querySelector('.tab-btn.active');
+  const currentTab = activeBtn ? activeBtn.dataset.tab : null;
+  if (currentTab && currentTab !== tabId) {
+    tabScrollPositions[currentTab] = window.scrollY;
+  }
+
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
   if (tabId === 'maps') {
     const activeMap = subMapId || (['map1', 'map2', 'map3'].find(id => document.getElementById(id).style.display !== 'none') || 'map1');
     showMap(activeMap);
   }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (currentTab !== tabId) {
+    window.scrollTo({ top: tabScrollPositions[tabId] || 0, behavior: 'instant' });
+  }
 }
 
 document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1919,7 +2024,7 @@ function filterKingdoms(region, btn) {
   list.innerHTML = items.map(k => {
     const illus = KINGDOM_ILLUS[k.num];
     return `
-    <div class="mini-card" style="margin-bottom:12px; background:#fff;">
+    <div id="kingdom-card-${k.num}" class="mini-card" style="margin-bottom:12px; background:#fff;">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center; margin-bottom:10px;">
         <h4 style="margin:0; color:var(--brand); font-size:17px;">${k.num}. ${k.name}</h4>
         <span class="badge badge-amber">${k.period}</span>
@@ -2507,38 +2612,201 @@ initMapChips('map3');
 
 // ================= PRACTICE: 16 CONCEPT QUESTIONS (Page 15-16) =================
 const CONCEPTS = [
-  ["1. แนวคิดความเป็นมาของชนชาติไทยมี 5 แนวคิด ได้แก่", "1) แถบเทือกเขาอัลไต (เอเชียกลาง) 2) ตอนกลางของจีน (เสฉวน) 3) ตอนใต้ของจีน 4) พื้นที่ประเทศไทยปัจจุบัน 5) คาบสมุทรอินโดจีนและหมู่เกาะ"],
-  ["2. สาระสำคัญของแนวคิดที่เชื่อว่าคนไทยอยู่แถบตอนใต้ของจีน", "เชื่อว่าชนเผ่าไตอาศัยในกวางตุ้ง กวางสี และยูนนาน ต่อมาถูกจีนรุกรานจึงอพยพลงใต้สู่เวียดนาม ลาว ไทย และรัฐอัสสัม มีหลักฐานจีน (แคว้นเทียน), ภาษาถิ่นคล้ายไทย และนิรุกติศาสตร์สนับสนุนในระดับหนึ่ง"],
-  ["3. สาระสำคัญของแนวคิดที่เชื่อว่าคนไทยตั้งถิ่นฐานในพื้นที่ประเทศไทยปัจจุบัน", "เชื่อว่าคนไทยไม่ได้อพยพมาจากไหน แต่อยู่อาศัยในดินแดนไทยและอินโดจีนต่อเนื่องมานานนับพันปีแล้ว อ้างอิงกะโหลกศีรษะที่พงตึก โครงกระดูกยุคหินใหม่ที่กาญจนบุรี และพัฒนาการทางวัฒนธรรมที่ต่อเนื่อง"],
-  ["4. สาระสำคัญของแนวคิดที่เชื่อว่าคนไทยอยู่บริเวณคาบสมุทรอินโดจีนและบริเวณหมู่เกาะ", "เชื่อว่ามีเชื้อสายมลายู/ชวา อพยพจากทางใต้ขึ้นเหนือ โดยอ้างการเปรียบเทียบหมู่เลือดและฮีโมโกลบิน แต่ปัจจุบันขาดหลักฐานภาษาศาสตร์และเรื่องฮีโมโกลบินถูกคัดค้านแล้วว่าเกี่ยวกับมาลาเรีย"],
-  ["5. หลักฐานทางภาษาศาสตร์ใดที่ใช้ประกอบแนวคิดตอนใต้ของจีน", "ศ.ดร.ประเสริฐ ณ นคร อธิบายว่าในมณฑลกวางสี (และกวางตุ้ง) มีภาษาถิ่นที่คล้ายคลึงกับภาษาไทยอยู่มาก"],
-  ["6. จิตร ภูมิศักดิ์ ใช้วิธีทางนิรุกติศาสตร์นำไปสู่ข้อสรุปอย่างไร", "วิเคราะห์ต้นกำเนิดคำว่า ไท ลาว และสรุปว่าถิ่นกำเนิดอยู่บริเวณตอนใต้ของจีน ทางเหนือของไทย รวมทั้งลาว เขมร พม่า และรัฐอัสสัมของอินเดีย โดยมีศูนย์กลางอยู่บริเวณลุ่มน้ำกก"],
-  ["7. ดินแดนประเทศไทยมีทำเลที่ตั้งเหมาะสมกับการตั้งถิ่นฐานอย่างไรบ้าง", "1) ภูมิประเทศหลากหลาย มีที่ราบกว้างและแม่น้ำอุดมสมบูรณ์ 2) ภูมิอากาศไม่ร้อน/หนาวจัด น้ำฝนพอปลูกข้าว 3) ทรัพยากรดิน น้ำ และแร่โลหะ/อัญมณีสมบูรณ์"],
-  ["8. ตัวอย่างการรับวัฒนธรรมต่างชาติที่ส่งผลมาถึงปัจจุบัน", "เช่น การรับศาสนาพุทธ/พราหมณ์ อักษรอินเดีย กฎหมาย ศิลปกรรม และรูปแบบการปกครอง โดยนำมาดัดแปลงให้เข้ากับสังคมไทย (Localization)"],
-  ["9. ปัจจัยสำคัญในการสถาปนาอาณาจักรสุโขทัย", "1) ความสามารถของผู้นำชาวไทย (พ่อขุนบางกลางหาวและพ่อขุนผาเมือง) 2) รักความเป็นอิสระ 3) ความอุดมสมบูรณ์เหมาะแก่การเกษตร 4) ปัจจัยภายนอกคืออาณาจักรขอมเสื่อมอำนาจหลังสมัยพระเจ้าชัยวรมันที่ 7"],
-  ["10. ความเสื่อมอำนาจของอาณาจักรสุโขทัยมีสาเหตุสำคัญจากเรื่องใด", "กษัตริย์ห่างเหินราษฎร ถูกตัดเส้นทางเศรษฐกิจ และการแตกแยกภายใน (ย้ายเมืองหลวงไปพิษณุโลก ตกเป็นประเทศราชอยุธยา และเกิดศึกชิงราชสมบัติจนอยุธยาเข้ามาผนวกใน พ.ศ. 1981)"],
-  ["11. ปัจจัยสำคัญที่มีผลต่อการสถาปนาอาณาจักรอยุธยา", "1) ทำเลอุดมสมบูรณ์มีแม่น้ำ 3 สายล้อมเป็นเกาะป้อมปราการ 2) ใกล้ปากแม่น้ำค้าขายสะดวกโดยเฉพาะจีน 3) นโยบายการทูตกับขอมและสุโขทัย 4) มีสุพรรณภูมิและละโว้เป็นฐานอำนาจเครือญาติ"],
-  ["12. สาเหตุที่ทำให้อาณาจักรอยุธยาสิ้นสุดอำนาจทางการเมือง", "เสียเอกราช 2 ครั้ง (2112 และ 2310), สูญเสียขุนนางแม่ทัพเพราะขัดแย้งการเมือง, ว่างเว้นสงคราม, ระบบไพร่อ่อนแอ (ไพร่หลวงหนีไปหาขุนนาง), แผนรบพม่าเปลี่ยน (ตีหัวเมืองเหนือ-ใต้ ปิดล้อม รบทั้งแล้งและน้ำหลาก)"],
-  ["13. เหตุใดพระยาตากไม่ใช้กรุงศรีอยุธยาเป็นศูนย์กลางอีก", "เพราะกรุงศรีอยุธยาทรุดโทรมมาก ยากที่จะฟื้นฟูขึ้นใหม่ให้เหมือนเดิมได้"],
-  ["14. กรุงธนบุรีมีความเหมาะสมที่จะตั้งเป็นราชธานีเนื่องจากเหตุผลใด", "เป็นเมืองหน้าด่านคุมเรือเข้าออก, น้ำลึกต้องใช้เรือรบ, มีป้อมสองฟากแม่น้ำ (วิไชยประสิทธิ์-วิไชเยนทร์), สะดวกหนีไปจันทบุรี, ห่างปากน้ำเพียง 1 วัน สะดวกค้าขายและรับอาวุธ"],
-  ["15. วิธีสร้างความเป็นปึกแผ่นของอาณาจักรธนบุรี", "รวบรวมผู้คนฟื้นตัวเมือง 11 เมือง และปราบชุมนุมทั้ง 4 แห่ง (พิษณุโลก พิมาย นครศรีธรรมราช เจ้าพระฝาง) สำเร็จใน พ.ศ. 2313"],
-  ["16. สาเหตุการย้ายราชธานีจากกรุงธนบุรีมายังกรุงเทพมหานคร", "ธนบุรีคับแคบมีวัดขนาบ 2 ข้าง, อยู่บนท้องคุ้งน้ำกัดเซาะตลิ่งพัง, มีแม่น้ำผ่ากลางเป็น 'เมืองอกแตก', ส่วนฝั่งกรุงเทพฯ อยู่หัวโค้งแม่น้ำได้คูเมือง 2 ด้าน น้ำไม่เซาะ และขยายเมืองได้กว้างขวาง"]
+  [
+    "1. แนวคิดความเป็นมาของชนชาติไทยมี 5 แนวคิด ได้แก่",
+    "1) แถบเทือกเขาอัลไต (เอเชียกลาง) 2) ตอนกลางของจีน (เสฉวน) 3) ตอนใต้ของจีน 4) พื้นที่ประเทศไทยปัจจุบัน 5) คาบสมุทรอินโดจีนและหมู่เกาะ",
+    `<ul>
+      <li><strong>1) แนวคิดแถบเทือกเขาอัลไต (เอเชียกลาง):</strong> เสนอโดย <em>วิลเลียม คลิฟตั้น ดอด์ด</em> และ <em>ขุนวิจิตรมาตรา</em> — ปัจจุบันนักวิชาการส่วนใหญ่ปฏิเสธ เพราะแห้งแล้ง หนาวจัด ไกลเกินไป ไม่มีหลักฐานโบราณคดี และรากภาษาไทยกับมองโกลต่างกันมาก</li>
+      <li><strong>2) แนวคิดตอนกลางของจีน (มณฑลเสฉวน):</strong> เสนอโดย <em>ลา คูเปอรี</em>, <em>พระยาอนุมานราชธน</em> และ <em>พระบริหารเทพธานี</em> — ประเมินว่าไม่น่าเป็นไปได้เพราะขาดหลักฐานทางมนุษยวิทยาและภาษาศาสตร์รองรับ</li>
+      <li><strong>3) แนวคิดตอนใต้ของจีน:</strong> เสนอโดย <em>อีเบอร์ฮาด</em>, <em>ยอร์ช เซเดส์</em>, <em>ซือหม่าเซียน</em>, <em>ศ.ดร.ประเสริฐ ณ นคร</em>, <em>ศ.ขจร สุขพานิช</em> และ <em>จิตร ภูมิศักดิ์</em> — มีหลักฐานหลากหลาย น่าเชื่อถือในระดับหนึ่ง</li>
+      <li><strong>4) แนวคิดพื้นที่ประเทศไทยปัจจุบัน:</strong> เสนอโดย <em>คอริช เวลล์</em>, <em>ศ.ชิน อยู่ดี</em>, <em>นพ.สุด แสงวิเชียร</em>, <em>รศ.ศรีศักร วัลลิโภดม</em> และ <em>สุจิตต์ วงษ์เทศ</em> — มีความน่าสนใจเพราะมีหลักฐานโครงกระดูกและวัฒนธรรมต่อเนื่อง</li>
+      <li><strong>5) แนวคิดคาบสมุทรอินโดจีนและหมู่เกาะ:</strong> เสนอโดย <em>รูธ เบเนดิกท์</em>, <em>นพ.สมศักดิ์</em>, <em>ดร.ถาวร</em> และ <em>ศ.นพ.ประเวศ วะสี</em> — ประเมินว่าไร้สาระ และเรื่องฮีโมโกลบินถูกคัดค้านแล้วว่าสัมพันธ์กับโรคมาลาเรีย</li>
+    </ul>`
+  ],
+  [
+    "2. สาระสำคัญของแนวคิดที่เชื่อว่าคนไทยอยู่แถบตอนใต้ของจีน",
+    "เชื่อว่าชนเผ่าไตอาศัยในกวางตุ้ง กวางสี และยูนนาน ต่อมาถูกจีนรุกรานจึงอพยพลงใต้สู่เวียดนาม ลาว ไทย และรัฐอัสสัม มีหลักฐานจีน (แคว้นเทียน), ภาษาถิ่นคล้ายไทย และนิรุกติศาสตร์สนับสนุนในระดับหนึ่ง",
+    `<ul>
+      <li><strong>โวลแฟรม อีเบอร์ฮาด:</strong> เผ่าไตอยู่บริเวณ <strong>มณฑลกวางตุ้ง</strong> อพยพเข้าสู่ <strong>ยูนนานและอ่าวตังเกี๋ย</strong> สร้าง <strong>อาณาจักรเทียน/แถน</strong> (สมัยราชวงศ์ฮั่น) และ <strong>อาณาจักรน่านเจ้า</strong> (สมัยราชวงศ์ถัง)</li>
+      <li><strong>ศ. ยอร์ช เซเดส์:</strong> มณฑลยูนนานเป็นที่อยู่ของชนชาติไต ถูกจีนรุกรานจึงอพยพลงใต้ กระจายในตอนเหนือของเวียดนามเข้าสู่ภาคเหนือของไทย และบางส่วนข้ามไปทางตะวันตกเข้า <strong>แคว้นอัสสัม ประเทศอินเดีย</strong></li>
+      <li><strong>ซือหม่าเซียน:</strong> นักประวัติศาสตร์จีนสมัยราชวงศ์ฮั่นระบุถึง <strong>แคว้นเทียน</strong> ของชนชาติไตว่าเป็นแคว้นใหญ่ใต้แม่น้ำแยงซีใน <strong>มณฑลกวางสี</strong></li>
+      <li><strong>ศ.ดร. ประเสริฐ ณ นคร:</strong> ใช้ทฤษฎีภาษาศาสตร์พบว่าในมณฑลกวางสี (และกวางตุ้ง) มีภาษาถิ่นคล้ายภาษาไทยมาก</li>
+      <li><strong>ศ. ขจร สุขพานิช:</strong> ประมาณ 1,000 ปีก่อนคริสตกาล เผ่าไตอพยพเข้ายูนนานแล้วลงใต้ผ่านเขต <strong>สิบสองจุดไท</strong> ลงสู่ประเทศลาว</li>
+      <li><strong>จิตร ภูมิศักดิ์:</strong> ใช้นิรุกติศาสตร์สรุปว่าถิ่นกำเนิดอยู่ตอนใต้ของจีน เหนือของไทย ลาว เขมร พม่า และรัฐอัสสัม ศูนย์กลางอยู่บริเวณ <strong>ลุ่มน้ำกก</strong></li>
+    </ul>`
+  ],
+  [
+    "3. สาระสำคัญของแนวคิดที่เชื่อว่าคนไทยตั้งถิ่นฐานในพื้นที่ประเทศไทยปัจจุบัน",
+    "เชื่อว่าคนไทยไม่ได้อพยพมาจากไหน แต่อยู่อาศัยในดินแดนไทยและอินโดจีนต่อเนื่องมานานนับพันปีแล้ว อ้างอิงกะโหลกศีรษะที่พงตึก โครงกระดูกยุคหินใหม่ที่กาญจนบุรี และพัฒนาการทางวัฒนธรรมที่ต่อเนื่อง",
+    `<ul>
+      <li><strong>คอริช เวลล์ (Quaritch Wales):</strong> นักวิชาการตะวันตกคนแรกที่เสนอแนวคิดนี้ โดยอาศัยหลักฐาน <strong>กะโหลกศีรษะ</strong> ที่ขุดได้จาก <strong>ตำบลพงตึก จังหวัดกาญจนบุรี</strong></li>
+      <li><strong>ศ. ชิน อยู่ดี:</strong> พบหลักฐานทางโบราณคดีในประเทศไทยมาโดยลำดับ แสดงถึงการอยู่อาศัยและ <strong>การสืบทอดทางวัฒนธรรม</strong> ในดินแดนไทย</li>
+      <li><strong>นพ. สุด แสงวิเชียร:</strong> ศึกษา <strong>โครงกระดูกมนุษย์ยุคหินใหม่</strong> ที่ขุดพบสองฝั่ง <strong>แม่น้ำแควน้อยและแควใหญ่ จ.กาญจนบุรี</strong> พบว่าเหมือนกับโครงกระดูกคนไทยปัจจุบัน</li>
+      <li><strong>รศ. ศรีศักร วัลลิโภดม:</strong> ศึกษาประวัติศาสตร์และโบราณคดี เสนอว่าชนชาติไทยอยู่ในดินแดนไทยหรือคาบสมุทรอินโดจีนมา <strong>เป็นเวลาพันปีแล้ว</strong></li>
+      <li><strong>สุจิตต์ วงษ์เทศ:</strong> เขียนหนังสือ <strong>"คนไทยอยู่ที่นี่"</strong> ศึกษาพัฒนาการทางสังคมและวัฒนธรรมไทยที่ต่อเนื่องจากอดีตถึงปัจจุบัน</li>
+    </ul>`
+  ],
+  [
+    "4. สาระสำคัญของแนวคิดที่เชื่อว่าคนไทยอยู่บริเวณคาบสมุทรอินโดจีนและบริเวณหมู่เกาะ",
+    "เชื่อว่ามีเชื้อสายมลายู/ชวา อพยพจากทางใต้ขึ้นเหนือ โดยอ้างการเปรียบเทียบหมู่เลือดและฮีโมโกลบิน แต่ปัจจุบันขาดหลักฐานภาษาศาสตร์และเรื่องฮีโมโกลบินถูกคัดค้านแล้วว่าเกี่ยวกับมาลาเรีย",
+    `<ul>
+      <li><strong>รูธ เบเนดิกท์:</strong> เสนอว่าคนไทยมีเชื้อสายมลายู อพยพจากทางใต้ขึ้นเหนือ แต่ <strong>ไม่มีหลักฐานภาษาศาสตร์หรือประวัติศาสตร์สนับสนุน</strong></li>
+      <li><strong>นพ. สมศักดิ์ พันธุ์สมบุญ:</strong> อ้างว่า <strong>หมู่เลือด</strong> คนไทยคล้ายกับพวก <strong>ชวาทางใต้</strong> มากกว่าจีนตอนเหนือ จึงสันนิษฐานว่ามาจากทางใต้หรือทางตะวันตก เช่น อินเดีย</li>
+      <li><strong>ดร. ถาวร วัชราภัย:</strong> วิจัยกลุ่มเลือดสรุปว่า ไทดำและผู้ไทใกล้เคียงคนจีน, เขมรใกล้เคียงมาเลย์, ส่วนคนไทยและชาวชวามีหมู่เลือดคล้ายกันมากกว่าจีนเหนือ</li>
+      <li><strong>ศ.นพ. ประเวศ วะสี:</strong> เสนอว่าถิ่นเดิมอยู่คาบสมุทรมลายู โดยดูจาก <strong>ฮีโมโกลบิน</strong> ที่พบมากในไทย ลาว เขมร พม่า มอญ (อีสานสูงสุด) ขณะที่จีนมีน้อย — <strong>ปัจจุบันถูกคัดค้านแล้ว</strong> เพราะพิสูจน์ได้ว่าถิ่นใดมีไข้จับสั่น/<strong>มาลาเรียชุกชุม</strong> คนจะมีฮีโมโกลบินสูง</li>
+    </ul>`
+  ],
+  [
+    "5. หลักฐานทางภาษาศาสตร์ใดที่ใช้ประกอบแนวคิดตอนใต้ของจีน",
+    "ศ.ดร.ประเสริฐ ณ นคร อธิบายว่าในมณฑลกวางสี (และกวางตุ้ง) มีภาษาถิ่นที่คล้ายคลึงกับภาษาไทยอยู่มาก",
+    `<ul>
+      <li><strong>ศ.ดร. ประเสริฐ ณ นคร</strong> ใช้ทฤษฎีทาง <strong>ภาษาศาสตร์</strong> เปรียบเทียบภาษาถิ่นใน <strong>มณฑลกวางสี</strong> (และในตารางสรุปหน้า 3 ระบุถึง <strong>ภาษากวางตุ้ง</strong>) พบว่ามีคำศัพท์และลักษณะภาษาที่คล้ายคลึงกับภาษาไทยอยู่มาก</li>
+      <li>นอกจากนี้ยังมีแนวทาง <strong>นิรุกติศาสตร์</strong> ของ <strong>จิตร ภูมิศักดิ์</strong> ที่วิเคราะห์รากศัพท์คำว่า <em>ไท</em> และ <em>ลาว</em> ประกอบเพิ่มเติม</li>
+    </ul>`
+  ],
+  [
+    "6. จิตร ภูมิศักดิ์ ใช้วิธีทางนิรุกติศาสตร์นำไปสู่ข้อสรุปอย่างไร",
+    "วิเคราะห์ต้นกำเนิดคำว่า ไท ลาว และสรุปว่าถิ่นกำเนิดอยู่บริเวณตอนใต้ของจีน ทางเหนือของไทย รวมทั้งลาว เขมร พม่า และรัฐอัสสัมของอินเดีย โดยมีศูนย์กลางอยู่บริเวณลุ่มน้ำกก",
+    `<ul>
+      <li>อาศัยวิธีการทาง <strong>นิรุกติศาสตร์</strong> มาวิเคราะห์ต้นกำเนิดและความหมายของคำว่า <strong>สยาม, ไท, ลาว</strong></li>
+      <li><strong>ข้อสรุป:</strong> ถิ่นกำเนิดของชนชาติไทยไม่ได้จำกัดอยู่จุดเดียว แต่กระจายอยู่บริเวณ <strong>ตอนใต้ของจีน, ทางเหนือของไทย, ลาว, เขมร, พม่า และรัฐอัสสัมของอินเดีย</strong></li>
+      <li>โดยมีศูนย์กลางสำคัญอยู่บริเวณ <strong>ลุ่มน้ำกก</strong> (ทางตอนเหนือของประเทศไทย)</li>
+    </ul>`
+  ],
+  [
+    "7. ดินแดนประเทศไทยมีทำเลที่ตั้งเหมาะสมกับการตั้งถิ่นฐานอย่างไรบ้าง",
+    "1) ภูมิประเทศหลากหลาย มีที่ราบกว้างและแม่น้ำอุดมสมบูรณ์ 2) ภูมิอากาศไม่ร้อน/หนาวจัด น้ำฝนพอปลูกข้าว 3) ทรัพยากรดิน น้ำ และแร่โลหะ/อัญมณีสมบูรณ์",
+    `<ul>
+      <li><strong>ลักษณะภูมิประเทศ:</strong> มีที่ราบกว้างใหญ่ทางตอนกลางและตะวันออก มีแม่น้ำหลายสายอุดมสมบูรณ์ รวมถึงพื้นที่สูงทางเหนือและชายฝั่งทะเลทางใต้ ให้เลือกอยู่อาศัยได้หลากหลาย</li>
+      <li><strong>ลักษณะภูมิอากาศ:</strong> ไม่ร้อนจัดหรือหนาวจัดเกินไป มีปริมาณน้ำฝนเพียงพอต่อการเพาะปลูก โดยเฉพาะ <strong>ข้าว</strong> ซึ่งเป็นอาหารหลัก</li>
+      <li><strong>ลักษณะทรัพยากรธรรมชาติ:</strong> อุดมสมบูรณ์ทั้งดินและน้ำ รวมถึงมีแร่โลหะสำคัญ เช่น <strong>เหล็ก ทองแดง ดีบุก ทองคำ และแร่อัญมณี</strong> ทำให้ชุมชนพัฒนาตนเองได้รวดเร็ว</li>
+    </ul>`
+  ],
+  [
+    "8. ตัวอย่างการรับวัฒนธรรมต่างชาติที่ส่งผลมาถึงปัจจุบัน",
+    "เช่น การรับศาสนาพุทธ/พราหมณ์ อักษรอินเดีย กฎหมาย ศิลปกรรม และรูปแบบการปกครอง โดยนำมาดัดแปลงให้เข้ากับสังคมไทย (Localization)",
+    `<ul>
+      <li>ชุมชนในสุวรรณภูมิรับวัฒนธรรมจากต่างชาติ (จีน, กัมพูชา, อินเดีย/พม่า, ชวา/มลายู และอาหรับ) โดยรับอิทธิพลจากอินเดียเด่นชัดตั้งแต่ปลายยุคโลหะ เช่น <strong>ระเบียบการปกครอง, ศาสนาพุทธ-พราหมณ์และความเชื่อ, อักษรอินเดีย (พัฒนาต่อเป็นอักษรไทย), กฎหมาย และงานศิลปกรรม</strong></li>
+      <li><strong>อิทธิพลต่อสังคมไทย (Localization):</strong> คนไทยไม่ได้รับมาใช้แบบลอกเลียนทั้งหมด แต่รู้จัก <strong>ดัดแปลงและปรับปรุง</strong> ให้สอดคล้องกับวิถีชีวิตจนกลายเป็นเอกลักษณ์เฉพาะตนมาถึงปัจจุบัน (เช่น สถาปัตยกรรมวัดวาอาราม ภาษาอักษร และคติธรรมราชา/ทศพิธราชธรรม)</li>
+    </ul>`
+  ],
+  [
+    "9. ปัจจัยสำคัญในการสถาปนาอาณาจักรสุโขทัย",
+    "1) ความสามารถของผู้นำชาวไทย (พ่อขุนบางกลางหาวและพ่อขุนผาเมือง) 2) รักความเป็นอิสระ 3) ความอุดมสมบูรณ์เหมาะแก่การเกษตร 4) ปัจจัยภายนอกคืออาณาจักรขอมเสื่อมอำนาจหลังสมัยพระเจ้าชัยวรมันที่ 7",
+    `<ul>
+      <li><strong>ความสามารถของผู้นำชาวไทย:</strong> <strong>พ่อขุนบางกลางหาว</strong> (เจ้าเมืองบางยาง) และ <strong>พ่อขุนผาเมือง</strong> (เจ้าเมืองราด) ร่วมมือกันรวมกำลังไพร่พลขับไล่ <strong>ขอมสบาดโขลญลำพง</strong> ชิงเมืองสุโขทัยคืนได้สำเร็จ</li>
+      <li><strong>รักความเป็นอิสระ:</strong> ชาวไทยไม่ต้องการอยู่ใต้อำนาจการปกครองของขอม</li>
+      <li><strong>บ้านเมืองอุดมสมบูรณ์:</strong> ทำเลริม <strong>แม่น้ำยม</strong> เหมาะแก่เกษตรกรรมและการค้าขายทั้งทางบกขึ้นเหนือและทางน้ำลงสู่ที่ราบเจ้าพระยา</li>
+      <li><strong>ปัจจัยภายนอก (ขอมเสื่อมอำนาจ):</strong> หลังสมัย <strong>พระเจ้าชัยวรมันที่ 7 (พ.ศ. 1724–1761)</strong> กษัตริย์ขอมขาดความเข้มแข็ง ไม่อาจควบคุมดูแลอาณาจักรอันกว้างขวางได้</li>
+    </ul>`
+  ],
+  [
+    "10. ความเสื่อมอำนาจของอาณาจักรสุโขทัยมีสาเหตุสำคัญจากเรื่องใด",
+    "กษัตริย์ห่างเหินราษฎร ถูกตัดเส้นทางเศรษฐกิจ และการแตกแยกภายใน (ย้ายเมืองหลวงไปพิษณุโลก ตกเป็นประเทศราชอยุธยา และเกิดศึกชิงราชสมบัติจนอยุธยาเข้ามาผนวกใน พ.ศ. 1981)",
+    `<ul>
+      <li><strong>พระมหากษัตริย์ห่างเหินกับราษฎร</strong> (เปลี่ยนจากพ่อปกครองลูกเป็น <em>มหาธรรมราชาธิราช</em>)</li>
+      <li><strong>การถูกตัดเส้นทางเศรษฐกิจ</strong></li>
+      <li><strong>การแตกแยกภายใน:</strong> <strong>พญาลิไท</strong> ย้ายเมืองหลวงไป <strong>พิษณุโลก</strong> เพื่อพ้นอำนาจอยุธยา ต่อมา พ.ศ. 1921 ตกเป็นประเทศราชอยุธยา 10 ปี (เป็นอิสระ พ.ศ. 1931)</li>
+      <li>เกิดเหตุแก่งแย่งราชสมบัติตั้งแต่ยุคพญาไสยลือไท จนถึง <strong>พญาบาลเมืองกับพญาราม</strong> สู้รบชิงราชสมบัติ ทำให้อยุธยาเข้ามาแทรกแซง และเมื่อ <strong>พระมหาธรรมราชาที่ 4 (บรมปาล)</strong> สิ้นพระชนม์ <strong>สมเด็จพระบรมราชาธิราชที่ 2</strong> จึงผนวกสุโขทัยเข้ากับอยุธยาใน <strong>พ.ศ. 1981</strong></li>
+    </ul>`
+  ],
+  [
+    "11. ปัจจัยสำคัญที่มีผลต่อการสถาปนาอาณาจักรอยุธยา",
+    "1) ทำเลอุดมสมบูรณ์มีแม่น้ำ 3 สายล้อมเป็นเกาะป้อมปราการ 2) ใกล้ปากแม่น้ำค้าขายสะดวกโดยเฉพาะจีน 3) นโยบายการทูตกับขอมและสุโขทัย 4) มีสุพรรณภูมิและละโว้เป็นฐานอำนาจเครือญาติ",
+    `<ul>
+      <li><strong>ทำเลที่ตั้งทางยุทธศาสตร์และเกษตรกรรม:</strong> อุดมสมบูรณ์เหมาะแก่การเพาะปลูก มี <strong>แม่น้ำสำคัญ 3 สาย</strong> ล้อมรอบทำให้ราชธานีมีสภาพเป็นเกาะใช้เป็นป้อมปราการป้องกันข้าศึกได้</li>
+      <li><strong>อยู่ใกล้ปากแม่น้ำ:</strong> จึงติดต่อค้าขายทางทะเลได้สะดวก โดยเฉพาะการค้าขายกับ <strong>จีน</strong></li>
+      <li><strong>นโยบายการทูต:</strong> พระเจ้าอู่ทองทรงทำไมตรีกับแคว้นใกล้เคียง เช่น <strong>อาณาจักรขอมและสุโขทัย</strong></li>
+      <li><strong>ฐานอำนาจเครือญาติ:</strong> มี <strong>เมืองสุพรรณภูมิ</strong> และ <strong>เมืองละโว้</strong> เป็นฐานอำนาจสนับสนุนผ่านความสัมพันธ์ทางเครือญาติ</li>
+    </ul>`
+  ],
+  [
+    "12. สาเหตุที่ทำให้อาณาจักรอยุธยาสิ้นสุดอำนาจทางการเมือง",
+    "เสียเอกราช 2 ครั้ง (2112 และ 2310), สูญเสียขุนนางแม่ทัพเพราะขัดแย้งการเมือง, ว่างเว้นสงคราม, ระบบไพร่อ่อนแอ (ไพร่หลวงหนีไปหาขุนนาง), แผนรบพม่าเปลี่ยน (ตีหัวเมืองเหนือ-ใต้ ปิดล้อม รบทั้งแล้งและน้ำหลาก)",
+    `<ul>
+      <li><strong>สูญเสียอิสรภาพแก่พม่าถึง 2 ครั้ง:</strong> ครั้งแรก <strong>พ.ศ. 2112</strong> (สมัยสมเด็จพระมหินทราธิราช) และครั้งหลัง <strong>พ.ศ. 2310</strong> (สมัยสมเด็จพระที่นั่งสุริยาศน์อมรินทร์ / พระเจ้าเอกทัศ)</li>
+      <li><strong>สูญเสียขุนนางแม่ทัพนายกองที่มีความสามารถ</strong> เนื่องจากความขัดแย้งทางการเมือง</li>
+      <li><strong>ประสิทธิภาพการทำสงครามด้อยลง</strong> เพราะว่างเว้นจากการทำศึกสงครามเป็นเวลานาน</li>
+      <li><strong>ความอ่อนแอด้านกำลังคน:</strong> ไพร่หลวงเหนื่อยยากกว่าไพร่ส่วยและไพร่สม จึงแอบหนีไปสวามิภักดิ์กับเจ้านายและขุนนาง เมื่อเกิดศึกใหญ่จึงระดมพลไม่ได้</li>
+      <li><strong>แผนการรบของพม่าเปลี่ยนไป:</strong> ตีหัวเมืองเหนือ-ใต้เพื่อกวาดต้อนผู้คนและเสบียง ปิดล้อมพระนครให้อยุธยาโดดเดี่ยว และวางแผนรบระยะยาว <strong>ทั้งในฤดูแล้งและฤดูน้ำหลาก</strong> (ไม่เลิกทัพกลับตอนน้ำท่วมเหมือนเดิม)</li>
+    </ul>`
+  ],
+  [
+    "13. เหตุใดพระยาตากไม่ใช้กรุงศรีอยุธยาเป็นศูนย์กลางอีก",
+    "เพราะกรุงศรีอยุธยาทรุดโทรมมาก ยากที่จะฟื้นฟูขึ้นใหม่ให้เหมือนเดิมได้",
+    `<ul>
+      <li>ภายหลังขับไล่พม่าออกจากกรุงศรีอยุธยาได้แล้ว <strong>พระยาตาก (สิน)</strong> พิจารณาเห็นว่ากรุงศรีอยุธยาถูกทำลายจน <strong>ทรุดโทรมมาก ยากที่จะฟื้นฟูขึ้นใหม่ให้เหมือนเดิมได้</strong></li>
+      <li>จึงย้ายศูนย์กลางการปกครองลงมาทางใต้ที่ <strong>กรุงธนบุรี</strong> ซึ่งอยู่ใกล้กับอยุธยาและมีทำเลเหมาะสมกับการตั้งรับและฟื้นฟูบ้านเมืองอย่างรวดเร็วมากกว่า</li>
+    </ul>`
+  ],
+  [
+    "14. กรุงธนบุรีมีความเหมาะสมที่จะตั้งเป็นราชธานีเนื่องจากเหตุผลใด",
+    "เป็นเมืองหน้าด่านคุมเรือเข้าออก, น้ำลึกต้องใช้เรือรบ, มีป้อมสองฟากแม่น้ำ (วิไชยประสิทธิ์-วิไชเยนทร์), สะดวกหนีไปจันทบุรี, ห่างปากน้ำเพียง 1 วัน สะดวกค้าขายและรับอาวุธ",
+    `<ul>
+      <li>เป็น <strong>เมืองหน้าด่าน</strong> คอยควบคุมเรือทะเลที่เข้าออก</li>
+      <li>อยู่ในทำเล <strong>น้ำลึก</strong> ศัตรูต้องมีเรือรบจึงจะเข้ามาตีได้</li>
+      <li>ตั้งอยู่ใกล้ทะเลและมี <strong>ป้อมปราการสองฟากแม่น้ำ</strong> คือ <strong>ป้อมวิไชยประสิทธิ์</strong> และ <strong>ป้อมวิไชเยนทร์</strong></li>
+      <li><strong>สะดวกแก่ทางหนีทีไล่</strong> ในยามคับขันสามารถถอยไปจันทบุรีหรือเมืองชายทะเลอื่น ๆ ได้</li>
+      <li>อยู่ห่างจากปากน้ำเจ้าพระยาเพียง <strong>1 วัน</strong> สะดวกในการส่งกำลังบำรุง รับอาวุธ ติดต่อค้าขายกับต่างประเทศ และควบคุมการลำเลียงอาวุธที่จะเล็ดลอดขึ้นไปทางเหนือ</li>
+    </ul>`
+  ],
+  [
+    "15. วิธีสร้างความเป็นปึกแผ่นของอาณาจักรธนบุรี",
+    "รวบรวมผู้คนฟื้นตัวเมือง 11 เมือง และปราบชุมนุมทั้ง 4 แห่ง (พิษณุโลก พิมาย นครศรีธรรมราช เจ้าพระฝาง) สำเร็จใน พ.ศ. 2313",
+    `<ul>
+      <li>ทรงรวบรวมผู้คนที่มีอยู่หลังเสียกรุงมาตั้งเป็นบ้านเมืองอย่างรวดเร็ว</li>
+      <li><strong>เมืองที่ฟื้นตัวใหม่ 11 เมือง:</strong> กรุงเก่า (อยุธยา), ลพบุรี, อ่างทอง, ฉะเชิงเทรา, ชลบุรี, ระยอง, จันทบุรี, ตราด, นครชัยศรี, สมุทรสงคราม และเพชรบุรี</li>
+      <li><strong>ทรงปราบชุมนุมสำคัญ 4 แห่ง:</strong> (1) ชุมนุมเจ้าพิษณุโลก (เรือง) (2) ชุมนุมเจ้าพิมาย (กรมหมื่นเทพพิพิธ) (3) ชุมนุมเจ้านครศรีธรรมราช (หนู) (4) ชุมนุมเจ้าพระฝาง (สวางคบุรี อุตรดิตถ์)</li>
+      <li>รวมแคว้นต่าง ๆ สำเร็จใน <strong>พ.ศ. 2313</strong> และได้ <strong>อาณาจักรล้านช้าง</strong> กับ <strong>อาณาจักรกัมพูชา</strong> มาเป็นประเทศราช</li>
+    </ul>`
+  ],
+  [
+    "16. สาเหตุการย้ายราชธานีจากกรุงธนบุรีมายังกรุงเทพมหานคร",
+    "ธนบุรีคับแคบมีวัดขนาบ 2 ข้าง, อยู่บนท้องคุ้งน้ำกัดเซาะตลิ่งพัง, มีแม่น้ำผ่ากลางเป็น 'เมืองอกแตก', ส่วนฝั่งกรุงเทพฯ อยู่หัวโค้งแม่น้ำได้คูเมือง 2 ด้าน น้ำไม่เซาะ และขยายเมืองได้กว้างขวาง",
+    `<ul>
+      <li><strong>จุดอ่อนของฝั่งธนบุรี (4 ข้อ):</strong> (1) พระราชวังเดิมคับแคบ มีวัดขนาบ 2 ข้างคือ <strong>วัดอรุณราชวราราม</strong> และ <strong>วัดโมฬีโลกยาราม</strong> (2) ตั้งอยู่บน <strong>ท้องคุ้งแม่น้ำเจ้าพระยา</strong> น้ำกัดเซาะตลิ่งพังตลอดเวลา (3) มีแม่น้ำผ่ากลางเมืองเสมือน <strong>"เมืองอกแตก"</strong> ไม่เหมาะแก่ยุทธศาสตร์ (4) ขยายเมืองได้ยาก</li>
+      <li><strong>ข้อได้เปรียบของฝั่งกรุงเทพฯ (4 ข้อ):</strong> (1) ไม่มีลักษณะเมืองอกแตก ป้องกันข้าศึกสะดวก (2) ตั้งอยู่ฝั่งตะวันออกทาง <strong>หัวโค้งแม่น้ำเจ้าพระยา</strong> ได้แม่น้ำใหญ่เป็นคูเมืองถึง 2 ด้าน (3) เป็นทุ่งโล่งกว้าง สามารถขยายพระนครได้กว้างขวาง (4) ไม่มีปัญหาน้ำเซาะตลิ่งพัง</li>
+    </ul>`
+  ]
 ];
 
 document.getElementById('concepts-list').innerHTML = CONCEPTS.map((c, i) => `
-  <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+  <div style="padding:12px 0; border-bottom:1px solid var(--border);">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
       <strong>${c[0]}</strong>
-      <button class="btn" style="padding:4px 10px; font-size:13px;" onclick="document.getElementById('ans-${i}').classList.toggle('open')">ดูแนวคำตอบ</button>
+      <button class="btn" style="padding:5px 12px; font-size:13px;" onclick="document.getElementById('ans-${i}').classList.toggle('open')">ดูแนวคำตอบ</button>
     </div>
-    <div id="ans-${i}" class="answer-box">${c[1]}</div>
+    <div id="ans-${i}" class="answer-box">
+      <div class="ans-mode-tabs">
+        <button type="button" id="btn-brief-${i}" class="ans-mode-btn active-brief" onclick="switchConceptMode(${i}, 'brief')">แบบคร่าวๆ (สรุปสั้น)</button>
+        <button type="button" id="btn-detail-${i}" class="ans-mode-btn" onclick="switchConceptMode(${i}, 'detail')">แบบละเอียด (อธิบายเข้าใจง่าย)</button>
+      </div>
+      <div id="pane-brief-${i}" class="ans-pane-brief">${c[1]}</div>
+      <div id="pane-detail-${i}" class="ans-pane-detail">${c[2]}</div>
+    </div>
   </div>
 `).join('');
+
+function switchConceptMode(i, mode) {
+  const isBrief = mode === 'brief';
+  document.getElementById('pane-brief-' + i).style.display = isBrief ? 'block' : 'none';
+  document.getElementById('pane-detail-' + i).style.display = isBrief ? 'none' : 'block';
+  document.getElementById('btn-brief-' + i).className = 'ans-mode-btn' + (isBrief ? ' active-brief' : '');
+  document.getElementById('btn-detail-' + i).className = 'ans-mode-btn' + (!isBrief ? ' active-detail' : '');
+}
 
 let allConceptsOpen = false;
 function toggleAllConcepts() {
   allConceptsOpen = !allConceptsOpen;
   CONCEPTS.forEach((_, i) => document.getElementById('ans-' + i).classList.toggle('open', allConceptsOpen));
+}
+
+function setAllConceptsMode(mode) {
+  allConceptsOpen = true;
+  CONCEPTS.forEach((_, i) => {
+    document.getElementById('ans-' + i).classList.add('open');
+    switchConceptMode(i, mode);
+  });
 }
 
 // ================= PRACTICE: 35 MATCHING ITEMS (Page 16-17) =================
@@ -2581,30 +2849,90 @@ const MATCHING = [
   ["มีศูนย์กลางอยู่ที่ลำพูน ได้ชื่อว่าเป็นนคร หนีหวังก๊ก ปกครองด้วยผู้หญิง ซึ่งหมายถึง พระนางจามเทวี", "หริภุญชัย"]
 ];
 
+const MATCHING_SOURCES = [
+  { num: 10, keyword: "รูปสี่เหลี่ยม กำแพงเมืองเป็นคันดิน 2 แถว" },
+  { num: 12, keyword: "พญามังรายมหาราช" },
+  { num: 12, keyword: "นพบุรีศรีนครพิงค์เชียงใหม่" },
+  { num: 6,  keyword: "ก่ออิฐถือปูน ไม่นิยมก่อด้วยศิลาแลง" },
+  { num: 6,  keyword: "ซากเมืองศูนย์กลาง 11 แห่ง" },
+  { num: 9,  keyword: "ลุ่มแม่น้ำภาคอีสาน" },
+  { num: 11, keyword: "แคว้นยูนนานของจีน" },
+  { num: 9,  keyword: "เจดีย์พระธาตุพนม" },
+  { num: 9,  keyword: "ครอบคลุมสองฝั่งโขง" },
+  { num: 9,  keyword: "ตำนานอุรังคธาตุกล่าวถึงการสร้าง" },
+  { num: 11, keyword: "สิงหนวัติ" },
+  { num: 10, keyword: "เจดีย์วัดกู่กุด (วัดจามเทวี)" },
+  { num: 6,  keyword: "พระปฐมเจดีย์องค์เดิม" },
+  { num: 11, keyword: "เมืองเชียงแสน (จ.เชียงราย)" },
+  { num: 12, keyword: "อักษรธรรม" },
+  { num: 6,  keyword: "ธรรมจักร" },
+  { num: 12, keyword: "ภาษามคธ" },
+  { num: 4,  keyword: "วิถีชีวิต ขนบธรรมเนียม ประเพณี" },
+  { num: 10, keyword: "เมืองเขลางค์ (ลำปาง)" },
+  { num: 7,  keyword: "ปรางค์แขก" },
+  { num: 4,  keyword: "วยาธปุระ" },
+  { num: 10, keyword: "แม่น้ำปิงตอนบนและแม่น้ำวัง" },
+  { num: 12, keyword: "ชินกาลมาลีปกรณ์" },
+  { num: 8,  keyword: "ปลายคาบสมุทรมลายูถึงเกาะชวาและสุมาตรา" },
+  { num: 8,  keyword: "เถรวาทแบบลังกาวงศ์" },
+  { num: 4,  keyword: "การฝังและเผา" },
+  { num: 6,  keyword: "คูเมืองรูปวงกลมหรือวงรี" },
+  { num: 8,  keyword: "พระโพธิสัตว์อวโลกิเตศวร" },
+  { num: 8,  keyword: "ช่องแคบมะละกา" },
+  { num: 10, keyword: "เจดีย์วัดกู่กุด" },
+  { num: 6,  keyword: "องค์สถูประฆังคว่ำยอดเตี้ย" },
+  { num: 5,  keyword: "ทะเลอันดามันมาสู่อ่าวไทย" },
+  { num: 4,  keyword: "มีข้อสันนิษฐาน 2 บริเวณ" },
+  { num: 7,  keyword: "พระพุทธรูปนาคปรก" },
+  { num: 10, keyword: "หนีหวังก๊ก" }
+];
+
 function renderMatching() {
   const optsHtml = `<option value="">-- เลือกอาณาจักร --</option>` + OPTIONS.map(o => `<option value="${o}">${o}</option>`).join('');
   document.getElementById('matching-list').innerHTML = MATCHING.map((m, i) => `
     <div class="quiz-row" id="qrow-${i}">
       <div class="quiz-num">ข้อ ${i + 1}</div>
       <div>${m[0]}</div>
-      <div><select class="input" id="qsel-${i}">${optsHtml}</select></div>
+      <div>
+        <select class="input" id="qsel-${i}" onchange="checkSingleMatching(${i})">${optsHtml}</select>
+        <div class="quiz-feedback" id="qfb-${i}"></div>
+      </div>
+      <div>
+        <button type="button" class="btn-source" onclick="goToKingdomSource(${i})">📖 ดูที่มาในเนื้อหา</button>
+      </div>
     </div>
   `).join('');
 }
 renderMatching();
 
+function checkSingleMatching(i) {
+  const row = document.getElementById('qrow-' + i);
+  const val = document.getElementById('qsel-' + i).value;
+  const fb = document.getElementById('qfb-' + i);
+  const ans = MATCHING[i][1];
+  row.classList.remove('correct', 'wrong');
+  fb.classList.remove('ok', 'err');
+  if (val === '') {
+    fb.textContent = '';
+    return;
+  }
+  if (val === ans) {
+    row.classList.add('correct');
+    fb.classList.add('ok');
+    fb.textContent = '✓ ถูกต้อง';
+  } else {
+    row.classList.add('wrong');
+    fb.classList.add('err');
+    fb.textContent = `✗ ผิด (เฉลย: ${ans})`;
+  }
+}
+
 function checkMatching() {
   let score = 0;
   MATCHING.forEach((m, i) => {
-    const row = document.getElementById('qrow-' + i);
     const val = document.getElementById('qsel-' + i).value;
-    row.classList.remove('correct', 'wrong');
-    if (val === m[1]) {
-      score++;
-      row.classList.add('correct');
-    } else if (val !== '') {
-      row.classList.add('wrong');
-    }
+    checkSingleMatching(i);
+    if (val === m[1]) score++;
   });
   document.getElementById('matching-score').textContent = `คะแนนของคุณ: ${score} / ${MATCHING.length} ข้อ`;
 }
@@ -2612,9 +2940,7 @@ function checkMatching() {
 function fillAllMatching() {
   MATCHING.forEach((m, i) => {
     document.getElementById('qsel-' + i).value = m[1];
-    const row = document.getElementById('qrow-' + i);
-    row.classList.remove('wrong');
-    row.classList.add('correct');
+    checkSingleMatching(i);
   });
   document.getElementById('matching-score').textContent = `แสดงเฉลยครบทั้ง ${MATCHING.length} ข้อแล้ว`;
 }
@@ -2623,8 +2949,46 @@ function resetMatching() {
   MATCHING.forEach((_, i) => {
     document.getElementById('qsel-' + i).value = '';
     document.getElementById('qrow-' + i).classList.remove('correct', 'wrong');
+    const fb = document.getElementById('qfb-' + i);
+    fb.textContent = '';
+    fb.classList.remove('ok', 'err');
   });
   document.getElementById('matching-score').textContent = '';
+}
+
+function goToKingdomSource(i) {
+  const src = MATCHING_SOURCES[i];
+  if (!src) return;
+  // 1. Switch to Chapter 1 tab without scrolling to top
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'ch1'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-ch1'));
+
+  // 2. Reset region filter to "ทั้งหมด (9)"
+  const allBtn = document.querySelector('#ch1-kingdoms .toolbar .btn');
+  filterKingdoms('all', allBtn);
+
+  // 3. Find target card and exact bullet/paragraph
+  setTimeout(() => {
+    const card = document.getElementById('kingdom-card-' + src.num);
+    if (!card) return;
+    document.querySelectorAll('.source-highlight').forEach(el => el.classList.remove('source-highlight'));
+
+    let targetEl = null;
+    const candidates = card.querySelectorAll('li, p');
+    for (const el of candidates) {
+      if (el.textContent.includes(src.keyword)) {
+        targetEl = el;
+        break;
+      }
+    }
+    if (!targetEl) targetEl = card;
+
+    // 4. Smooth scroll & highlight
+    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    void targetEl.offsetWidth;
+    targetEl.classList.add('source-highlight');
+    targetEl.addEventListener('animationend', () => targetEl.classList.remove('source-highlight'), { once: true });
+  }, 60);
 }
 </script>
 </body>
