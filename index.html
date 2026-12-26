@@ -212,9 +212,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
+      width: auto;
+      min-width: 36px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      white-space: nowrap;
       background: var(--brand);
       color: #fff;
       font-size: 15px;
@@ -300,6 +303,36 @@
     }
     .mini-card li, .card li {
       margin-bottom: 4px;
+    }
+    .kingdom-body {
+      display: grid;
+      grid-template-columns: 1fr 250px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .kingdom-body { grid-template-columns: 1fr; }
+    }
+    .kingdom-illus {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .kingdom-illus svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+      margin: 0 auto 6px;
+      border-radius: 6px;
+    }
+    .kingdom-illus-caption {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.4;
     }
 
     /* Accordion */
@@ -502,8 +535,6 @@
       font-size: 13.5px;
       color: var(--ink);
       margin: 12px 14px;
-      max-height: 280px;
-      overflow-y: auto;
     }
     .map-tooltip-box strong.popup-heading {
       color: var(--brand);
@@ -1417,8 +1448,8 @@
               <text x="342" y="425" font-size="11" font-weight="bold" fill="#231f20">ฟูนัน (ปากแม่น้ำโขง)</text>
             </g>
             <g class="map-pin" onclick="selectMapInfo('map2','srivijaya',this)">
-              <circle cx="215" cy="435" r="13" fill="#1d4ed8" /><text x="215" y="440" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">8</text>
-              <text x="232" y="439" font-size="11" font-weight="bold" fill="#231f20">ศรีวิชัย (ไชยา/สุมาตรา)</text>
+              <circle cx="192" cy="548" r="13" fill="#1d4ed8" /><text x="192" y="553" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">8</text>
+              <text x="210" y="552" font-size="11" font-weight="bold" fill="#231f20">ศรีวิชัย (ปาเล็มบัง/สุมาตรา)</text>
             </g>
             <g class="map-pin" onclick="selectMapInfo('map2','tambralinga',this)">
               <circle cx="242" cy="472" r="13" fill="#047857" /><text x="242" y="477" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">5</text>
@@ -1651,6 +1682,233 @@ const KINGDOMS = [
   }
 ];
 
+const KINGDOM_ILLUS = {
+  4: {
+    caption: "เหรียญเงินฟูนัน, พระพุทธรูป/เทวรูปพระวิษณุ, ลูกปัด และเครื่องปั้นดินเผา",
+    svg: `<svg viewBox="0 0 240 165" xmlns="http://www.w3.org/2000/svg">
+      <rect width="240" height="165" rx="8" fill="#fffbeb"/>
+      <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">โบราณวัตถุสมัยฟูนัน (อิทธิพลอินเดีย)</text>
+      <!-- Coin -->
+      <circle cx="48" cy="64" r="24" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+      <circle cx="48" cy="64" r="17" fill="none" stroke="#b45309" stroke-width="1" stroke-dasharray="3,2"/>
+      <path d="M48,51 L52,59 L60,59 L53,65 L56,73 L48,68 L40,73 L43,65 L36,59 L44,59 Z" fill="#b45309"/>
+      <text x="48" y="101" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#78350f">เหรียญเงินฟูนัน</text>
+      <!-- Vishnu / Buddha statue -->
+      <ellipse cx="120" cy="46" rx="8" ry="9" fill="#d97706"/>
+      <polygon points="120,28 115,39 125,39" fill="#b45309"/>
+      <path d="M106,86 L110,56 L130,56 L134,86 Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+      <path d="M100,66 L108,60 M140,66 L132,60" stroke="#92400e" stroke-width="2" stroke-linecap="round"/>
+      <rect x="102" y="86" width="36" height="7" rx="2" fill="#92400e"/>
+      <text x="120" y="106" text-anchor="middle" font-size="9" font-weight="bold" fill="#78350f">เทวรูปพระวิษณุ/</text>
+      <text x="120" y="116" text-anchor="middle" font-size="9" font-weight="bold" fill="#78350f">พระพุทธรูปอินเดีย</text>
+      <!-- Pottery -->
+      <path d="M178,88 L183,56 Q186,47 195,47 Q204,47 207,56 L212,88 Z" fill="#d97706" stroke="#92400e" stroke-width="1.2"/>
+      <ellipse cx="195" cy="47" rx="12" ry="4" fill="#92400e"/>
+      <text x="195" y="102" text-anchor="middle" font-size="9" font-weight="bold" fill="#78350f">เครื่องปั้นดินเผา</text>
+      <!-- Beads -->
+      <circle cx="75" cy="138" r="5" fill="#c00000"/>
+      <circle cx="90" cy="141" r="5" fill="#1d4ed8"/>
+      <circle cx="105" cy="138" r="5" fill="#047857"/>
+      <circle cx="120" cy="141" r="5" fill="#f59e0b"/>
+      <circle cx="135" cy="138" r="5" fill="#6d28d9"/>
+      <path d="M68,136 Q105,148 142,136" fill="none" stroke="#78350f" stroke-width="1"/>
+      <text x="178" y="142" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#78350f">ลูกปัดโบราณ</text>
+    </svg>`
+  },
+  5: {
+    caption: "ท่าเรือจุดพักสินค้า, เส้นทางอันดามัน ↔ อ่าวไทย และความหลากหลายทางศาสนา",
+    svg: `<svg viewBox="0 0 240 165" xmlns="http://www.w3.org/2000/svg">
+      <rect width="240" height="165" rx="8" fill="#ecfdf5"/>
+      <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">ท่าเรือตามพรลิงค์ (นครศรีธรรมราช)</text>
+      <!-- Peninsula -->
+      <path d="M88,28 L148,28 L162,135 L78,135 Z" fill="#fef3c7" stroke="#047857" stroke-width="2"/>
+      <!-- Waves -->
+      <path d="M12,102 Q44,94 78,102 M162,102 Q195,94 228,102" stroke="#0284c7" stroke-width="2.5" fill="none"/>
+      <!-- Trade route arrow -->
+      <path d="M44,78 L196,78" stroke="#c00000" stroke-width="2.5" stroke-dasharray="5,3"/>
+      <polygon points="196,78 188,73 188,83" fill="#c00000"/>
+      <polygon points="44,78 52,73 52,83" fill="#c00000"/>
+      <!-- Ships -->
+      <path d="M22,66 L48,66 L42,73 L28,73 Z" fill="#1d4ed8"/>
+      <polygon points="35,48 35,64 46,61" fill="#60a5fa"/>
+      <path d="M192,66 L218,66 L212,73 L198,73 Z" fill="#1d4ed8"/>
+      <polygon points="205,48 205,64 194,61" fill="#60a5fa"/>
+      <circle cx="136" cy="78" r="5" fill="#047857"/>
+      <text x="120" y="96" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">จุดแวะพักสินค้า</text>
+      <text x="120" y="114" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#065f46">เถรวาท • มหายาน • พราหมณ์</text>
+      <text x="38" y="122" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">ทะเลอันดามัน</text>
+      <text x="202" y="122" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">อ่าวไทย</text>
+      <text x="120" y="152" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065f46">ขยายตัวเป็น "นครศรีธรรมราช"</text>
+    </svg>`
+  },
+  6: {
+    caption: "คูเมืองวงรี, เจดีย์ระฆังคว่ำยอดเตี้ย, ธรรมจักร และรอยพระพุทธบาท",
+    svg: `<svg viewBox="0 0 240 165" xmlns="http://www.w3.org/2000/svg">
+      <rect width="240" height="165" rx="8" fill="#fef2f2"/>
+      <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">ผังเมือง &amp; ศิลปกรรมทวารวดี</text>
+      <!-- Oval moat -->
+      <ellipse cx="62" cy="64" rx="44" ry="26" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+      <ellipse cx="62" cy="64" rx="33" ry="18" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+      <text x="62" y="67" text-anchor="middle" font-size="9" font-weight="bold" fill="#78350f">คูน้ำ-คันดิน</text>
+      <text x="62" y="102" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">ผังเมืองวงกลม/วงรี</text>
+      <!-- Stupa -->
+      <rect x="144" y="78" width="60" height="11" rx="2" fill="#b91c1c"/>
+      <path d="M152,78 Q152,50 174,50 Q196,50 196,78 Z" fill="#dc2626"/>
+      <polygon points="174,35 169,50 179,50" fill="#f59e0b"/>
+      <text x="174" y="102" text-anchor="middle" font-size="9" font-weight="bold" fill="#991b1b">เจดีย์ระฆังคว่ำยอดเตี้ย</text>
+      <!-- Dharmachakra (Wheel of Dharma) -->
+      <circle cx="62" cy="133" r="16" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+      <circle cx="62" cy="133" r="4" fill="#b45309"/>
+      <line x1="62" y1="117" x2="62" y2="149" stroke="#b45309" stroke-width="1.5"/>
+      <line x1="46" y1="133" x2="78" y2="133" stroke="#b45309" stroke-width="1.5"/>
+      <line x1="51" y1="122" x2="73" y2="144" stroke="#b45309" stroke-width="1.5"/>
+      <line x1="73" y1="122" x2="51" y2="144" stroke="#b45309" stroke-width="1.5"/>
+      <text x="62" y="159" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">พระธรรมจักร</text>
+      <!-- Buddha Footprint -->
+      <rect x="150" y="114" width="48" height="32" rx="12" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+      <circle cx="174" cy="130" r="7" fill="none" stroke="#b45309" stroke-width="1.5"/>
+      <circle cx="174" cy="130" r="2" fill="#b45309"/>
+      <line x1="158" y1="121" x2="158" y2="139" stroke="#92400e" stroke-width="1.5" stroke-dasharray="2,2"/>
+      <text x="174" y="159" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">รอยพระพุทธบาท</text>
+    </svg>`
+  },
+  7: {
+    caption: "พระปรางค์สามยอด, ปรางค์แขก, พระพุทธรูปนาคปรก และศิวลึงค์",
+    svg: `<svg viewBox="0 0 240 165" xmlns="http://www.w3.org/2000/svg">
+      <rect width="240" height="165" rx="8" fill="#eff6ff"/>
+      <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">ศิลปะละโว้ / ลพบุรี</text>
+      <!-- Prang Sam Yot -->
+      <rect x="18" y="96" width="118" height="10" rx="2" fill="#9a3412"/>
+      <path d="M26,96 L31,56 L39,46 L47,56 L52,96 Z" fill="#c2410c"/>
+      <path d="M58,96 L65,42 L77,28 L89,42 L96,96 Z" fill="#b91c1c"/>
+      <path d="M102,96 L107,56 L115,46 L123,56 L128,96 Z" fill="#c2410c"/>
+      <rect x="72" y="76" width="10" height="20" fill="#451a03"/>
+      <text x="77" y="119" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9a3412">พระปรางค์สามยอด / ปรางค์แขก</text>
+      <!-- Naga Prok Buddha -->
+      <path d="M168,88 Q162,48 188,42 Q214,48 208,88 Z" fill="#047857" opacity="0.85"/>
+      <circle cx="174" cy="46" r="3" fill="#065f46"/><circle cx="181" cy="41" r="3" fill="#065f46"/>
+      <circle cx="188" cy="39" r="3.2" fill="#065f46"/><circle cx="195" cy="41" r="3" fill="#065f46"/>
+      <circle cx="202" cy="46" r="3" fill="#065f46"/>
+      <circle cx="188" cy="60" r="7" fill="#fbbf24"/>
+      <path d="M177,86 L181,68 L195,68 L199,86 Z" fill="#f59e0b"/>
+      <rect x="172" y="86" width="32" height="10" rx="4" fill="#065f46"/>
+      <text x="188" y="109" text-anchor="middle" font-size="9" font-weight="bold" fill="#065f46">พระพุทธรูปนาคปรก</text>
+      <!-- Shiva Lingam -->
+      <rect x="92" y="144" width="56" height="8" rx="2" fill="#64748b"/>
+      <rect x="112" y="125" width="16" height="20" rx="8" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+      <text x="120" y="160" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">แท่งหินศิวลึงค์ &amp; นางปรัชญาปารมิตา</text>
+    </svg>`
+  },
+  8: {
+    caption: "พระบรมธาตุไชยา, พระโพธิสัตว์อวโลกิเตศวร และเส้นทางเรือช่องแคบมะละกา",
+    svg: `<svg viewBox="0 0 240 165" xmlns="http://www.w3.org/2000/svg">
+      <rect width="240" height="165" rx="8" fill="#eff6ff"/>
+      <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">อารยธรรมศรีวิชัย</text>
+      <!-- Chaiya Chedi -->
+      <rect x="24" y="96" width="58" height="14" fill="#d97706"/>
+      <rect x="32" y="76" width="42" height="20" fill="#f59e0b"/>
+      <path d="M38,76 Q38,54 53,54 Q68,54 68,76 Z" fill="#fbbf24"/>
+      <polygon points="53,34 48,54 58,54" fill="#b45309"/>
+      <text x="53" y="124" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">พระบรมธาตุไชยา</text>
+      <!-- Avalokitesvara -->
+      <circle cx="120" cy="52" r="8" fill="#0284c7"/>
+      <polygon points="120,36 116,45 124,45" fill="#0369a1"/>
+      <path d="M107,92 L111,62 L129,62 L133,92 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.2"/>
+      <text x="120" y="106" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#0369a1">พระโพธิสัตว์</text>
+      <text x="120" y="116" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#0369a1">อวโลกิเตศวร</text>
+      <!-- Malacca Strait ship -->
+      <path d="M158,48 Q190,74 222,102" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="4,3" fill="none"/>
+      <path d="M170,90 L212,90 L204,100 L178,100 Z" fill="#1e40af"/>
+      <polygon points="191,66 191,88 207,84" fill="#93c5fd"/>
+      <text x="191" y="118" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">คุมเส้นทางเรือ</text>
+      <text x="191" y="128" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">ช่องแคบมะละกา</text>
+      <text x="120" y="152" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">อาหรับ • เปอร์เซีย • อินเดีย ↔ จีน</text>
+    </svg>`
+  },
+  9: {
+    caption: "เจดีย์พระธาตุพนม (บรรจุพระอุรังคธาตุ) ริมสองฝั่งแม่น้ำโขง",
+    svg: `<svg viewBox="0 0 240 165" xmlns="http://www.w3.org/2000/svg">
+      <rect width="240" height="165" rx="8" fill="#f5f3ff"/>
+      <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b21b6">อาณาจักรโคตรบูร (นครพนม)</text>
+      <!-- Phra That Phanom -->
+      <rect x="64" y="102" width="52" height="14" fill="#ddd6fe" stroke="#6d28d9" stroke-width="1.5"/>
+      <rect x="72" y="70" width="36" height="32" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+      <polygon points="90,34 74,70 106,70" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+      <line x1="90" y1="24" x2="90" y2="34" stroke="#b45309" stroke-width="2"/>
+      <!-- Reliquary highlight -->
+      <rect x="148" y="66" width="66" height="44" rx="8" fill="#fff" stroke="#6d28d9" stroke-width="1.5"/>
+      <circle cx="181" cy="82" r="8" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+      <text x="181" y="103" text-anchor="middle" font-size="9" font-weight="bold" fill="#5b21b6">พระอุรังคธาตุ</text>
+      <path d="M108,84 L146,84" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <!-- Mekong River -->
+      <path d="M16,130 Q75,120 120,130 Q175,140 224,128" stroke="#3b82f6" stroke-width="4.5" fill="none"/>
+      <text x="120" y="152" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1d4ed8">สองฝั่งแม่น้ำโขง (หนองคาย–นครพนม–ท่าแขก–อุบลฯ)</text>
+    </svg>`
+  },
+  10: {
+    caption: "ผังเมืองสี่เหลี่ยมคันดิน 2 แถว, เจดีย์วัดกู่กุด และพระพุทธรูปศิลา",
+    svg: `<svg viewBox="0 0 240 165" xmlns="http://www.w3.org/2000/svg">
+      <rect width="240" height="165" rx="8" fill="#ecfdf5"/>
+      <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">หริภุญชัย (ลำพูน – หนีหวังก๊ก)</text>
+      <!-- Square double-rampart city -->
+      <rect x="18" y="40" width="72" height="72" fill="#bbf7d0" stroke="#047857" stroke-width="3"/>
+      <rect x="26" y="48" width="56" height="56" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+      <rect x="34" y="56" width="40" height="40" fill="#fef3c7" stroke="#047857" stroke-width="2"/>
+      <text x="54" y="79" text-anchor="middle" font-size="9" font-weight="bold" fill="#065f46">คันดิน 2 แถว</text>
+      <text x="54" y="126" text-anchor="middle" font-size="9" font-weight="bold" fill="#065f46">ผังเมืองรูปสี่เหลี่ยม</text>
+      <!-- Wat Kukut stepped chedi -->
+      <rect x="114" y="98" width="50" height="12" fill="#b45309"/>
+      <rect x="119" y="81" width="40" height="17" fill="#d97706"/>
+      <rect x="124" y="65" width="30" height="16" fill="#f59e0b"/>
+      <rect x="129" y="51" width="20" height="14" fill="#fbbf24"/>
+      <rect x="134" y="40" width="10" height="11" fill="#fde68a"/>
+      <text x="139" y="126" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">เจดีย์วัดกู่กุด</text>
+      <!-- Stone Buddha -->
+      <circle cx="202" cy="56" r="8" fill="#94a3b8"/>
+      <path d="M188,104 L193,68 L211,68 L216,104 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+      <text x="202" y="126" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">พระพุทธรูปศิลา</text>
+      <text x="120" y="150" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065f46">พระนางจามเทวี • ศูนย์กลางพุทธภาคเหนือ</text>
+    </svg>`
+  },
+  11: {
+    caption: "นครสิงหนวัติ (เชียงแสน) ริมโขง เชื่อมยูนนาน–ตังเกี๋ย–สาละวิน",
+    svg: `<svg viewBox="0 0 240 165" xmlns="http://www.w3.org/2000/svg">
+      <rect width="240" height="165" rx="8" fill="#fef2f2"/>
+      <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">โยนกนคร (โยนกเชียงแสน)</text>
+      <path d="M18,98 L62,58 L100,86 L146,50 L222,98 L222,126 L18,126 Z" fill="#fee2e2" stroke="#c00000" stroke-width="1.5"/>
+      <path d="M20,114 Q115,98 220,114" stroke="#2563eb" stroke-width="4" fill="none"/>
+      <rect x="96" y="76" width="48" height="24" fill="#fff" stroke="#991b1b" stroke-width="2"/>
+      <polygon points="120,60 92,76 148,76" fill="#c00000"/>
+      <text x="120" y="92" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#991b1b">เชียงแสน</text>
+      <text x="48" y="48" text-anchor="middle" font-size="9" font-weight="bold" fill="#7f1d1d">สาละวิน</text>
+      <text x="120" y="42" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#7f1d1d">ยูนนาน (บรรพบุรุษ)</text>
+      <text x="195" y="48" text-anchor="middle" font-size="9" font-weight="bold" fill="#7f1d1d">ตังเกี๋ย</text>
+      <text x="120" y="148" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1d4ed8">เชียงลาว → เงินยาง → นาคพันธุ์สิงหนวัตินคร</text>
+    </svg>`
+  },
+  12: {
+    caption: "สถาปัตยกรรมล้านนา (เชียงใหม่), อักษรธรรม และคัมภีร์สำคัญ 3 เรื่อง",
+    svg: `<svg viewBox="0 0 240 165" xmlns="http://www.w3.org/2000/svg">
+      <rect width="240" height="165" rx="8" fill="#fffbeb"/>
+      <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">นพบุรีศรีนครพิงค์เชียงใหม่ (ล้านนา)</text>
+      <!-- Lanna Viharn -->
+      <polygon points="62,36 24,68 100,68" fill="#b45309"/>
+      <polygon points="62,48 30,78 94,78" fill="#d97706"/>
+      <rect x="38" y="78" width="48" height="36" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+      <rect x="56" y="92" width="12" height="22" fill="#78350f"/>
+      <text x="62" y="128" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">ศิลปวัฒนธรรมล้านนา</text>
+      <!-- Palm-leaf scriptures & Tham script -->
+      <rect x="118" y="46" width="104" height="58" rx="6" fill="#fef9c3" stroke="#b45309" stroke-width="2"/>
+      <text x="170" y="64" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">อักษรธรรม • ภาษามคธ</text>
+      <line x1="128" y1="73" x2="212" y2="73" stroke="#b45309" stroke-width="1.2"/>
+      <text x="170" y="86" text-anchor="middle" font-size="8.8" fill="#78350f">• ชินกาลมาลีปกรณ์</text>
+      <text x="170" y="98" text-anchor="middle" font-size="8.8" fill="#78350f">• มูลศาสนา • จามเทวีวงศ์</text>
+      <text x="170" y="128" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">คัมภีร์พุทธศาสนา</text>
+      <text x="120" y="152" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#78350f">พญามังรายมหาราช • เถรวาทแบบลังกา</text>
+    </svg>`
+  }
+};
+
 function filterKingdoms(region, btn) {
   if (btn) {
     btn.parentElement.querySelectorAll('.btn').forEach(b => b.classList.remove('btn-primary'));
@@ -1658,18 +1916,26 @@ function filterKingdoms(region, btn) {
   }
   const list = document.getElementById('kingdoms-list');
   const items = region === 'all' ? KINGDOMS : KINGDOMS.filter(k => k.region === region);
-  list.innerHTML = items.map(k => `
+  list.innerHTML = items.map(k => {
+    const illus = KINGDOM_ILLUS[k.num];
+    return `
     <div class="mini-card" style="margin-bottom:12px; background:#fff;">
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center; margin-bottom:6px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center; margin-bottom:10px;">
         <h4 style="margin:0; color:var(--brand); font-size:17px;">${k.num}. ${k.name}</h4>
         <span class="badge badge-amber">${k.period}</span>
       </div>
-      <p style="margin:4px 0 8px; font-size:14.5px;"><strong>📍 ที่ตั้ง:</strong> ${k.location}</p>
-      <ul style="margin:0; padding-left:20px; font-size:15px;">
-        ${k.points.map(p => `<li>${p}</li>`).join('')}
-      </ul>
+      <div class="kingdom-body">
+        <div>
+          <p style="margin:4px 0 8px; font-size:14.5px;"><strong>📍 ที่ตั้ง:</strong> ${k.location}</p>
+          <ul style="margin:0; padding-left:20px; font-size:15px;">
+            ${k.points.map(p => `<li>${p}</li>`).join('')}
+          </ul>
+        </div>
+        ${illus ? `<div class="kingdom-illus">${illus.svg}<div class="kingdom-illus-caption">${illus.caption}</div></div>` : ''}
+      </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 filterKingdoms('all');
 
@@ -1777,15 +2043,107 @@ const MAP_DATA = {
     }
   },
   map2: {
-    yonok: { title: "11. โยนกนคร (เชียงแสน จ.เชียงราย)", desc: "อยู่เหนือสุดริมแม่น้ำโขง ก่อตั้งโดยสิงหนวัติ (นาคพันธุ์สิงหนวัตินคร) บรรพบุรุษมาจากยูนนาน ภายหลังพญามังรายย้ายราชธานีไปเชียงรายและรวมเป็นล้านนา" },
-    lanna: { title: "12. ล้านนา (เชียงใหม่)", desc: "พญามังรายทรงสร้าง 'นพบุรีศรีนครพิงค์เชียงใหม่' เป็นศูนย์กลางใน พ.ศ. 19 มีอักษรธรรมและคัมภีร์พุทธศาสนาที่รุ่งเรือง" },
-    hariphunchai: { title: "10. หริภุญชัย (ลำพูน & เขลางค์/ลำปาง)", desc: "ตั้งอยู่บริเวณที่ราบลุ่มแม่น้ำปิงตอนบนและแม่น้ำวัง ฤๅษีวาสุเทพสร้างและเชิญพระนางจามเทวีมาปกครอง จีนเรียก 'หนีหวังก๊ก' เมืองรูปสี่เหลี่ยมคันดิน 2 แถว" },
-    kotrabun: { title: "9. โคตรบูร (นครพนม – สองฝั่งแม่น้ำโขง)", desc: "กระจายตัวในภาคอีสาน ตำนานอุรังคธาตุกล่าวถึงการสร้างเจดีย์พระธาตุพนมที่นครพนมและเมืองท่าแขกเก่าของลาว" },
-    lavo: { title: "7. ละโว้ / ลพบุรี", desc: "ตั้งอยู่ภาคกลาง (ลพบุรี) รับวัฒนธรรมทวารวดีและขอม ปกครองแบบเทวราชา/พุทธราชา มีพระปรางค์สามยอดและปรางค์แขก" },
-    dvaravati: { title: "6. ทวารวดี (ลุ่มน้ำเจ้าพระยาตอนล่าง)", desc: "ศูนย์กลางแถบนครชัยศรี (นครปฐม) หรือละโว้ กระจาย 11 เมืองทั่วภาคกลางและอีสาน เช่น คูบัว พงตึก ศรีเทพ อู่ทอง เมืองล้อมคูน้ำรูปวงกลม/วงรี ก่ออิฐถือปูน" },
-    funan: { title: "4. ฟูนัน (ปากแม่น้ำโขง / อู่ทอง)", desc: "เมืองหลวงชื่อวยาธปุระ สันนิษฐานว่าอยู่ใต้เขมรบริเวณสามเหลี่ยมปากแม่น้ำโขง หรือบริเวณลุ่มเจ้าพระยา (อู่ทอง) ค้าขายกับจีนและอินเดีย" },
-    srivijaya: { title: "8. ศรีวิชัย (ไชยา จ.สุราษฎร์ธานี / ปาเล็มบัง)", desc: "คุมเส้นทางเดินเรือช่องแคบมะละกา ศูนย์กลางยังถกเถียงระหว่างไชยา (สุราษฎร์ฯ) กับปาเล็มบัง (เกาะสุมาตรา) มีพระบรมธาตุไชยา" },
-    tambralinga: { title: "5. ตามพรลิงค์ (นครศรีธรรมราช)", desc: "อยู่ภาคใต้ฝั่งอ่าวไทย เป็นท่าเรือและเส้นทางข้ามคาบสมุทรจากอันดามันสู่อ่าวไทย ภายหลังเปลี่ยนชื่อเป็น 'นครศรีธรรมราช'" }
+    yonok: {
+      title: "11. อาณาจักรโยนกนคร หรืออาณาจักรโยนกเชียงแสน",
+      desc: `<ul style="margin:6px 0 0; padding-left:18px;">
+        <li>สันนิษฐานว่าบรรพบุรุษผู้ก่อตั้งมาจาก <strong>แคว้นยูนนานของจีน</strong></li>
+        <li>สร้างเมืองเชียงลาว เมืองเงินยาง (หรือเมืองเงินยางเชียงแสน) ตามลำดับ</li>
+        <li>ผู้นำกลุ่มคนไทยนามว่า <strong>สิงหนวัติ</strong> ก่อสร้างเมืองนาคพันธุ์สิงหนวัตินคร (อ.เชียงแสน จ.เชียงราย) รู้จักในนามอาณาจักรโยนกนคร มี <strong>เมืองเชียงแสน</strong> เป็นราชธานี</li>
+        <li><strong>อาณาเขต:</strong> ตั้งแต่แคว้นตังเกี๋ย (ตอนเหนือเวียดนามปัจจุบัน) ไปจนถึงแม่น้ำสาละวิน (รัฐฉานในพม่า) และจากมณฑลยูนนานตอนใต้ถึงบริเวณที่ราบลุ่มน้ำเจ้าพระยาตอนบน</li>
+        <li>ต่อมาในพุทธศตวรรษที่ 15 ต้องสูญเสียอำนาจให้แก่ขอม</li>
+        <li>จนกระทั่งถึงสมัย <strong>พญามังรายมหาราช</strong> ขึ้นครองเมืองเงินยาง ได้ย้ายราชธานีมาอยู่ที่เมืองเชียงราย รวบรวมหัวเมืองต่างๆ เข้ามาไว้ในอำนาจ (อาณาจักรหริภุญชัย เมืองเขลางค์) ต่อมาพัฒนาเป็น <strong>อาณาจักรล้านนา</strong> ในที่สุด</li>
+      </ul>`
+    },
+    lanna: {
+      title: "12. อาณาจักรล้านนา (พุทธศตวรรษที่ 19)",
+      desc: `<ul style="margin:6px 0 0; padding-left:18px;">
+        <li>เกิดขึ้นเมื่อ <strong>พญามังรายมหาราช</strong> ทรงรวบรวมดินแดนในทางเหนือเป็นอาณาจักร ในพุทธศตวรรษที่ 19</li>
+        <li>ทรงสร้างเมืองเชียงใหม่ หรือ <strong>"นพบุรี ศรีนครพิงค์เชียงใหม่"</strong> เป็นศูนย์กลางแห่งใหม่</li>
+        <li>รุ่งเรืองด้านศิลปวัฒนธรรม ศาสนา และอักษรศาสตร์ มีตัวหนังสือของตนเอง คือ <strong>อักษรธรรม</strong></li>
+        <li>นับถือพระพุทธศาสนาเถรวาทตามแบบลังกา (เชื่อว่าได้รับอิทธิพลมาจากนครศรีธรรมราช)</li>
+        <li>พระภิกษุของล้านนาได้รับการยกย่องว่าแตกฉานในพระไตรปิฎก และเชี่ยวชาญ <strong>ภาษามคธ</strong></li>
+        <li>สร้างคัมภีร์ทางพุทธศาสนาและคัมภีร์ เช่น <strong>ชินกาลมาลีปกรณ์, ตำนานมูลศาสนา, ตำนานจามเทวีวงศ์</strong></li>
+        <li>ล้านนามีความเป็นเอกราชอยู่ได้ แต่ฐานะไม่ค่อยมั่นคง ตกเป็นของพม่าบ้าง ไทยบ้าง สมัยรัตนโกสินทร์ตกเป็นประเทศราชของไทย</li>
+        <li>เมื่อ <strong>รัชกาลที่ 5</strong> ทรงยกเลิกหัวเมืองประเทศราช ล้านนาก็ถูกรวมเข้ากับราชอาณาจักรไทยและแยกเป็นจังหวัดต่างๆ มาจนกระทั่งทุกวันนี้</li>
+      </ul>`
+    },
+    hariphunchai: {
+      title: "10. อาณาจักรหริภุญชัย (พุทธศตวรรษที่ 14)",
+      desc: `<ul style="margin:6px 0 0; padding-left:18px;">
+        <li>ตั้งกระจัดกระจายอยู่ในบริเวณที่ราบลุ่มแม่น้ำปิงตอนบนและที่ราบลุ่มแม่น้ำวัง มี <strong>นครลำพูน (หริภุญชัย)</strong> เป็นศูนย์อำนาจ ต่อมาสร้าง <strong>เมืองเขลางค์ (ลำปาง)</strong> เป็นเมืองสำคัญรองลงมาจากราชธานี</li>
+        <li>ตำนานระบุว่า พ.ศ. 1204 <strong>ฤๅษีวาสุเทพ</strong> ได้สร้างเมืองหริภุญชัยขึ้น แล้วอัญเชิญ <strong>พระนางจามเทวี</strong> แห่งกรุงละโว้มาปกครอง</li>
+        <li>เอกสารจีนเรียกหริภุญชัยว่า <strong>"หนีหวังก๊ก"</strong> หมายถึง อาณาจักรผู้หญิงปกครอง</li>
+        <li>เป็นศูนย์กลางเผยแพร่อารยธรรมภาคกลางจนกลายเป็นศูนย์กลางทางพระพุทธศาสนาในภาคเหนือ เช่น <strong>เจดีย์วัดกู่กุด (วัดจามเทวี) จ.ลำพูน, เจดีย์วัดช้างยืน, วัดพระธาตุหริภุญชัย, เจดีย์วัดโลกโมฬีอาราม, พระพุทธรูปศิลา</strong></li>
+        <li>พบเมืองโบราณสมัยหริภุญชัยอีกหลายแห่งในเขต จ.เชียงใหม่ เช่น <strong>เวียงมโน เวียงเถาะ เวียงท่ากาน</strong></li>
+        <li>มักตั้งถิ่นฐานบริเวณที่ราบลุ่มแม่น้ำ ตัวเมืองมีลักษณะเป็น <strong>รูปสี่เหลี่ยม กำแพงเมืองทำเป็นคันดิน 2 แถว มีคูเมืองคั่นกลาง</strong></li>
+        <li>ในพุทธศตวรรษที่ 19 อาณาจักรหริภุญชัยเสื่อมลง เพราะถูกผนวกเป็นส่วนหนึ่งของล้านนา</li>
+      </ul>`
+    },
+    kotrabun: {
+      title: "9. อาณาจักรโคตรบูร (พุทธศตวรรษที่ 12–16)",
+      desc: `<ul style="margin:6px 0 0; padding-left:18px;">
+        <li>พบเมืองโบราณกระจายอยู่ตามลุ่มแม่น้ำสายต่างๆ ของภาคตะวันออกเฉียงเหนือ</li>
+        <li>แคว้นโคตรบูรเป็นชื่อตามตำนาน เชื่อว่าจะมีเขตอำนาจครอบคลุมพื้นที่ <strong>สองฝั่งแม่น้ำโขง</strong> ตั้งแต่ จ.หนองคาย อุดรธานี เวียงจันทน์ นครพนม ลงไปถึงอุบลราชธานี (แต่ยังไม่มีหลักฐานมาสนับสนุน)</li>
+        <li>สันนิษฐานว่ามีศูนย์กลางอยู่ที่ <strong>นครพนม</strong> โดยตำนานอุรังคธาตุกล่าวว่าโคตรบูรตั้งอยู่ฝั่งซ้ายแม่น้ำโขงบริเวณ <strong>เมืองท่าแขกเก่าของลาว</strong></li>
+        <li>มีการกล่าวถึงการสร้าง <strong>เจดีย์พระธาตุพนม</strong> ที่เมืองนครพนม เป็นเจดียสถานที่เก่าแก่ที่สุดในภาคตะวันออกเฉียงเหนือ เชื่อกันว่าภายในเจดีย์บรรจุพระบรมธาตุส่วนหน้าพระอุระพระพุทธเจ้า เรียกว่า <strong>พระอุรังคธาตุ</strong></li>
+        <li>เมืองในภาคอีสานไม่สามารถรวมตัวเป็นแคว้น/อาณาจักรใหญ่ได้ น่าจะเป็นเพราะอยู่ท่ามกลางเขตอิทธิพลของอาณาจักรใหญ่ คือ อาณาจักรขอม ล้านช้าง อยุธยา หรือธนบุรี และรัตนโกสินทร์ในสมัยหลัง</li>
+      </ul>`
+    },
+    lavo: {
+      title: "7. อาณาจักรละโว้ หรือลพบุรี (พุทธศตวรรษที่ 11–18)",
+      desc: `<ul style="margin:6px 0 0; padding-left:18px;">
+        <li>ละโว้ได้รับวัฒนธรรมทวารวดี <strong>เจริญสูงสุดในพุทธศตวรรษที่ 13</strong> และมีการกล่าวขานกันว่าละโว้คือศูนย์กลางของทวารวดี</li>
+        <li>ลักษณะการปกครองเหมือนกับเขมร คือแบบ <strong>เทวราชา / พุทธราชา</strong></li>
+        <li>ลักษณะสังคมและเศรษฐกิจมีพัฒนาการต่อเนื่องมาจากเมืองสมัยทวารวดี บางเมืองเกิดขึ้นซ้อนทับบนเมืองวัฒนธรรมทวารวดี</li>
+        <li>ประชาชนส่วนใหญ่นับถือ <strong>ศาสนาพราหมณ์</strong> ในสมัยหลังมีการนับถือพระพุทธศาสนานิกายเถรวาทแบบทวารวดี และนิกายมหายานแบบขอม</li>
+        <li>โบราณวัตถุ: แท่งหินสลักรูปศิวลึงค์ เทวรูปพระศิวะ เทวรูปพระนารายณ์ รวมทั้ง <strong>พระพุทธรูปนาคปรก, พระโพธิสัตว์ และนางปรัชญาปารมิตา</strong></li>
+        <li>สถาปัตยกรรม ประติมากรรม ได้แก่ <strong>พระปรางค์สามยอด, ปรางค์แขก</strong></li>
+      </ul>`
+    },
+    dvaravati: {
+      title: "6. อาณาจักรทวารวดี (พุทธศตวรรษที่ 12–16)",
+      desc: `<ul style="margin:6px 0 0; padding-left:18px;">
+        <li>เจริญรุ่งเรืองอยู่ทางแถบลุ่มแม่น้ำเจ้าพระยาตอนล่าง ศูนย์กลางสันนิษฐานว่าอยู่แถบ <strong>เมืองนครชัยศรี (นครปฐม)</strong> หรือ <strong>เมืองละโว้ (ลพบุรี)</strong> ทางตะวันตกของลุ่มแม่น้ำเจ้าพระยา</li>
+        <li><strong>พบซากเมืองศูนย์กลางชุมชน:</strong> ต.คูบัว (ราชบุรี), ต.พงตึก (กาญจนบุรี), เมืองพระรถ (ชลบุรี), เมืองอู่ตะเภา (ชัยนาท), เมืองนครชัยศรี (นครปฐม), เมืองศรีมโหสถ (ปราจีนบุรี), เมืองละโว้ (ลพบุรี), เมืองขีดขิน (สระบุรี), เมืองการุ้ง (อุทัยธานี), เมืองอู่ทอง (สุพรรณบุรี), เมืองศรีเทพ (เพชรบูรณ์) และอีกหลายเมืองในภาคอีสาน</li>
+        <li>การปกครอง: แต่ละเมืองมีหัวหน้าปกครอง (อาจเป็นกษัตริย์) สังคมมีการแบ่งชนชั้น</li>
+        <li>เศรษฐกิจ: ขึ้นอยู่กับเกษตรกรรม โดยเฉพาะ <strong>ข้าว</strong> และขายข้าว ของป่า แร่ธาตุ แลกเครื่องประดับอินเดีย เครื่องถ้วยจากจีนและเปอร์เซีย</li>
+        <li>วัฒนธรรมรับอิทธิพลอินเดีย (ศาสนา ภาษา อักษร ศิลปกรรม) ตั้งใกล้แม่น้ำ/ลำคลอง ขุด <strong>คูเมืองรูปวงกลมหรือวงรี</strong> ถมเป็นกำแพงดิน 1–3 ชั้น</li>
+        <li>สถาปัตยกรรม: <strong>ก่ออิฐถือปูน ไม่นิยมก่อด้วยศิลาแลง</strong> เจดีย์รูปเหลี่ยม องค์สถูประฆังคว่ำยอดเตี้ย เช่น <strong>พระปฐมเจดีย์องค์เดิม, เจดีย์วัดจุลประโทน</strong> สร้างพระพุทธรูป พระพุทธบาท และธรรมจักร</li>
+        <li>เจริญรุ่งเรืองจนถึงพุทธศตวรรษที่ 16 จึงเสื่อมลงเนื่องจากการขยายอิทธิพลของ <strong>ขอมเมืองพระนคร</strong></li>
+      </ul>`
+    },
+    funan: {
+      title: "4. อาณาจักรฟูนัน (พุทธศตวรรษที่ 7–11)",
+      desc: `<ul style="margin:6px 0 0; padding-left:18px;">
+        <li>เรื่องราวมาจากบันทึกของ <strong>คังไถและชูยิง</strong> เกิดขึ้นช่วงพุทธศตวรรษที่ 7–8 และสิ้นสุดลงในราวพุทธศตวรรษที่ 10</li>
+        <li><strong>ศูนย์กลางมีข้อสันนิษฐาน 2 บริเวณ:</strong> (1) ทางใต้ของเขมรปัจจุบัน บริเวณดินดอนสามเหลี่ยมปากแม่น้ำโขง (2) บริเวณลุ่มแม่น้ำเจ้าพระยา มี <strong>เมืองอู่ทอง</strong> เป็นเมืองสำคัญ (พบเหรียญเงินฟูนัน เครื่องประดับและเครื่องใช้จำนวนมาก)</li>
+        <li>เมืองหลวงชื่อ <strong>วยาธปุระ</strong> มีความสัมพันธ์ทางการทูตกับจีนและอินเดีย</li>
+        <li>วิถีชีวิต ขนบธรรมเนียม ประเพณี ความเชื่อและพิธีกรรมคล้ายกับอินเดีย พิธีกรรมการตายมีทั้ง <strong>การฝังและเผา</strong></li>
+        <li>ศาสนา: ชาวเมืองนับถือ <strong>ศาสนาพราหมณ์</strong> ต่อมาหันมานับถือ <strong>ศาสนาพุทธ</strong></li>
+        <li>โบราณวัตถุ: พบพระพุทธรูปของอินเดีย เทวรูปพระวิษณุ นอกจากนี้ยังพบลูกปัด เครื่องปั้นดินเผาแบบอินเดีย</li>
+      </ul>`
+    },
+    srivijaya: {
+      title: "8. อาณาจักรศรีวิชัย (พุทธศตวรรษที่ 12)",
+      desc: `<ul style="margin:6px 0 0; padding-left:18px;">
+        <li>มีอำนาจแผ่ขยายออกไปอย่างกว้างขวาง ตั้งแต่ปลายคาบสมุทรมลายูจนถึงเกาะชวาและสุมาตรา เจริญขึ้นประมาณพุทธศตวรรษที่ 13 และเสื่อมลงประมาณพุทธศตวรรษที่ 18</li>
+        <li>เป็นผู้ควบคุมเส้นทางการเดินเรือระหว่าง <strong>อาหรับ เปอร์เซีย อินเดีย กับจีน</strong> บริเวณ <strong>ช่องแคบมะละกา</strong></li>
+        <li><strong>ตำแหน่งศูนย์กลางถกเถียงกัน 2 ทฤษฎี:</strong> มีเมืองหลวงอยู่ที่ <strong>เมืองไชยา จ.สุราษฎร์ธานี</strong> หรือมีราชธานีอยู่ <strong>เมืองปาเล็มบังบนเกาะสุมาตรา ประเทศอินโดนีเซีย</strong></li>
+        <li>โบราณวัตถุ: พบเทวรูป <strong>พระโพธิสัตว์อวโลกิเตศวร</strong> สลักด้วยศิลาและหล่อด้วยสัมฤทธิ์</li>
+        <li>สถาปัตยกรรมที่สำคัญ คือ <strong>พระบรมธาตุไชยา</strong></li>
+        <li>ศาสนา: ช่วงแรกนับถือ <strong>พราหมณ์-ฮินดู</strong> → ต่อมานับถือ <strong>พระพุทธศาสนานิกายมหายาน</strong> → ช่วงหลังเปลี่ยนเป็น <strong>นิกายเถรวาทแบบลังกาวงศ์</strong></li>
+      </ul>`
+    },
+    tambralinga: {
+      title: "5. อาณาจักรตามพรลิงค์ (พุทธศตวรรษที่ 7–13)",
+      desc: `<ul style="margin:6px 0 0; padding-left:18px;">
+        <li>เชื่อว่าคือดินแดนแถบ <strong>นครศรีธรรมราช</strong> ที่ขยายตัวออกมาเป็นแคว้น (รัฐ) ขนาดใหญ่</li>
+        <li>นับถือศาสนาต่างๆ กัน ได้แก่ <strong>พระพุทธศาสนานิกายเถรวาทแบบทวารวดี, พระพุทธศาสนานิกายมหายาน และศาสนาพราหมณ์-ฮินดู</strong></li>
+        <li>ขอบเขตอำนาจก่อนพุทธศตวรรษที่ 18 สันนิษฐานว่าน่าจะเป็นบริเวณ <strong>เมืองไชยาลงมา</strong></li>
+        <li>เป็น <strong>ท่าเรือ จุดแวะพักสินค้า</strong> เป็นศูนย์กลางการคมนาคมจาก <strong>ทะเลอันดามันมาสู่อ่าวไทย</strong></li>
+        <li>มีความเจริญรุ่งเรืองทางเศรษฐกิจและการเมืองมาก จนขยายตัวเป็นอาณาจักรได้ ภายหลังเปลี่ยนชื่อเมืองจาก <strong>"ตามพรลิงค์"</strong> มาเป็น <strong>"นครศรีธรรมราช"</strong></li>
+      </ul>`
+    }
   },
   map3: {
     sukhothai: { title: "1. กรุงสุโขทัย (ริมแม่น้ำยม จ.สุโขทัย)", desc: "ทำเลค้าขายทางบกขึ้นเหนือและทางน้ำลงสู่เจ้าพระยา อาณาเขตทิศเหนือถึงโขง ตะวันตกถึงเมืองฉอด (แม่สอด จ.ตาก) ใต้ถึงนครศรีธรรมราช ปลายสมัยย้ายเมืองหลวงไปพิษณุโลก" },
@@ -1928,8 +2286,8 @@ const LEAFLET_CONFIG = {
     ]
   },
   map2: {
-    center: [13.5, 101.2],
-    zoom: 5,
+    center: [9.0, 102.0],
+    zoom: 4,
     pins: {
       yonok:        { latlng: [20.27, 100.08], label: "11", color: "#c00000", name: "11. โยนกนคร (เชียงแสน)" },
       lanna:        { latlng: [18.79, 98.98],  label: "12", color: "#b45309", name: "12. ล้านนา (เชียงใหม่)" },
@@ -1938,7 +2296,7 @@ const LEAFLET_CONFIG = {
       lavo:         { latlng: [14.80, 100.65], label: "7",  color: "#1d4ed8", name: "7. ละโว้ (ลพบุรี)" },
       dvaravati:    { latlng: [13.82, 100.06], label: "6",  color: "#c00000", name: "6. ทวารวดี (นครชัยศรี)" },
       funan:        { latlng: [10.25, 105.15], label: "4",  color: "#b45309", name: "4. ฟูนัน (ปากแม่น้ำโขง)" },
-      srivijaya:    { latlng: [9.38, 99.18],   label: "8",  color: "#1d4ed8", name: "8. ศรีวิชัย (ไชยา/สุมาตรา)" },
+      srivijaya:    { latlng: [-2.99, 104.76], label: "8",  color: "#1d4ed8", name: "8. ศรีวิชัย (ปาเล็มบัง เกาะสุมาตรา)" },
       tambralinga:  { latlng: [8.43, 99.96],   label: "5",  color: "#047857", name: "5. ตามพรลิงค์ (นครศรีฯ)" }
     },
     routes: []
@@ -1954,6 +2312,91 @@ const LEAFLET_CONFIG = {
       chanthaburi: { latlng: [12.61, 102.10],  label: "★", color: "#6d28d9", name: "★ เมืองจันทบุรี" }
     },
     routes: []
+  }
+};
+
+const POPUP_SUMMARY = {
+  map1: {
+    altai: {
+      title: "1. แนวคิดเทือกเขาอัลไต (เอเชียกลาง)",
+      summary: "ดอด์ดและขุนวิจิตรมาตราเสนอว่าไทยมาจากอัลไต แต่ถูกปฏิเสธเพราะไกล แห้งแล้ง ไม่มีหลักฐานโบราณคดี และภาษามองโกลต่างจากไทย"
+    },
+    sichuan: {
+      title: "2. แนวคิดมณฑลเสฉวน (จีนตอนกลาง)",
+      summary: "ลา คูเปอรี, อนุมานราชธน และพระบริหารเทพธานีเสนอว่าไทยอยู่เสฉวน/แยงซี (ต้ามุง) ก่อนตั้งน่านเจ้า แต่ขาดหลักฐานมนุษยวิทยาและภาษาศาสตร์รองรับ"
+    },
+    southchina: {
+      title: "3. แนวคิดตอนใต้ของประเทศจีน",
+      summary: "เชื่อว่าเผ่าไตอยู่กวางตุ้ง กวางสี (แคว้นเทียน) และยูนนาน ก่อนอพยพลงใต้เข้าลาว ไทย เวียดนาม และแคว้นอัสสัม มีหลักฐานจีน ภาษาศาสตร์ และนิรุกติศาสตร์รองรับ"
+    },
+    thailand: {
+      title: "4. แนวคิดประเทศไทยปัจจุบัน",
+      summary: "เวลล์, ชิน อยู่ดี, นพ.สุด, ศรีศักร และสุจิตต์เสนอว่าคนไทยตั้งถิ่นฐานในไทยมานานนับพันปี พบหลักฐานกะโหลกและโครงกระดูกยุคหินใหม่ที่ จ.กาญจนบุรี"
+    },
+    islands: {
+      title: "5. แนวคิดคาบสมุทรอินโดจีนและหมู่เกาะ",
+      summary: "เบเนดิกท์, นพ.สมศักดิ์, ดร.ถาวร และ นพ.ประเวศเสนอว่ามาจากทางใต้ (ชวา/มลายู) โดยดูหมู่เลือดและฮีโมโกลบิน แต่ถูกคัดค้านแล้วเรื่องมาลาเรีย"
+    }
+  },
+  map2: {
+    yonok: {
+      title: "11. อาณาจักรโยนกนคร (โยนกเชียงแสน)",
+      summary: "ตั้งอยู่ทางตอนเหนือ (อ.เชียงแสน จ.เชียงราย) สร้างโดยสิงหนวัติ มีเมืองเชียงแสนเป็นราชธานี อพยพลงมาจากแคว้นยูนนานของจีน"
+    },
+    lanna: {
+      title: "12. อาณาจักรล้านนา (พุทธศตวรรษที่ 19)",
+      summary: "พญามังรายมหาราชรวบรวมดินแดนทางเหนือ สร้างเมืองเชียงใหม่ (\"นพบุรีศรีนครพิงค์เชียงใหม่\") มีอักษรธรรมและคัมภีร์พุทธศาสนาเถรวาทแบบลังกา"
+    },
+    hariphunchai: {
+      title: "10. อาณาจักรหริภุญชัย (พุทธศตวรรษที่ 14)",
+      summary: "ศูนย์กลางอยู่นครลำพูนและเมืองเขลางค์ (ลำปาง) ฤๅษีวาสุเทพสร้างและเชิญพระนางจามเทวีปกครอง (จีนเรียกหนีหวังก๊ก) ผังเมืองสี่เหลี่ยมคันดิน 2 แถว"
+    },
+    kotrabun: {
+      title: "9. อาณาจักรโคตรบูร (พุทธศตวรรษที่ 12–16)",
+      summary: "ชื่อตามตำนานครอบคลุมสองฝั่งแม่น้ำโขง ศูนย์กลางสันนิษฐานที่นครพนม (และท่าแขก) มีเจดีย์พระธาตุพนมบรรจุพระอุรังคธาตุ"
+    },
+    lavo: {
+      title: "7. อาณาจักรละโว้ หรือลพบุรี (พุทธศตวรรษที่ 11–18)",
+      summary: "รับวัฒนธรรมทวารวดีและปกครองแบบเขมร (เทวราชา/พุทธราชา) มีพระปรางค์สามยอด ปรางค์แขก และพระพุทธรูปนาคปรก"
+    },
+    dvaravati: {
+      title: "6. อาณาจักรทวารวดี (พุทธศตวรรษที่ 12–16)",
+      summary: "รุ่งเรืองในลุ่มเจ้าพระยาตอนล่าง (นครชัยศรี/ละโว้) ผังเมืองคูน้ำวงกลม/วงรี ก่ออิฐถือปูน เจดีย์ระฆังคว่ำยอดเตี้ย และสร้างธรรมจักร"
+    },
+    funan: {
+      title: "4. อาณาจักรฟูนัน (พุทธศตวรรษที่ 7–11)",
+      summary: "เมืองหลวงชื่อวยาธปุระ สันนิษฐานว่าอยู่ดินดอนสามเหลี่ยมปากแม่น้ำโขงหรือเมืองอู่ทอง รับวัฒนธรรมอินเดีย บันทึกโดยทูตจีนคังไถและชูยิง"
+    },
+    srivijaya: {
+      title: "8. อาณาจักรศรีวิชัย (พุทธศตวรรษที่ 12)",
+      summary: "คุมเส้นทางเดินเรือช่องแคบมะละกา ศูนย์กลางถกเถียงระหว่างเมืองปาเล็มบัง (สุมาตรา) กับไชยา (สุราษฎร์ฯ) มีพระบรมธาตุไชยาและพระโพธิสัตว์อวโลกิเตศวร"
+    },
+    tambralinga: {
+      title: "5. อาณาจักรตามพรลิงค์ (พุทธศตวรรษที่ 7–13)",
+      summary: "ดินแดนแถบนครศรีธรรมราช เป็นท่าเรือจุดพักสินค้าและศูนย์กลางคมนาคมจากทะเลอันดามันสู่อ่าวไทย ภายหลังเปลี่ยนชื่อเป็นนครศรีธรรมราช"
+    }
+  },
+  map3: {
+    sukhothai: {
+      title: "1. กรุงสุโขทัย (ริมแม่น้ำยม จ.สุโขทัย)",
+      summary: "ค้าขายได้ทั้งทางบกขึ้นเหนือและทางน้ำลงเจ้าพระยา อาณาเขตเหนือถึงโขง ตะวันตกถึงเมืองฉอด (แม่สอด) ใต้ถึงนครศรีธรรมราช"
+    },
+    ayutthaya: {
+      title: "2. กรุงศรีอยุธยา (เกาะเมืองแม่น้ำ 3 สาย)",
+      summary: "ตั้งอยู่ลุ่มเจ้าพระยาตอนล่าง มีแม่น้ำ 3 สายล้อมเป็นเกาะป้อมปราการ ใกล้ปากแม่น้ำ ค้าขายกับจีนสะดวก"
+    },
+    thonburi: {
+      title: "3. กรุงธนบุรี (ฝั่งตะวันตกแม่น้ำเจ้าพระยา)",
+      summary: "ห่างปากน้ำ 1 วัน มีป้อมวิไชยประสิทธิ์-วิไชเยนทร์ สะดวกหนีไปจันทบุรี แต่มีแม่น้ำผ่ากลางเป็น \"เมืองอกแตก\" และน้ำกัดเซาะตลิ่ง"
+    },
+    bangkok: {
+      title: "4. กรุงเทพมหานคร (ฝั่งตะวันออกแม่น้ำเจ้าพระยา)",
+      summary: "ร.1 ย้ายมาฝั่งตะวันออก พ.ศ. 2325 อยู่ทางหัวโค้งแม่น้ำ ได้คูเมือง 2 ด้าน ไม่เป็นเมืองอกแตก น้ำไม่เซาะ และขยายเมืองได้กว้างขวาง"
+    },
+    chanthaburi: {
+      title: "★ เมืองจันทบุรี",
+      summary: "เมืองชายทะเลทางตะวันออกที่พระยาตากตีฝ่าวงล้อมพม่าไปตั้งมั่น ก่อนกลับมากอบกู้เอกราชและสถาปนากรุงธนบุรี"
+    }
   }
 };
 
@@ -2022,9 +2465,9 @@ function initLeafletMap(mapId) {
   const keys = Object.keys(cfg.pins);
   keys.forEach((key, idx) => {
     const p = cfg.pins[key];
-    const info = MAP_DATA[mapId][key];
-    const popupHtml = info
-      ? `<div class="map-tooltip-box"><strong class="popup-heading">${info.title}</strong><div>${info.desc}</div></div>`
+    const pop = POPUP_SUMMARY[mapId] && POPUP_SUMMARY[mapId][key];
+    const popupHtml = pop
+      ? `<div class="map-tooltip-box"><strong class="popup-heading">${pop.title}</strong><div>${pop.summary}</div></div>`
       : `<div class="map-tooltip-box"><strong class="popup-heading">${p.name}</strong></div>`;
     const icon = L.divIcon({
       className: '',
